@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'guide.html'
+      - 'guide/**'
       - 'manifest.json'
       - 'icons/**'
       - 'android/**'

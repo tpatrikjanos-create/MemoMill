@@ -36,6 +36,8 @@ Egyfájlos tanuló- és jegyzetapp (Memo). GitHub Pages-en fut.
   5. Gépelés: közepes (kezdőbetű-súgás), nehéz (súgás nélkül). A nehéz teljesítése után az anyag az ismétlésbe kerül (másnap kötelező, utána FSRS).
   + Felidézés (tap to reveal, szó / kifejezés / mondat): szabad gyakorlás a létrán kívül, írás és szív nélkül.
   Hangeffektek (kapcsolható).
+- **Milly-próbák (extra, nem kötelező)**: Felidézés; Tanítsd meg Millyt (Feynman-technika: Milly gyerekként rákérdez a hiányokra, 85% felett elmenti a magyarázatot); Próbadolgozat (blokkból, dokumentumból vagy mappából; vegyes vagy csak kifejtős kérdések forrásmegjelöléssel, AI-javítás, jegy, hibákból kártya).
+- **Bemutató és útmutató**: első indításkor Milly animáltan végigvezet; Első lépések lista a főoldalon; helyzeti tippek; a Beállításokból újra indítható. Részletes útmutató: `guide.html` (az APK-ban is).
 - **Vizsgaterv**: a főoldali widgetről („Teljes terv”) és a dokumentum vizsga-chipjéről nyílik; napokra bontva mutatja a vizsgáig, mit kell tanulni és ismételni, minden nap a mai naptól újraszámolva.
   Szívek: bekezdésenként az első hiba figyelmeztet, a második egy szívbe kerül; 3 szív elfogyása egy szint visszaesés. A következő szint 80%-tól nyílik (Sorbarendezésnél és a 80% alatti köröknél −1 szív). Teljesített szintek gyakorlásként újrajátszhatók; az eredmény (utolsó, legjobb, dátum) szintenként mentődik és szinkronizálódik. A közös darabolás a „2. §”, „(1)”, „a)” jelöléseket egy egységként kezeli, a gondolatjelet külön.
   Bekezdésenként az első hiba figyelmeztet, a második egy szívbe kerül és a bekezdés újraindul. 3 szív fogyása után egy fokozattal vissza, és az a fokozat újra zárolódik.

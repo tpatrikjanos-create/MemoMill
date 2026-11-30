@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MemoMill – Útmutató</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#141827;--muted:#5b6276;--line:#e3e6ef;--a1:#0891b2;--a2:#7c3aed;--ok:#059669;--warn:#b45309;--grad:linear-gradient(135deg,#22d3ee,#8b5cf6)}
+@media (prefers-color-scheme:dark){:root{--bg:#090c1c;--card:#121731;--text:#eef0fa;--muted:#a2a8c6;--line:#232a4d;--a1:#22d3ee;--a2:#a78bfa;--ok:#34d399;--warn:#fbbf24}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 80px}
+header{padding:28px 0 8px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:26px;margin:48px 0 12px;letter-spacing:-.01em;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:26px 0 6px}
+p,li{color:var(--text)}
+.lead{font-size:19px;color:var(--muted);max-width:60ch}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:22px 0}
+nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
+nav.toc a{color:var(--a1);text-decoration:none}
+@media (max-width:640px){nav.toc ol{columns:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:14px 0}
+.tip{border-left:4px solid var(--a1)}
+.warn{border-left:4px solid var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:center}
+figure img{width:100%;max-width:260px;height:auto;border-radius:12px;display:block;margin:0 auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 10px 46px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+kbd{font:600 13px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--card)}
+code{font:15px ui-monospace,monospace;background:rgba(124,58,237,.1);padding:1px 6px;border-radius:6px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(8,145,178,.12);color:var(--a1)}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.ladder span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:600}
+.ladder i{color:var(--muted);font-style:normal}
+footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>MemoMill útmutató</h1>
+  <p class="lead">A MemoMill segít bármit megtanulni úgy, hogy meg is maradjon: először játékokkal bejuttatja a rövid távú memóriádba, aztán időzített ismétléssel átviszi a hosszú távúba. Ebben az útmutatóban azt is leírjuk, milyen tanulástudományi elvekre épül.</p>
+</header>
+
+<nav class="toc"><b>Tartalom</b>
+<ol>
+  <li><a href="#gyorsstart">Gyorsstart</a></li>
+  <li><a href="#modszer">Mire épül a módszer?</a></li>
+  <li><a href="#letra">A tanulási létra</a></li>
+  <li><a href="#extra">Milly-próbák (extra)</a></li>
+  <li><a href="#ismetles">Ismétlés és kártyák</a></li>
+  <li><a href="#jegyzetek">Jegyzetek, mappák, blokkok</a></li>
+  <li><a href="#vizsga">Vizsgák és vizsgaterv</a></li>
+  <li><a href="#milly">Milly, a tanulótárs</a></li>
+  <li><a href="#beallitasok">Beállítások</a></li>
+  <li><a href="#billentyuk">Billentyűparancsok</a></li>
+  <li><a href="#gyik">GYIK és hibaelhárítás</a></li>
+</ol></nav>
+
+<h2 id="gyorsstart">1. Gyorsstart</h2>
+<ol class="steps">
+  <li><b>Hozz létre egy jegyzetet</b> (Jegyzetek / Mappák → Új jegyzet), és írd vagy másold bele, amit meg akarsz tanulni.</li>
+  <li><b>Kapcsold Tanulás módba</b> a „Dokumentum beállításai” alatt. Ha hosszú a szöveg, jelölj ki egy részt, és a <b>Tanulóblokk</b> gombbal oszd kisebb darabokra: mindegyik külön utat kap.</li>
+  <li><b>Kezdd el a létrát</b> a „Tanulás kezdése” gombbal. Szintről szintre haladsz, amíg vakon is tudod.</li>
+  <li><b>Gyere vissza másnap.</b> A főoldal „Mai teendők” listája megmondja, mit kell ismételni és mit tanulni.</li>
+  <li><b>Állíts be vizsgát</b> egy dokumentumra vagy egy egész mappára, és az app napokra bontva megtervezi a tanulást.</li>
+</ol>
+<div class="grid">
+  <figure><img src="guide/home.webp" alt="Főoldal" loading="lazy"><figcaption>Főoldal: mai teendők, visszaszámláló, vizsgaterv</figcaption></figure>
+  <figure><img src="guide/path.webp" alt="Létra" loading="lazy"><figcaption>A tanulási létra szintekkel és szívekkel</figcaption></figure>
+  <figure><img src="guide/plan.webp" alt="Vizsgaterv" loading="lazy"><figcaption>Vizsgaterv napokra bontva</figcaption></figure>
+</div>
+
+<h2 id="modszer">2. Mire épül a módszer?</h2>
+<p>A MemoMill nem „még egy jegyzetfüzet”: minden funkciója egy-egy jól kutatott tanulási elvre épül.</p>
+
+<h3>Ebbinghaus felejtési görbéje</h3>
+<p>Hermann Ebbinghaus már az 1880-as években kimérte, hogy amit megtanulunk, azt eleinte nagyon gyorsan felejtjük: a legtöbb az első napokban vész el. Minden jó időben elvégzett ismétlés után viszont lassabban felejtünk, a görbe ellaposodik. <b>Ezért kötelező a másnapi ismétlés</b>, és ezért jönnek vissza az anyagok egyre ritkábban.</p>
+
+<h3>Rövid és hosszú távú memória</h3>
+<p>Amit éppen tanulsz, az először a rövid távú (munka)memóriába kerül, ami kicsi és gyorsan ürül. Hosszú távú memóriába az ismétlés, a felidézés és az alvás közbeni rögzülés (konszolidáció) viszi át. A MemoMill ezt két fázisra bontja: <b>a létra játékai</b> bejuttatják az anyagot a rövid távú memóriába, <b>az ismétlés</b> pedig átviszi a hosszú távúba.</p>
+
+<h3>Időzített ismétlés (SRS, FSRS)</h3>
+<p>Az időzített ismétlés (spaced repetition) lényege: nem akkor ismételsz, amikor eszedbe jut, hanem pont akkor, amikor már éppen felejtenéd. A MemoMill az FSRS algoritmust használja, ami minden anyagnál megbecsüli, mennyire stabil az emléked, és ehhez igazítja a következő ismétlés napját. A Beállításokban állíthatod a célzott megtartási arányt.</p>
+
+<h3>Aktív felidézés (active recall)</h3>
+<p>Ha újraolvasol valamit, az ismerősnek tűnik, de ez megtévesztő érzés. Ha <b>fejből kell előhívnod</b>, az agyad sokkal erősebben rögzíti. Ezért a létrán szintenként egyre kevesebb a segítség: választás → kitöltés → kezdőbetűs gépelés → vakon. A kutatók ezt „kívánatos nehézségnek” (desirable difficulty) hívják: kicsit nehezebb, de sokkal jobban megmarad.</p>
+
+<h3>Önellenőrzés (self-testing, tesztelési hatás)</h3>
+<p>A kikérdezés nem csak méri a tudást, hanem építi is. Minden játék, minden hiba és minden visszajelzés tanulás. A próbadolgozat és a hibákból készülő kártyák ezt használják ki.</p>
+
+<h3>Pomodoro-technika</h3>
+<p>25 perc fókuszált munka, aztán 5 perc szünet, négy kör után hosszabb pihenő. Segít a halogatás és a fáradás ellen. A Pomodoro-óra a főoldalon található.</p>
+
+<h3>Feynman-technika</h3>
+<p>Richard Feynman fizikus módszere: ha valamit meg akarsz érteni, magyarázd el egyszerűen, mintha egy gyereknek tanítanád. Ahol elakadsz vagy szakszóba menekülsz, ott hiányzik a megértés. A <b>„Tanítsd meg Millyt”</b> próbában Milly egy kíváncsi 12 éves szerepét játssza, és rákérdez a hiányokra.</p>
+
+<h3>További elvek, amiket az app használ</h3>
+<table>
+  <tr><th>Elv</th><th>Mit jelent?</th><th>Hol van az appban?</th></tr>
+  <tr><td>Darabolás (chunking)</td><td>Kisebb egységekben könnyebb megjegyezni.</td><td>Tanulóblokkok</td></tr>
+  <tr><td>Értő, aktív olvasás</td><td>Figyelmesen, ritmusban olvasni, nem átfutni.</td><td>Értő olvasás (kijelölés, koppintás, felolvasás)</td></tr>
+  <tr><td>Generálási hatás</td><td>Amit magad hozol létre (gépelsz, mondasz), jobban megmarad.</td><td>Gépelés, beszéd, Feynman</td></tr>
+  <tr><td>Hibákból tanulás</td><td>A gyengepontokra célzott gyakorlás.</td><td>Hibatérkép, makacs kártyák, dolgozathibák</td></tr>
+  <tr><td>Elaboráció</td><td>„Miért van ez így?” – a tudás összekötése.</td><td>Milly kérdései, nyitott dolgozatkérdések</td></tr>
+  <tr><td>Metakogníció</td><td>Tudd, mit tudsz és mit nem.</td><td>Statisztikák, vizsgaterv, dolgozat eredménye</td></tr>
+</table>
+<div class="card warn"><b>Őszintén:</b> a kutatások (pl. Dunlosky és munkatársai, 2013) szerint a <b>gyakorló tesztelés</b> és az <b>elosztott ismétlés</b> a leghatékonyabb módszerek; az újraolvasás és a kiemelés önmagában gyenge. Ezért az Értő olvasás csak a belépő a létrán: arra jó, hogy ráérezz az anyagra. Az igazi tanulás a felidézős szinteken és az ismétlésben történik. A „tanulási stílusok” (vizuális, auditív…) elméletét viszont a kutatások nem igazolták, ezért nem építünk rá.</div>
+
+<h2 id="letra">3. A tanulási létra</h2>
+<p>Minden tanulóblokk (vagy Tanulás módú dokumentum) végigmegy ezen az úton. Egy szintet akkor teljesítesz, ha végigérsz rajta, és marad életed. A teljesített szintek bármikor újrajátszhatók gyakorlásként, ami nem változtat a haladáson.</p>
+<div class="ladder"><span>1. Értő olvasás</span><i>→</i><span>2. Sorbarendezés</span><i>→</i><span>3. Kitöltés</span><i>→</i><span>4. Szóválasztás</span><i>→</i><span>5. Gépelés</span><i>→</i><span>Ismétlés</span></div>
+
+<h3>1. szint – Értő olvasás <span class="pill">nem lehet elrontani</span></h3>
+<p>Négy részben olvasod el a szöveget, figyelmesen:</p>
+<ol>
+  <li><b>Kijelölés:</b> húzd végig az ujjad (vagy a lenyomott egeret) a sorokon, ahogy olvasol. Ahol jársz, kiemelődik. A következő sorhoz oda kell tenni az ujjat; ha túl gyors vagy, megáll.</li>
+  <li><b>Koppintás:</b> olvasd újra, és koppints sorban a szavakra. Az egybetűs szavak a mellettük lévővel együtt jelölődnek.</li>
+  <li><b>Hangos olvasás</b> (nem kötelező): ha most tudsz hangosan olvasni, olvasd fel. Az app beszédfelismeréssel követi, hol tartasz.</li>
+  <li><b>Gépelés:</b> gépeld be a látható szöveget, szóról szóra. Csak a jó szóra lép tovább.</li>
+</ol>
+<p>A <b>Bionic</b> gomb a szavak elejét vastagítja. Van, akinek segít a fókuszban; nem kötelező.</p>
+<div class="grid">
+  <figure><img src="guide/read.webp" alt="Kijelölés" loading="lazy"><figcaption>Kijelölés húzással</figcaption></figure>
+  <figure><img src="guide/voice.webp" alt="Hangos olvasás" loading="lazy"><figcaption>Hangos olvasás: a zöld követi a hangod</figcaption></figure>
+</div>
+
+<h3>2. szint – Sorbarendezés <span class="pill">könnyű · közepes</span></h3>
+<p>A szöveg darabokra esett szét. Fogd meg bármelyik darabot, és húzd a helyére. Ha kész vagy, ellenőrizd: a jó helyen lévők zöldek, a rosszak pirosan villannak. Minden sikertelen ellenőrzés egy élet.</p>
+<h3>3. szint – Kitöltés <span class="pill">könnyű · közepes</span></h3>
+<p>Néhány szó (könnyűn kb. 20%, közepesen kb. 50%) hiányzik. Válaszd ki a helyes szót a 6 lehetőség közül (gépen az <kbd>1</kbd>–<kbd>6</kbd> billentyűkkel is). A téves lehetőségek a saját szövegedből jönnek, hasonló szavak, ezért figyelni kell.</p>
+<h3>4. szint – Szóválasztás <span class="pill">könnyű · közepes</span></h3>
+<p>Üres lapról építed fel a szöveget: mindig válaszd ki a következő szót (2 vagy 4 lehetőségből).</p>
+<div class="grid">
+  <figure><img src="guide/scr.webp" alt="Sorbarendezés" loading="lazy"><figcaption>Sorbarendezés</figcaption></figure>
+  <figure><img src="guide/blk.webp" alt="Kitöltés" loading="lazy"><figcaption>Kitöltés</figcaption></figure>
+</div>
+<h3>5. szint – Gépelés <span class="pill">közepes · nehéz</span></h3>
+<p>Fejből gépeled a szöveget. Közepesen minden szónak látszik a kezdőbetűje, nehéz szinten semmi. Gépelés helyett <b>beszélhetsz is</b>: a mikrofon gombbal mondod fejből, és szóról szóra halad. A „Nem jut eszembe” felfedi a szót, de hibának számít. Ha a nehéz Gépelés sikerül, az anyag megtanultnak számít, és bekerül az ismétlésbe.</p>
+<div class="grid"><figure><img src="guide/typev.webp" alt="Gépelés" loading="lazy"><figcaption>Gépelés kezdőbetűkkel, mikrofonnal</figcaption></figure></div>
+
+<h3>Életek</h3>
+<table>
+  <tr><th>Játék</th><th>Életek</th></tr>
+  <tr><td>Értő olvasás</td><td>nincs, nem lehet elrontani</td></tr>
+  <tr><td>Sorbarendezés, Kitöltés, Szóválasztás</td><td>3 élet, minden hiba egy élet</td></tr>
+  <tr><td>Gépelés</td><td>3 élet; bekezdésenként az első hiba csak figyelmeztet, a második egy élet</td></tr>
+</table>
+<p>Ha elfogy minden életed, egy szintet visszaesel. Ez nem büntetés: azt jelenti, hogy az előző szinten még kell egy kis gyakorlás.</p>
+
+<h2 id="extra">4. Milly-próbák (extra)</h2>
+<p>A létra alján, bármikor elérhetők, és nem számítanak bele a haladásba.</p>
+<ul>
+  <li><b>Felidézés (szó / kifejezés / mondat):</b> a szöveg rejtve van. Mondd el fejben a kiemelt részt, aztán fedd fel, és nézd meg, jól tudtad-e.</li>
+  <li><b>Tanítsd meg Millyt:</b> a Feynman-technika. Elmagyarázod Millynek egyszerűen (írva vagy mondva), ő kíváncsi gyerekként rákérdez a hiányokra és a magyarázat nélküli szakszavakra. 85% felett „megérti”, és a magyarázatod elmentődik a jegyzet mellé.</li>
+  <li><b>Próbadolgozat:</b> Milly dolgozatot ír a blokkból, a dokumentumból vagy az egész mappából. Választhatsz vegyes tesztet vagy <b>csak kifejtős kérdéseket forrásmegjelöléssel</b>. A zárt kérdéseket az app javítja, a kifejtőseket Milly, pontszámmal és visszajelzéssel. Minden kérdésnél ott a forrás: egy idézet a jegyzetedből, amire koppintva megnyílik a jegyzet az idézett résznél. A rossz válaszokból egy gombnyomással kártyák lesznek.</li>
+</ul>
+<div class="grid">
+  <figure><img src="guide/feyn.webp" alt="Tanítsd meg Millyt" loading="lazy"><figcaption>Tanítsd meg Millyt</figcaption></figure>
+  <figure><img src="guide/test.webp" alt="Próbadolgozat" loading="lazy"><figcaption>Próbadolgozat eredménye</figcaption></figure>
+  <figure><img src="guide/tap.webp" alt="Felidézés" loading="lazy"><figcaption>Felidézés</figcaption></figure>
+</div>
+<p>Jegyskála a próbadolgozatnál: 0–49% elégtelen, 50–62% elégséges, 63–75% közepes, 76–87% jó, 88–100% jeles.</p>
+
+<h2 id="ismetles">5. Ismétlés és kártyák</h2>
+<p>Az <b>Ismétlés</b> fülön jönnek vissza a megtanult szövegek és a kártyák a felejtési görbe szerint. A megtanult szöveget vakon kell begépelned (vagy elmondanod), segítség nélkül. Ha nem megy, az anyag visszakerül a Gépelés szintre.</p>
+<h3>Kártyák írása a jegyzetben</h3>
+<table>
+  <tr><th>Írd így</th><th>Ebből lesz</th></tr>
+  <tr><td><code>kérdés &gt;&gt; válasz</code></td><td>egyirányú kártya</td></tr>
+  <tr><td><code>kérdés &lt;&lt; válasz</code></td><td>fordított kártya</td></tr>
+  <tr><td><code>kérdés &lt;&gt; válasz</code></td><td>mindkét irányú kártya</td></tr>
+  <tr><td><code>fogalom :: meghatározás</code></td><td>fogalomkártya</td></tr>
+  <tr><td><code>{{kitakart rész}}</code></td><td>kitöltős kártya egy soron belül</td></tr>
+  <tr><td><code>kérdés &gt;&gt;&gt;</code> + a következő sorok</td><td>többsoros válasz, üres sorig</td></tr>
+</table>
+<p>A <b>makacs kártyák</b> azok, amiket sokszor elrontottál; a főoldalon külön gyakorolhatod őket. A <b>Hibatérkép</b> megmutatja, mely szavakat tévesztetted a legtöbbször.</p>
+
+<h2 id="jegyzetek">6. Jegyzetek, mappák, blokkok</h2>
+<ul>
+  <li><b>Módok:</b> <i>Jegyzet</i> (csak jegyzet), <i>Tanulás</i> (a teljes szöveg tanulásba kerül), <i>Kártya</i> (cím = kérdés, tartalom = válasz).</li>
+  <li><b>Tanulóblokk:</b> jelölj ki egy részt, és nyomd meg a Tanulóblokk gombot (vagy írd <code>{{ }}</code> közé több sorban). Minden blokk külön létrát kap, a sorrendjük a létrehozás sorrendje.</li>
+  <li><b>Prioritás:</b> <i>Most tanulom</i>, <i>Nincs prioritás</i> (a végére kerül), <i>Szünetel</i> (nem jön elő), <i>Kikapcsolva</i> (nem tanulod, és a vizsgatervből is kimarad). A Kikapcsolás a dokumentumon belül egy gombbal is megy.</li>
+  <li><b>Mappák:</b> telefonon a Mappák gomb a mappafát mutatja; a nyíl lenyitja, a név megnyitja a mappát. Gépen a bal oldali fa és a Jegyzetek gomb (legutóbbi jegyzetek) is elérhető.</li>
+  <li><b>Jobbklikk / hosszú nyomás:</b> gyors műveletek (átnevezés, áthelyezés, vizsga, prioritás, kuka).</li>
+  <li><b>Parancsmenü:</b> a jegyzetben a <code>/</code> jellel nyílik.</li>
+</ul>
+<div class="grid"><figure><img src="guide/tree.webp" alt="Mappafa" loading="lazy"><figcaption>Mappafa telefonon</figcaption></figure></div>
+
+<h2 id="vizsga">7. Vizsgák és vizsgaterv</h2>
+<p>Vizsgadátumot adhatsz <b>egy dokumentumnak</b> (a dokumentum vizsga-chipjén) vagy <b>egy egész mappának</b> (a mappában a „Vizsga a mappára” gomb). Mappánál minden benne lévő dokumentum megkapja a dátumot, az almappákban lévők és a később létrehozottak is (kivéve a Kikapcsoltakat).</p>
+<p>A <b>vizsgaterv</b> a főoldalon („Teljes terv”) és a dokumentum vizsga-chipjére koppintva nyílik meg. Napokra bontva mutatja, mit kell megtanulni és ismételni, a vizsga előtti tartaléknapokon pedig teljes ismétlést és Milly-felmondást javasol. <b>A terv minden nap a mai naptól számolódik újra:</b> ha kihagysz egy napot, a hátralévő anyag szétoszlik a maradék napokra.</p>
+<p>Ha a Beállításokban az „Automatikus napi adag” be van kapcsolva, a napi cél, az új kártyák száma és az ismétlési időkeret is a vizsgáidhoz igazodik.</p>
+
+<h2 id="milly">8. Milly, a tanulótárs</h2>
+<p>Milly a MemoMill kabalája és mesterséges intelligenciás tanulótársa. Csak a megnyitott dokumentumból vagy blokkból kérdez.</p>
+<ul>
+  <li><b>Kikérdezés:</b> kérdéseket tesz fel, és értékeli a válaszaidat.</li>
+  <li><b>Felmondás:</b> felmondod neki a szöveget (szó szerint vagy a saját szavaiddal), ő megmutatja, mi maradt ki. 85% felett az anyagot megtanultnak fogadja el.</li>
+  <li><b>Tanítsd meg Millyt</b> és <b>Próbadolgozat</b>: lásd a Milly-próbáknál.</li>
+</ul>
+<div class="card tip">Milly funkcióihoz egy Anthropic API-kulcs kell (Beállítások → AI). Egy kikérdezés vagy dolgozat költsége néhány forint.</div>
+
+<h2 id="beallitasok">9. Beállítások</h2>
+<ul>
+  <li><b>Megjelenés:</b> 7 téma (Fehér, Fekete, Aurora, Malomvíz, Grafit és lime, Éjkék és korall, Erdő és arany), üveghatás, Milly-animáció.</li>
+  <li><b>Napi adag:</b> automatikus (a vizsgák alapján) vagy kézi napi cél, új kártya/nap, ismétlési időkeret.</li>
+  <li><b>Ismétlés:</b> célzott megtartási arány, új kártyák sorrendje, kártyaszín.</li>
+  <li><b>Hangok:</b> a tanulás közbeni hangeffektek a tanulás fejlécében a 🔊 gombbal kapcsolhatók.</li>
+  <li><b>Súgó:</b> „Bemutató Millyvel” (újra lejátssza a bevezetőt) és ez az útmutató.</li>
+</ul>
+
+<h2 id="billentyuk">10. Billentyűparancsok (gépen)</h2>
+<table>
+  <tr><th>Billentyű</th><th>Művelet</th></tr>
+  <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Keresés és parancsok</td></tr>
+  <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Tanulás folytatása</td></tr>
+  <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Utolsó művelet visszavonása</td></tr>
+  <tr><td><kbd>Alt</kbd> + <kbd>1</kbd>–<kbd>4</kbd></td><td>Főoldal, Jegyzetek, Ismétlés, Tanulás</td></tr>
+  <tr><td><kbd>Alt</kbd> + <kbd>N</kbd></td><td>Új jegyzet</td></tr>
+  <tr><td><kbd>Alt</kbd> + <kbd>,</kbd></td><td>Beállítások</td></tr>
+  <tr><td><kbd>1</kbd>–<kbd>6</kbd></td><td>Válasz a Kitöltésben és a Szóválasztásban</td></tr>
+  <tr><td><kbd>Szóköz</kbd> / <kbd>Enter</kbd></td><td>Felfedés a Felidézésben; tovább az eredményképernyőn</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Bezárás</td></tr>
+</table>
+
+<h2 id="gyik">11. GYIK és hibaelhárítás</h2>
+<h3>Nem látom a legújabb változásokat.</h3>
+<p>A webes verzió 10 percenként ellenőrzi, van-e újabb; ilyenkor megjelenik a „Frissítés” sáv. A Beállítások tetején látod a verziószámot. Androidon töltsd le és telepítsd az új APK-t.</p>
+<h3>Nem működik a hangos olvasás vagy a beszéd.</h3>
+<p>Az első használatkor engedélyezni kell a mikrofont. A beszédfelismeréshez a legtöbb telefonon internet kell. Gépen Chrome-ban működik a legjobban.</p>
+<h3>Hogyan szinkronizálok több eszköz között?</h3>
+<p>Jelentkezz be ugyanazzal a fiókkal minden eszközön; a jegyzetek és a haladás automatikusan szinkronizálódik, offline is dolgozhatsz.</p>
+<h3>Rossz helyre került egy blokk vagy jegyzet.</h3>
+<p>A <kbd>Ctrl</kbd>+<kbd>Z</kbd> vagy a felugró „Visszavonás” gomb visszacsinálja; a törölt elemek 30 napig a Kukában vannak.</p>
+
+<footer>MemoMill · Milly veled tanul</footer>
+</div>
+</body>
+</html>

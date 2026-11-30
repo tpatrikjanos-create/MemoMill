@@ -56,7 +56,8 @@ dependencies {
 
 /* A webes app (index.html) bemásolása az APK-ba */
 val copyWeb by tasks.registering(Copy::class) {
-    from(rootProject.file("../index.html"), rootProject.file("../manifest.json"))
+    from(rootProject.file("../index.html"), rootProject.file("../manifest.json"), rootProject.file("../guide.html"))
+    from(rootProject.file("../guide")) { into("guide") }
     from(rootProject.file("../icons")) { into("icons") }
     into(layout.projectDirectory.dir("src/main/assets/www"))
 }

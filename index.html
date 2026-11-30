@@ -1083,6 +1083,59 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
 .ftRow:hover{background:rgba(var(--fg),.04)}
 .scI.okP{border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.10)}.scI.badP{border-color:rgba(251,113,133,.7);background:rgba(251,113,133,.12);animation:gNo .5s ease}
 .phase span.lvN{letter-spacing:.08em;white-space:nowrap}
+#edBack .ln.bt[data-st]::after{top:0;transform:translateY(-55%);right:14px;padding:1px 8px;border-radius:99px;background:var(--bg,#0b0f24);box-shadow:0 0 0 1px var(--line);font-size:11.5px;line-height:1.5}
+
+/* ===== Milly-színpad ===== */
+#mStage[hidden]{display:none}
+#mStage{position:fixed;inset:0;z-index:120;pointer-events:none}
+#mStage .msVeil{position:absolute;inset:0;background:rgba(4,6,16,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .25s;pointer-events:none}
+#mStage.veil .msVeil{opacity:1;pointer-events:auto}
+#mStage .msBox{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100vw - 24px));display:flex;align-items:flex-end;gap:12px;pointer-events:auto}
+#mStage.corner .msBox{left:auto;right:20px;transform:none;width:min(440px,calc(100vw - 24px))}
+#mStage .msChar{flex:none;width:118px;color:var(--text);filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));animation:msBob 3.2s ease-in-out infinite}
+#mStage .msChar svg{width:100%;height:auto}
+#mStage .msChar .wh{animation-play-state:running!important}
+#mStage .msChar.pop{animation:msPop .55s cubic-bezier(.34,1.56,.64,1),msBob 3.2s ease-in-out .55s infinite}
+#mStage .msChar.talk{animation:msTalk .42s ease-in-out infinite}
+@keyframes msPop{0%{transform:translateY(60px) scale(.4) rotate(-12deg);opacity:0}70%{transform:translateY(-8px) scale(1.06) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes msBob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes msTalk{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-5px) rotate(-3deg)}65%{transform:translateY(-2px) rotate(2deg)}}
+#mStage .msBubble{position:relative;flex:1;min-width:0;background:var(--dlg,#141a2e);border:1px solid rgba(var(--a1r),.35);border-radius:20px 20px 20px 6px;padding:14px 16px 12px;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:msIn .3s var(--ease,ease)}
+#mStage .msBubble::before{content:'';position:absolute;left:-9px;bottom:22px;width:16px;height:16px;background:inherit;border-left:1px solid rgba(var(--a1r),.35);border-bottom:1px solid rgba(var(--a1r),.35);transform:rotate(45deg)}
+@keyframes msIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+#mStage .msName{font:800 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}
+#mStage .msText{font-size:16px;line-height:1.5;white-space:pre-wrap;max-height:42vh;overflow:auto}
+#mStage .msIn textarea{width:100%;margin-top:10px;font-size:16px}
+#mStage .msIn .micRow{display:flex;gap:8px;align-items:flex-end}
+#mStage .msBtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+#mStage .msX{position:absolute;right:-6px;top:-44px;background:var(--dlg,#141a2e);border:1px solid var(--line);border-radius:99px}
+.msDots{display:inline-flex;gap:5px;padding:8px}.msDots i{width:8px;height:8px;border-radius:50%;background:var(--a1);animation:msDot 1s ease-in-out infinite}.msDots i:nth-child(2){animation-delay:.15s}.msDots i:nth-child(3){animation-delay:.3s}
+@keyframes msDot{50%{transform:translateY(-6px);opacity:.5}}
+@media (max-width:760px){#mStage .msBox{flex-direction:column;align-items:flex-start;gap:4px;bottom:max(12px,env(safe-area-inset-bottom))}#mStage .msChar{width:78px;margin-left:6px}#mStage .msBubble{width:100%;border-radius:20px}#mStage .msBubble::before{left:34px;top:-9px;bottom:auto;transform:rotate(135deg)}#mStage .msX{top:4px;right:4px}#mStage.corner .msBox{right:12px}}
+@media (prefers-reduced-motion:reduce){#mStage .msChar,#mStage .msChar.pop,#mStage .msChar.talk{animation:none}}
+/* próbadolgozat */
+.tst{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.tq{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(var(--fg),.03)}
+.tq.ok{border-color:rgba(52,211,153,.55)}.tq.part{border-color:rgba(251,191,36,.6)}.tq.bad{border-color:rgba(251,113,133,.6)}
+.tqh{font-weight:600;line-height:1.5}.tqh .tp{float:right;font-size:12px;color:var(--muted);font-weight:500}
+.tqo{display:flex;flex-direction:column;gap:6px;margin-top:10px}.tqo.row{flex-direction:row;gap:18px}
+.tqo label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.tq textarea{width:100%;margin-top:10px}
+.tfb{font-size:14px;color:var(--muted);margin-top:8px}.tq.ok .tfb b{color:var(--ok)}.tq.bad .tfb b{color:var(--bad)}.tq.part .tfb b{color:var(--warn)}
+#learn[data-game="test"] #lText{font-family:var(--sans);font-size:16px}
+
+#startChk .chk{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}
+#startChk .chk button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:9px 6px;border-radius:10px;font-weight:600}
+#startChk .chk button:hover:not(:disabled){background:rgba(var(--fg),.05)}
+#startChk .chk .cb{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(var(--a1r),.5);display:grid;place-items:center;font-size:13px}
+#startChk .chk li.ok button{color:var(--muted);text-decoration:line-through}#startChk .chk li.ok .cb{background:var(--ok);border-color:var(--ok);color:#06210f}
+#chkX{margin-left:8px}
+.setHelp{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#guideDlg[hidden]{display:none}
+#guideDlg{position:fixed;inset:0;z-index:110;background:var(--bg);display:flex;flex-direction:column}
+#guideDlg .gdBar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+#guideDlg iframe{flex:1;border:0;width:100%;background:#fff}
+.tsrc{margin-top:6px;font-size:13.5px}.tsrc button{font-style:italic;text-align:left;white-space:normal;line-height:1.4;padding:4px 8px}
 </style>
 </head>
 <body>
@@ -1168,6 +1221,7 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
         </div>
         <div class="cdRow" id="cdRow"></div>
         <div class="hCols"><div class="hMain">
+        <section class="card" id="startChk" hidden></section>
         <section class="card qCard" id="todayCard"><div class="row-between"><h2 class="h2">Mai teendők</h2><span class="muted small" id="todayProg"></span></div><ol class="tList" id="todayList"></ol></section>
         <section class="card" id="examPanel" aria-roledescription="carousel" aria-label="Vizsgatervek">
           <div class="exHead"><h2 class="h2">Vizsgaterv</h2><span class="muted small" id="exPos"></span><span style="flex:1"></span><button class="exNav" id="exPrev" aria-label="Előző vizsga"><svg class="ico"><use href="#i-left"/></svg></button><button class="exNav" id="exNext" aria-label="Következő vizsga"><svg class="ico"><use href="#i-right"/></svg></button></div>
@@ -1340,7 +1394,7 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
     <!-- BEÁLLÍTÁSOK -->
     <section id="settingsView" class="view" hidden>
       <div class="wrap" id="setWrap">
-        <div><h1 class="h1">Beállítások</h1><p class="sub">A változások csak a Mentés gombbal lépnek életbe.</p><p class="small muted" style="margin:6px 0 0"><span id="syncState">Szinkron: —</span> · <span id="appVer"></span></p></div>
+        <div><h1 class="h1">Beállítások</h1><p class="sub">A változások csak a Mentés gombbal lépnek életbe.</p><p class="small muted" style="margin:6px 0 0"><span id="syncState">Szinkron: —</span> · <span id="appVer"></span></p><p class="setHelp"><button class="ghost small" id="tutAgain">Bemutató Millyvel</button><button class="ghost small" id="guideOpen">Útmutató</button></p></div>
         <div class="sgrid" id="setGrid"></div>
         <div id="setBar"><span>Mentetlen változások</span><button class="ghost" id="setUndo">Elvetés</button><button class="primary" id="setSave">Mentés</button></div>
       </div>
@@ -2210,7 +2264,7 @@ const ui = {view: 'home', cur: null, sel: null, open: new Set(), noteId: null, q
 let rq = null, ls = null, chatOpen = false, chatBusy = false;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const VIEWS = ['home', 'review', 'files', 'note', 'learnlist', 'path', 'trash', 'settings', 'cards'];
-function show(view) { if (view !== 'note' && typeof chatOpen !== 'undefined' && chatOpen) closeMilly(); if (view !== 'settings') ui.setDraft = null; else if (ui.view !== 'settings') ui.setBack = ui.view; ui.view = view; render(); const v = $('#' + view + 'View'); if (v) v.scrollTop = 0; }
+function show(view) { setTimeout(() => { try { if (view === 'path') tip('path'); else if (view === 'note') tip('note'); else if (view === 'review') tip('review'); } catch (e) {} }, 300); if (view !== 'note' && typeof chatOpen !== 'undefined' && chatOpen) closeMilly(); if (view !== 'settings') ui.setDraft = null; else if (ui.view !== 'settings') ui.setBack = ui.view; ui.view = view; render(); const v = $('#' + view + 'View'); if (v) v.scrollTop = 0; }
 const svgI = (id, cls = '') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
 const learningNotes = () => notes().filter(n => learnable(n) && !n.ladder.done && n.prio !== 'szunet' && n.text.trim());
 const starsOf = (n, s) => (n.ladder.stars || {})['s' + s] || 0;
@@ -2445,6 +2499,7 @@ function todaySteps(now) {
   return st;
 }
 function renderHome() {
+  try { startChk(); } catch (e) {}
   const now = Date.now(), today = dayKey(now);
   const q = buildQueue(now, null);
   const nNew = q.filter(c => c.isNew).length;
@@ -2506,7 +2561,8 @@ function renderHome() {
 const ladderPct = n => n.ladder.done ? 100 : Math.round((n.ladder.step - 1) / NL * 100);
 
 /* --- jegyzetek --- */
-function goFolder(id) { ui.cur = id; crumbs(id).forEach(c => ui.open.add(c.id)); ui.sel = null; show('files'); }
+function goFolderTip() { if (ui.cur) try { tip('folder'); } catch (e) {} }
+function goFolder(id) { ui.cur = id; crumbs(id).forEach(c => ui.open.add(c.id)); ui.sel = null; show('files'); if (id) setTimeout(goFolderTip, 300); }
 function openItem(id) {
   const it = byId(id);
   if (!it) return;
@@ -2853,7 +2909,7 @@ function renderPath() {
   const a = ui.anim && ui.anim.id === n.id ? ui.anim : null;
   let h = '', k = 0;
   const node = s => {
-    if (LV[s].free) return `<button class="pnode free" data-step="${s}" style="--x:${X[k++ % 4]}px"><span class="disc">${svgI('i-spark')}</span><span class="nl">${SHORT[s]}</span><span class="st"></span></button>`;
+    if (LV[s].free) return `<button class="pnode free" data-step="${s}" style="--x:${X[k++ % 4]}px"><span class="disc">${svgI(LV[s].g === 'test' ? 'i-edit' : 'i-spark')}</span><span class="nl">${SHORT[s]}</span><span class="st"></span></button>`;
     const cls = s < cur ? 'done' : s === cur ? 'cur' : 'lock';
     const an = a && a.step === s ? (a.type === 'unlock' ? ' justUnlocked' : ' justLocked') : '';
     const inner = cls === 'done' ? svgI('i-check') : cls === 'lock' ? svgI('i-lock') : s;
@@ -2867,7 +2923,7 @@ function renderPath() {
   });
   h += `<div class="phase"><span>✦</span><b>Ismétlés</b><i></i></div>`;
   h += `<button class="pnode trophy ${n.ladder.done ? 'done' : 'lock'}${a && a.step === NL + 1 ? ' justUnlocked' : ''}" data-step="${NL + 1}"><span class="disc">${svgI('i-trophy')}</span><span class="nl">${n.ladder.done ? 'Az ismétlésben' : 'Cél: az ismétlés'}</span></button>`;
-  h += `<div class="phase free"><span class="lvN">Extra</span><b>${FREE[0]}</b><i></i></div><p class="freeHint">Bármikor elérhető. Nem számít bele a haladásba.</p>`;
+  h += `<div class="phase free"><span class="lvN">Extra</span><b>${FREE[0]}</b><i></i></div><p class="freeHint">Felidézés, Feynman-magyarázat Millynek, próbadolgozat. Bármikor elérhető, nem számít bele a haladásba.</p>`;
   FREE[1].forEach(s => { h += node(s); });
   $('#pathMap').innerHTML = h;
   ui.anim = null;
@@ -3097,10 +3153,12 @@ const NL = 9;
 LV[21] = {g: 'tap', st: 0, d: 0, nm: 'Felidézés – szó', sh: 'Szó', free: true};
 LV[22] = {g: 'tap', st: 0, d: 1, nm: 'Felidézés – kifejezés', sh: 'Kifejezés', free: true};
 LV[23] = {g: 'tap', st: 0, d: 2, nm: 'Felidézés – mondat', sh: 'Mondat', free: true};
+LV[24] = {g: 'feyn', st: 0, d: 0, nm: 'Tanítsd meg Millyt', sh: 'Tanítsd meg Millyt', free: true};
+LV[25] = {g: 'test', st: 0, d: 0, nm: 'Próbadolgozat', sh: 'Próbadolgozat', free: true};
 const STEPS = [], SHORT = [];
 LV.forEach((l, i) => { if (l) { STEPS[i] = l.nm; SHORT[i] = l.sh; } });
 const STAGES = [['Értő olvasás', [1]], ['Sorbarendezés', [2, 3]], ['Kitöltés', [4, 5]], ['Szóválasztás', [6, 7]], ['Gépelés', [8, 9]]];
-const FREE = ['Felidézés · szabad gyakorlás', [21, 22, 23]];
+const FREE = ['Milly-próbák · nem kötelező', [21, 22, 23, 24, 25]];
 const NST = STAGES.length + 1;
 const PHASES = STAGES;
 const HINTS = ['',
@@ -3577,7 +3635,10 @@ function gUnits(toks, d) {
 
 /* --- indítás --- */
 function startGame(n, lvl, mode) {
-  const L = LV[lvl], toks = gTok(docText(n));
+  const L = LV[lvl];
+  if (L.g === 'feyn') return feynStart(n);
+  if (L.g === 'test') return testStart(n);
+  const toks = gTok(docText(n));
   if (!toks.some(t => t.type !== 'pun')) return toast('A dokumentum üres, előbb írj bele szöveget');
   const par = n.blk ? byId(n.blk) : null;
   const pool = par ? gTok(docText(par)) : toks;
@@ -3711,17 +3772,13 @@ function gReadAdvance(cls) {
 }
 /* 1. rész: húzás, legfeljebb kb. 350 szó/perc */
 function gDragAt(x, y) {
-  /* ujjal pontatlan: a soron következő szóhoz mérünk. Ha az ujj a sorában van tőle jobbra, vagy már lejjebb jár, az ott tartásnak számít */
+  /* csak az a szó jelölődik, ami fölött az ujj ténylegesen jár: a soron következő szó sorában kell lennie, és vízszintesen elérnie.
+     A szélén tartott ujj nem jelöl tovább; a következő sorhoz oda kell tenni az ujjat. */
   const s = ls.spans && ls.spans[ls.next];
-  if (s) {
-    const r = s.getBoundingClientRect(), lh = r.height || 30;
-    /* csak akkor lép a következő sorra, ha az ujj már abban a sorban (vagy alatta) jár: a sor végén húzva nem jelöli a következő sor elejét */
-    if (y > r.bottom + lh * 0.9) return ls.next + 20;
-    if (y > r.bottom + lh * 0.35 || (y >= r.top - lh * 0.1 && x >= r.left - 14)) return ls.next;
-    return null;
-  }
-  const el = document.elementFromPoint(x, y), t = el && el.closest && el.closest('#lText [data-j]');
-  return t ? +t.dataset.j : null;
+  if (!s) return null;
+  const r = s.getBoundingClientRect(), lh = r.height || 30;
+  if (y >= r.top - lh * 0.25 && y <= r.bottom + lh * 0.25 && x >= r.left - 10) return ls.next;
+  return null;
 }
 function gDragLoop() {
   if (!ls || ls.game !== 'read' || ls.part !== 0 || !ls.drag || ls.busy) return;
@@ -3995,6 +4052,11 @@ function gClick(e) {
     if (s === ls.lvl && !ls.started) return;
     return startLearn(ls.noteId, s, !n.ladder.done && s === n.ladder.step ? 'learn' : 'practice', !ls.started ? false : true);
   }
+  const srcB = e.target.closest('[data-src]'); if (srcB) return openSrc(+srcB.dataset.src);
+  if (id === 'tCards') return testCards();
+  if (id === 'tAgain') return testStart(byId(ls.noteId));
+  if (id === 'tSubmit') return testGrade();
+  if (ls.game === 'test') return;
   if (id === 'gGo') return gGo();
   if (id === 'vYes') return gVoiceStart();
   if (id === 'vNo') { ls.part = 3; return gReadPart(); }
@@ -4134,6 +4196,304 @@ window.memoSpeech = (kind, text) => {
   else if (kind === 'final') (VOICE.h || gVoiceHeard)(text, true);
   else if (kind === 'error') gVoiceErr(text === 'perm' ? 'perm' : 'start');
 };
+
+/* ===== bemutató, első lépések, helyzeti tippek ===== */
+async function tutorial() {
+  lsSet('memo-tut', '1');
+  const S = [
+    ['Szia, Milly vagyok! 👋 Segítek, hogy bármit megtanulj, és meg is maradjon. Megmutassam pár mondatban, hogyan működik a MemoMill?', [['Mutasd!', 'ok', 1], ['Most nem', 'x']], 'happy'],
+    ['1. Írd be vagy másold be, amit tanulni szeretnél, egy jegyzetbe, és kapcsold Tanulás módba. Ha hosszú, jelölj ki belőle részeket, és a Tanulóblokk gombbal oszd kisebb darabokra.', [['Tovább', 'ok', 1]], 'open'],
+    ['2. Minden darab végigmegy a létrán: előbb figyelmesen elolvasod, aztán szintről szintre egyre többet kell fejből tudnod. Sorbarendezés, Kitöltés, Szóválasztás, a végén vakon gépelés vagy kimondás. Ezzel kerül be a rövid távú memóriádba.', [['Tovább', 'ok', 1]], 'open'],
+    ['3. Amit megtanultál, másnap visszahozom ismétlésre, aztán egyre ritkábban, pont mielőtt elfelejtenéd. Ez a felejtési görbe elleni harc: ettől kerül át a hosszú távú memóriába. Nézz be minden nap!', [['Tovább', 'ok', 1]], 'think'],
+    ['4. Adj meg vizsgadátumot egy dokumentumra vagy egy egész mappára, és napra lebontva megtervezem, mit kell mikor tanulnod. Ha kihagysz egy napot, újratervezek.', [['Tovább', 'ok', 1]], 'open'],
+    ['5. A létra alján vannak a Milly-próbák: elmagyarázhatod nekem az anyagot (Feynman-technika), vagy írhatsz próbadolgozatot. Ezek nem kötelezők, de nagyon hasznosak. Kezdjük?', [['Kezdjük!', 'ok', 1], ['Útmutató megnyitása', 'guide']], 'happy']
+  ];
+  for (const [t, b, m] of S) {
+    const r = await millySay(t, {buttons: b, mood: m, veil: true});
+    if (!r || r.value === 'x') break;
+    if (r.value === 'guide') { millyHide(); return openGuide(); }
+  }
+  millyHide();
+  renderHome && ui.view === 'home' && renderHome();
+}
+const tipSeen = () => { const v = lsGet('memo-tips', ''); return v === 'all' ? null : new Set(v ? v.split(',') : []); };
+const TIPS = {
+  path: 'Ez a létra. Szintről szintre egyre többet kell fejből tudnod. A szívek az életeid: ha elfogynak, egy szintet visszaesel. Lent találod a Milly-próbákat.',
+  note: 'Itt írod a jegyzetet. Jelölj ki egy részt, és a Tanulóblokk gombbal külön tanulható darab lesz belőle. A / jellel parancsmenüt nyitsz.',
+  folder: 'Mappára is adhatsz vizsgát: a „Vizsga a mappára” gomb az egész tantárgyat egy dátumra teszi, és napokra lebontva megtervezem.',
+  review: 'Itt jönnek vissza a megtanult anyagok a felejtési görbe szerint. Pár perc naponta, és megmarad hosszú távon.'
+};
+function tip(k) {
+  const seen = tipSeen();
+  if (!seen || seen.has(k) || lsGet('memo-tut', '0') !== '1' || !$('#learn').hidden || document.body.classList.contains('msOpen')) return;
+  seen.add(k); lsSet('memo-tips', [...seen].join(','));
+  setTimeout(() => millySay(TIPS[k], {buttons: [['Értem', 'ok', 1]], mood: 'open', pos: 'corner'}).then(millyHide), 500);
+}
+function startChk() {
+  const el = $('#startChk');
+  if (lsGet('memo-chk', '') === 'x') { el.hidden = true; return; }
+  const own = docs().filter(n => n.name !== 'Példa jegyzet' && docText(n).trim());
+  const it = [
+    ['Hozz létre egy jegyzetet a tananyagoddal', own.length > 0, 'new'],
+    ['Kapcsold Tanulás módba (vagy oszd tanulóblokkokra)', own.some(n => n.mode === 'tanulas' || blocksOf(n).length), 'notes'],
+    ['Teljesítsd az első Értő olvasást', notes().some(n => n.ladder && n.ladder.stars && n.ladder.stars.s1), 'learn'],
+    ['Állíts be egy vizsgadátumot', docs().some(n => n.exam) || db.items.some(f => f.type === 'folder' && f.exam), 'notes'],
+    ['Csináld meg az első ismétlést', Object.values(db.srs).some(S => S && S.doc && (S.doc.reps || 0) >= 2), 'review']
+  ];
+  const done = it.filter(x => x[1]).length;
+  if (done === it.length) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<div class="row-between"><h2 class="h2">Első lépések</h2><span class="muted small">${done}/${it.length}<button class="ghost small" id="chkX" title="Elrejtés">✕</button></span></div>`
+    + `<div class="exWB"><i style="width:${done / it.length * 100}%"></i></div><ul class="chk">${it.map(([l, ok, a]) => `<li class="${ok ? 'ok' : ''}"><button data-chk="${a}"${ok ? ' disabled' : ''}><span class="cb">${ok ? '✓' : ''}</span>${l}</button></li>`).join('')}</ul>`;
+}
+$('#startChk').onclick = e => {
+  if (e.target.closest('#chkX')) { lsSet('memo-chk', 'x'); return startChk(); }
+  const b = e.target.closest('[data-chk]'); if (!b) return;
+  const a = b.dataset.chk;
+  if (a === 'new') newNoteCmd();
+  else if (a === 'notes') $('#tabNotes').click();
+  else if (a === 'learn') show('learnlist');
+  else if (a === 'review') show('review');
+};
+function openGuide() {
+  let d = $('#guideDlg');
+  if (!d) { d = document.createElement('div'); d.id = 'guideDlg'; d.innerHTML = '<div class="gdBar"><b>Útmutató</b><button class="ghost small" id="gdX">✕ Bezárás</button></div><iframe src="guide.html" title="Útmutató"></iframe>'; document.body.append(d); d.querySelector('#gdX').onclick = () => { d.hidden = true; }; }
+  d.hidden = false;
+}
+$('#tutAgain').onclick = () => { lsSet('memo-tips', ''); lsSet('memo-chk', ''); show('home'); tutorial(); };
+$('#guideOpen').onclick = openGuide;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const d = $('#guideDlg'); if (d && !d.hidden) { d.hidden = true; e.stopPropagation(); } } }, true);
+setTimeout(() => { if (lsGet('memo-tut', '0') !== '1' && $('#learn').hidden) tutorial(); }, 1400);
+
+/* ===== Milly-színpad: animált Milly szövegbuborékkal (bemutató, Tanítsd meg Millyt, Próbadolgozat) ===== */
+const MS = {res: null, typing: 0};
+function msEl() {
+  let el = $('#mStage');
+  if (el) return el;
+  el = document.createElement('div');
+  el.id = 'mStage'; el.hidden = true;
+  const svg = (document.querySelector('#milly .mLogo svg') || document.querySelector('.logo'));
+  el.innerHTML = `<div class="msVeil"></div><div class="msBox"><div class="msChar" data-mood="open">${svg ? svg.outerHTML.replace(/id="mig"/g, 'id="msg"').replace(/url\(#mig\)/g, 'url(#msg)').replace(/id="mic"/g, 'id="msc"').replace(/url\(#mic\)/g, 'url(#msc)') : ''}</div><div class="msBubble"><div class="msName">Milly</div><div class="msText"></div><div class="msIn"></div><div class="msBtns"></div></div><button class="msX ghost small" aria-label="Bezárás">✕</button></div>`;
+  document.body.append(el);
+  el.querySelector('.msX').onclick = () => msDone(null);
+  el.querySelector('.msBtns').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const ta = el.querySelector('.msIn textarea, .msIn input'); msDone({value: b.dataset.v, text: ta ? ta.value : ''}); };
+  return el;
+}
+function msDone(r) { const f = MS.res; MS.res = null; if (f) f(r); }
+/* Milly mond valamit. buttons: [[felirat, érték, primary?]], input: {placeholder, rows, mic} → Promise({value, text}) vagy null (bezárás) */
+function millySay(text, {mood = 'open', buttons = [['Tovább', 'ok', 1]], input = null, veil = false, pos = ''} = {}) {
+  const el = msEl();
+  if (MS.res) msDone(null);
+  el.hidden = false; el.className = (veil ? 'veil ' : '') + pos;
+  document.body.classList.add('msOpen');
+  const ch = el.querySelector('.msChar');
+  ch.dataset.mood = mood; ch.classList.remove('pop'); void ch.offsetWidth; ch.classList.add('pop', 'talk');
+  const tx = el.querySelector('.msText'), id = ++MS.typing;
+  tx.innerHTML = '';
+  /* gépírás-effekt; HTML-t nem kap, csak sima szöveget sortörésekkel */
+  const full = String(text);
+  let i = 0;
+  const step = () => {
+    if (id !== MS.typing) return;
+    i = Math.min(full.length, i + 3);
+    tx.textContent = full.slice(0, i);
+    if (i < full.length) setTimeout(step, 14); else ch.classList.remove('talk');
+  };
+  step();
+  tx.onclick = () => { MS.typing++; tx.textContent = full; ch.classList.remove('talk'); };
+  const inn = el.querySelector('.msIn');
+  inn.innerHTML = input ? `<div class="micRow"><textarea rows="${input.rows || 4}" placeholder="${esc(input.placeholder || '')}"></textarea>${input.mic !== false && canDictate() ? '<button type="button" class="mic" title="Diktálás"><svg class="ico"><use href="#i-mic"/></svg></button>' : ''}</div>` : '';
+  if (input) {
+    const ta = inn.querySelector('textarea'); ta.value = input.value || '';
+    setTimeout(() => ta.focus(), 250);
+    const mic = inn.querySelector('.mic');
+    if (mic) mic.onclick = () => dictate(mic, t => { ta.value = (ta.value ? ta.value.replace(/\s*$/, ' ') : '') + t; ta.focus(); });
+  }
+  el.querySelector('.msBtns').innerHTML = buttons.map(([l, v, p]) => `<button data-v="${esc(v)}" class="${p ? 'primary' : 'ghost'}">${esc(l)}</button>`).join('');
+  return new Promise(r => { MS.res = r; });
+}
+function millyThink(text) {
+  const el = msEl();
+  el.hidden = false; document.body.classList.add('msOpen');
+  const ch = el.querySelector('.msChar'); ch.dataset.mood = 'think'; ch.classList.add('talk');
+  MS.typing++;
+  el.querySelector('.msText').textContent = text || 'Gondolkodom…';
+  el.querySelector('.msIn').innerHTML = '';
+  el.querySelector('.msBtns').innerHTML = '<span class="msDots"><i></i><i></i><i></i></span>';
+}
+function millyHide() { const el = $('#mStage'); if (el) el.hidden = true; document.body.classList.remove('msOpen'); MS.typing++; if (MS.res) msDone(null); }
+const jsonOf = t => { const m = String(t || '').match(/[\[{][\s\S]*[\]}]/); if (!m) throw new Error('Nem értelmezhető válasz'); return JSON.parse(m[0]); };
+const needKey = async () => {
+  if (localStorage.getItem(API_KEY)) return true;
+  const r = await millySay('Ehhez a mesterséges intelligenciát használom, de még nincs megadva API-kulcs. A Beállítások → AI résznél tudod megadni.', {mood: 'think', buttons: [['Beállítások', 'set', 1], ['Mégse', 'x']]});
+  millyHide();
+  if (r && r.value === 'set') { closeLearn(); show('settings'); }
+  return false;
+};
+
+/* ===== Tanítsd meg Millyt (Feynman-technika) ===== */
+async function feynStart(n) {
+  if (!(await needKey())) return;
+  const src = docText(n).slice(0, 12000), nm = n.name || dispName(n);
+  const sys = `Te Milly vagy, egy kíváncsi, kedves 12 éves diák. A felhasználó a Feynman-technikával tanul: neked magyarázza el az alábbi tananyagot egyszerűen, a saját szavaival. A tananyag:\n<<<\n${src}\n>>>\nFeladatod: értékeld a magyarázatot a tananyaghoz képest. Kérdezz rá gyerekként (1-3 rövid kérdés) arra, ami hiányzik, pontatlan, vagy amit szakszóval mond el magyarázat nélkül. Ne mondd meg a választ, hanem kérdezz. Ha a magyarázat teljes és érthető, dicsérd meg röviden, és foglald össze egy-két mondatban, mit értettél meg. Válaszolj CSAK JSON-ban: {"reply":"amit Milly mond (magyarul, tegezve, gyerekesen kíváncsi, max 70 szó)","missing":["kimaradt lényeges pont röviden"],"jargon":["magyarázat nélküli szakszó"],"score":0-100,"done":true|false}. A score azt méri, mennyire fedi le és mennyire érthetően a magyarázat a tananyag lényegét.`;
+  const hist = [];
+  let r = await millySay(`Szia! Ezt még nem értem: „${nm}”. Elmagyaráznád nekem egyszerűen, a saját szavaiddal? Mintha 12 éves lennék. Nyugodtan mondd is, a mikrofonnal.`, {mood: 'open', input: {placeholder: 'Magyarázd el egyszerűen…', rows: 6}, buttons: [['Elküldöm', 'go', 1], ['Most nem', 'x']], veil: true});
+  let best = 0, last = null;
+  for (let round = 0; round < 4; round++) {
+    if (!r || r.value !== 'go') return millyHide();
+    if (!r.text.trim()) { r = await millySay('Még nem írtál semmit. Kezdd a legfontosabbal: miről szól ez az egész?', {input: {placeholder: 'Magyarázd el egyszerűen…', rows: 6}, buttons: [['Elküldöm', 'go', 1], ['Most nem', 'x']], veil: true}); round--; continue; }
+    hist.push({role: 'user', content: r.text});
+    millyThink('Figyelek… gondolkodom.');
+    try { last = jsonOf(await claude({system: sys, messages: hist, maxTokens: 700})); }
+    catch (e) { await millySay('Hoppá, nem értem el a gondolkodó részemet: ' + e.message, {mood: 'think', buttons: [['Rendben', 'x', 1]]}); return millyHide(); }
+    hist.push({role: 'assistant', content: JSON.stringify(last)});
+    best = Math.max(best, +last.score || 0);
+    const extra = [(last.missing || []).length ? 'Ami még hiányzik: ' + last.missing.join('; ') + '.' : '', (last.jargon || []).length ? 'Ezeket a szavakat nem értem: ' + last.jargon.join(', ') + '.' : ''].filter(Boolean).join('\n');
+    if (last.done || last.score >= 85) {
+      sfx('win');
+      n.feyn = {text: r.text, score: best, at: Date.now()};
+      n.gs = n.gs || {}; const pv = n.gs.g24 || null; n.gs.g24 = {last: best, best: Math.max(best, pv ? pv.best : 0), at: Date.now()};
+      n.mod = Date.now(); markItem(n.id); persist();
+      const e = await millySay(`${last.reply}\n\nMost már értem! (${best}%) A magyarázatodat elmentettem a jegyzet mellé.`, {mood: 'happy', buttons: [['Kész', 'x', 1], ['Még egyszer', 'again']]});
+      millyHide();
+      if (e && e.value === 'again') return feynStart(n);
+      return;
+    }
+    sfx('tick');
+    r = await millySay(`${last.reply}${extra ? '\n\n' + extra : ''}`, {mood: 'think', input: {placeholder: 'Válaszolj vagy egészítsd ki…', rows: 5}, buttons: [['Elküldöm', 'go', 1], ['Befejezem', 'x']], veil: true});
+  }
+  if (last) {
+    n.gs = n.gs || {}; const pv = n.gs.g24 || null; n.gs.g24 = {last: best, best: Math.max(best, pv ? pv.best : 0), at: Date.now()};
+    n.mod = Date.now(); markItem(n.id); persist();
+    await millySay(`Köszi! Sokat tanultam. Ennyit értettem meg: ${best}%. Ha a hiányzó részeket átnézed, próbáld meg újra!`, {mood: 'happy', buttons: [['Rendben', 'x', 1]]});
+  }
+  millyHide();
+}
+
+/* ===== Próbadolgozat ===== */
+function testSource(n) {
+  const top = topDoc(n) || n, f = top.parentId && byId(top.parentId);
+  const out = [['doc', `Ez a ${n.blk ? 'blokk' : 'dokumentum'}`]];
+  if (n.blk) out.push(['all', 'Az egész dokumentum']);
+  if (f) out.push(['folder', `Az egész mappa (${f.name})`]);
+  return out;
+}
+function testText(n, src) {
+  const top = topDoc(n) || n;
+  if (src === 'doc') return docText(n);
+  if (src === 'all') return docText(top);
+  const ds = folderDocs(top.parentId);
+  /* mappánál mintavétel: a gyengébben menő dokumentumok előrébb, összesen kb. 14 ezer karakter */
+  const w = d => (Object.keys(d.errs || {}).length + 1) * (d.ladder && d.ladder.done ? 1 : 2);
+  return ds.sort((a, b) => w(b) - w(a)).reduce((acc, d) => acc.length > 14000 ? acc : acc + `\n\n### ${d.name}\n${docText(d).slice(0, 5000)}`, '').slice(0, 14000);
+}
+async function testStart(n) {
+  if (!(await needKey())) return;
+  const st = studyOf(topDoc(n) || n);
+  let r = await millySay('Írjunk egy próbadolgozatot! Miből legyen?', {mood: 'open', buttons: testSource(n).map(([v, l], i) => [l, v, i === 0]).concat([['Mégse', 'x']])});
+  if (!r || r.value === 'x') return millyHide();
+  const src = r.value;
+  r = await millySay('Milyen kérdések legyenek?', {buttons: [['Vegyes (teszt + kifejtős)', 'mix', 1], ['Csak kifejtős, forrásmegjelöléssel', 'open'], ['Mégse', 'x']]});
+  if (!r || r.value === 'x') return millyHide();
+  const qtype = r.value;
+  r = await millySay('Hány kérdés legyen?', {buttons: [['5 kérdés', '5', 1], ['10 kérdés', '10'], ['15 kérdés', '15'], ['Mégse', 'x']]});
+  if (!r || r.value === 'x') return millyHide();
+  const cnt = +r.value;
+  const kind = qtype === 'open' ? 'csak nyitott (open-ended) kérdések: rövid válaszos és kifejtős (short/essay), amelyek megértést, összefüggéseket, okokat és következményeket kérdeznek, nem csak tényeket' : st.kind === 'szobeli' ? 'szóbeli vizsgára készül: több kifejtős, rövid válaszos kérdés' : st.essay ? 'írásbeli vizsga esszével: legyen 1 esszékérdés is' : st.essay === false ? 'írásbeli teszt: főleg zárt kérdések' : 'vegyes: feleletválasztós, igaz-hamis, rövid válasz, 1 kifejtős';
+  millyThink('Összeállítom a dolgozatot…');
+  let qs;
+  try {
+    const txt = testText(n, src);
+    qs = jsonOf(await claude({system: `Tanár vagy. Az alábbi tananyagból készíts ${cnt} kérdéses magyar nyelvű dolgozatot. Csak a tananyagból kérdezz. Szempont: ${kind}. Jogi szövegnél kérdezhetsz esetre alkalmazást is. Minden kérdéshez adj forrásmegjelölést: \\"src\\" a tananyag pontos, szó szerinti idézete (max. 30 szó), amelyből a válasz kiderül; \\"doc\\" a dokumentum neve, ha a tananyag ### címekkel több dokumentumból áll (különben üres). Válasz CSAK JSON tömb: [{"t":"mc"|"tf"|"short"|"essay","q":"kérdés","o":["A","B","C","D"] (csak mc-nél),"a":"helyes válasz (mc-nél a helyes opció szövege, tf-nél \\"igaz\\" vagy \\"hamis\\")","p":pontszám (mc/tf 1, short 2, essay 5),"r":"értékelési szempont röviden (short/essay)","src":"szó szerinti idézet","doc":"dokumentum neve vagy üres"}].`, messages: [{role: 'user', content: txt}], maxTokens: 3000}));
+    if (!Array.isArray(qs) || !qs.length) throw new Error('üres dolgozat');
+  } catch (e) { await millySay('Most nem sikerült összeállítani: ' + e.message, {mood: 'think', buttons: [['Rendben', 'x', 1]]}); return millyHide(); }
+  millyHide();
+  testShow(n, qs, src);
+}
+function testShow(n, qs, src) {
+  ls = {noteId: n.id, lvl: 25, step: 0, mode: 'practice', game: 'test', started: true, ended: false, busy: false, toks: [], hearts: 3, max: 3, t0: Date.now(), last: Date.now(), qs, src};
+  $('#learn').hidden = false; document.body.style.overflow = 'hidden';
+  $('#learn').dataset.game = 'test'; $('#gLvTop').innerHTML = ''; $('#lHearts').innerHTML = '';
+  $('#lTitle').textContent = n.name || 'Névtelen';
+  $('#lStep').textContent = `Extra · Próbadolgozat · ${qs.length} kérdés`;
+  $('#lProg i').style.width = '0%';
+  hideFlash(); hideWarn();
+  $('#lText').innerHTML = `<div class="tst">${qs.map((q, i) => `<div class="tq" data-q="${i}"><div class="tqh"><b>${i + 1}.</b> ${esc(q.q)} <span class="tp">${q.p || 1} pont</span></div>`
+    + (q.t === 'mc' ? `<div class="tqo">${(q.o || []).map((o, k) => `<label><input type="radio" name="q${i}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div>`
+      : q.t === 'tf' ? `<div class="tqo row"><label><input type="radio" name="q${i}" value="igaz"> Igaz</label><label><input type="radio" name="q${i}" value="hamis"> Hamis</label></div>`
+      : `<textarea rows="${q.t === 'essay' ? 7 : 2}" name="q${i}" placeholder="${q.t === 'essay' ? 'Fejtsd ki…' : 'Válasz…'}"></textarea>`)
+    + `<div class="tfb"></div></div>`).join('')}</div>`;
+  $('#lFootIn').innerHTML = `<div id="lHint">Nincs időkorlát. Ha kész vagy, add be.</div><button class="primary xl" id="tSubmit">Beadom</button>`;
+  $('#lBody').scrollTop = 0;
+}
+async function testGrade() {
+  if (!ls || ls.game !== 'test' || ls.ended) return;
+  const n = byId(ls.noteId), qs = ls.qs, box = $('#lText');
+  const ans = qs.map((q, i) => { const r = box.querySelector(`input[name="q${i}"]:checked`), t = box.querySelector(`textarea[name="q${i}"]`); return r ? r.value : t ? t.value.trim() : ''; });
+  ls.ended = true; learnTick();
+  const res = qs.map((q, i) => (q.t === 'mc' || q.t === 'tf') ? {pt: gLow(ans[i]) === gLow(q.a) ? (q.p || 1) : 0, fb: gLow(ans[i]) === gLow(q.a) ? '' : `Helyes: ${q.a}`} : null);
+  const open = qs.map((q, i) => i).filter(i => !res[i]);
+  if (open.length) {
+    millyThink('Javítom a kifejtős válaszokat…');
+    try {
+      const g = jsonOf(await claude({system: 'Tanár vagy, magyar dolgozatot javítasz. Minden válaszra adj pontot 0 és a maximum között, a megadott szempont és a helyes válasz alapján, és egy rövid visszajelzést (mi hiányzott vagy volt hibás). Válasz CSAK JSON tömb: [{"i":sorszám,"pt":pont,"fb":"rövid visszajelzés"}].', messages: [{role: 'user', content: JSON.stringify(open.map(i => ({i, kerdes: qs[i].q, max: qs[i].p || 2, helyes: qs[i].a, szempont: qs[i].r || '', valasz: ans[i] || '(üres)'})))}], maxTokens: 1500}));
+      g.forEach(x => { if (open.includes(+x.i)) res[+x.i] = {pt: clamp(+x.pt || 0, 0, qs[+x.i].p || 2), fb: x.fb || ''}; });
+    } catch (e) { toast('A kifejtős válaszokat nem sikerült javítani: ' + e.message); }
+    millyHide();
+  }
+  open.forEach(i => { if (!res[i]) res[i] = {pt: 0, fb: 'Nem javított'}; });
+  const max = qs.reduce((a, q) => a + (q.p || 1), 0), got = res.reduce((a, r) => a + r.pt, 0), pct = Math.round(100 * got / Math.max(1, max));
+  /* osztályzat: 0–49% elégtelen, 50–62 elégséges, 63–75 közepes, 76–87 jó, 88–100 jeles */
+  const grade = pct >= 88 ? 5 : pct >= 76 ? 4 : pct >= 63 ? 3 : pct >= 50 ? 2 : 1;
+  qs.forEach((q, i) => {
+    const el = box.querySelector(`[data-q="${i}"]`), ok = res[i].pt >= (q.p || 1);
+    el.classList.add(ok ? 'ok' : res[i].pt > 0 ? 'part' : 'bad');
+    el.querySelector('.tfb').innerHTML = `<b>${res[i].pt}/${q.p || 1} pont</b>${res[i].fb ? ' · ' + esc(res[i].fb) : ''}` + (q.src ? `<div class="tsrc">Forrás${q.doc ? ' (' + esc(q.doc) + ')' : ''}: <button class="ghost small" data-src="${i}">„${esc(q.src)}”</button></div>` : '');
+    el.querySelectorAll('input,textarea').forEach(x => { x.disabled = true; });
+  });
+  n.gs = n.gs || {}; const pv = n.gs.g25 || null; n.gs.g25 = {last: pct, best: Math.max(pct, pv ? pv.best : 0), at: Date.now()};
+  n.mod = Date.now(); markItem(n.id); persist();
+  ls.bad = qs.map((q, i) => i).filter(i => res[i].pt < (qs[i].p || 1));
+  box.insertAdjacentHTML('afterbegin', `<div class="result gRes"><div class="gScore">${pct}%</div><div class="rt">Jegy: ${grade} (${['', 'elégtelen', 'elégséges', 'közepes', 'jó', 'jeles'][grade]})</div><div class="small" style="color:var(--ink2)">${got}/${max} pont</div></div>`);
+  $('#lFootIn').innerHTML = (ls.bad.length ? `<button class="primary" id="tCards">Hibákból kártya (${ls.bad.length})</button>` : '') + `<button id="tAgain">Új dolgozat</button><button id="lExit">Vissza</button>`;
+  $('#lProg i').style.width = '100%';
+  $('#lBody').scrollTop = 0;
+  sfx(pct >= 50 ? 'win' : 'lose');
+  millySay(pct >= 88 ? 'Jeles! Ezt tényleg tudod. Büszke vagyok rád!' : pct >= 63 ? `Szép munka, ${grade}-es! A pirosakat nézd át, abból lehet kártya is.` : 'Ez most még nem ment jól, de pont ezért gyakorlunk. A hibás kérdésekből csinálj kártyát, és holnap jobban fog menni!', {mood: pct >= 63 ? 'happy' : 'think', buttons: [['Rendben', 'x', 1]], pos: 'corner'}).then(millyHide);
+}
+
+/* forrás megnyitása: a dokumentumban kijelöli az idézetet */
+function openSrc(i) {
+  const q = ls && ls.qs && ls.qs[i]; if (!q) return;
+  const n0 = byId(ls.noteId), top = topDoc(n0) || n0;
+  const cands = [n0, top, ...(top.parentId ? folderDocs(top.parentId) : [])].filter(Boolean);
+  const norm = t => fold(t).replace(/\s+/g, ' ');
+  const key = norm(q.src).slice(0, 60);
+  const d = (q.doc && cands.find(x => norm(x.name) === norm(q.doc))) || cands.find(x => norm(docText(x)).includes(key.slice(0, 40))) || top;
+  closeLearn(); openItem(d.blk ? d.blk : d.id);
+  setTimeout(() => {
+    const ta = $('#noteText'), txt = ta.value, w = q.src.split(/\s+/).slice(0, 6).join(' ');
+    let at = txt.indexOf(q.src); if (at < 0) at = txt.indexOf(w);
+    if (at < 0) return toast('Az idézetet nem találtam pontosan a szövegben');
+    ta.focus(); ta.setSelectionRange(at, at + (txt.indexOf(q.src) >= 0 ? q.src.length : w.length));
+    const lh = parseFloat(getComputedStyle(ta).lineHeight) || 30, line = txt.slice(0, at).split('\n').length;
+    const r = ta.getBoundingClientRect(); window.scrollTo({top: window.scrollY + r.top + (line - 3) * lh - 120, behavior: 'smooth'});
+    const sc = ta.closest('#noteView, .view'); if (sc && sc.scrollHeight > sc.clientHeight) sc.scrollTo({top: (line - 3) * lh, behavior: 'smooth'});
+  }, 350);
+}
+
+function testCards() {
+  const n = byId(ls.noteId), top = topDoc(n) || n;
+  const lines = ls.bad.map(i => `${ls.qs[i].q.replace(/\s*(>>|<<|<>|::)\s*/g, ' ')} >> ${ls.qs[i].a}${ls.qs[i].src ? ` (forrás: „${ls.qs[i].src.replace(/\s*(>>|<<|<>|::)\s*/g, ' ')}”)` : ''}`);
+  const name = 'Dolgozathibák – ' + (top.name || 'Névtelen');
+  let c = db.items.find(i => i.type === 'note' && !i.blk && live(i) && i.name === name && i.parentId === top.parentId);
+  if (!c) { c = makeNote(name, top.parentId || null, 'jegyzet'); c.text = ''; db.items.push(c); }
+  c.text = (c.text ? c.text.replace(/\s*$/, '\n') : '') + lines.join('\n');
+  c.mod = Date.now(); markItem(c.id); persist();
+  toast(`${lines.length} kártya: „${name}”`);
+  $('#tCards').disabled = true;
+}
+
 /* közös létra-léptetés (játékok és gépelés) */
 function ladderAfter(n, lvl, mode, pass, stars, failHard) {
   const L = n.ladder, now = Date.now();
@@ -5239,7 +5599,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.11.30 16:31';
+const APP_V = '2026.11.30 17:14';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
@@ -5481,6 +5841,8 @@ $('#noteText').addEventListener('input', edSync);
 addEventListener('resize', () => { if (ui.view === 'note') edSync(); });
 
 /* ===== telefonos eszköztár ===== */
+/* a nézet animációja (transform) miatt a fixált eszköztár a nézethez igazodott, nem a képernyőhöz: a body-ba tesszük */
+document.body.append($('#edTools'));
 $('#edTools').addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
 $('#edTools').addEventListener('mousedown', e => e.preventDefault());
 $('#edTools').onclick = e => {
