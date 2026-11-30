@@ -1070,6 +1070,8 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
 .exAll{margin-left:10px}
 .exWU.done{color:var(--ok)}
 @media (max-width:760px){#planDlg .plBox{left:0;right:0;bottom:0;top:auto;transform:none;width:auto;max-height:90dvh;border-radius:20px 20px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}.plR{grid-template-columns:84px 1fr}}
+.fEx{color:var(--warn)}
+#bar .fexamB{color:var(--warn);border-color:rgba(251,191,36,.4)}#bar .fexamB[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1213,6 +1215,7 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
           <button data-act="rename" disabled>Átnevezés</button>
           <button data-act="move" disabled>Áthelyezés</button>
           <button data-act="prio" disabled>Prioritás</button>
+          <button data-act="fexam" class="fexamB"><svg class="ico"><use href="#i-cal"/></svg> Vizsga a mappára</button>
           <button data-act="mode" disabled>Mód</button>
           <button data-act="del" class="danger" disabled>Kukába</button>
           <button class="ghost" id="filesTrash"><svg class="ico"><use href="#i-trash"/></svg> Kuka</button>
@@ -2535,7 +2538,7 @@ function renderFiles() {
     const path = f => crumbs(f.parentId).map(p => p.name).join(' › ');
     const fs = db.items.filter(i => i.type === 'folder' && live(i)).sort((a, b) => (path(a) + ' › ' + a.name).localeCompare(path(b) + ' › ' + b.name, 'hu', {numeric: true}));
     $('#summary').textContent = `${fs.length} mappa`;
-    $('#rows').innerHTML = fs.length ? fs.map(f => `<div class="row nrow" data-id="${f.id}" data-fgo="${f.id}" data-drop="${f.id}" draggable="${!coarse}"><svg class="ico" style="color:var(--a1)"><use href="#i-folderF"/></svg><div style="min-width:0"><div class="nN">${esc(f.name)}</div><div class="nP">${path(f) ? esc(path(f)) + ' · ' : ''}${kids(f.id).length} elem</div></div><span class="nK"></span><span class="nD">${fmtD(f.mod)}</span></div>`).join('')
+    $('#rows').innerHTML = fs.length ? fs.map(f => `<div class="row nrow" data-id="${f.id}" data-fgo="${f.id}" data-drop="${f.id}" draggable="${!coarse}"><svg class="ico" style="color:var(--a1)"><use href="#i-folderF"/></svg><div style="min-width:0"><div class="nN">${esc(f.name)}</div><div class="nP">${path(f) ? esc(path(f)) + ' · ' : ''}${kids(f.id).length} elem${f.exam && f.exam.ts > Date.now() ? ` · <b class="fEx">Vizsga ${new Date(f.exam.ts).toLocaleDateString('hu-HU', {month: 'short', day: 'numeric'})}</b>` : ''}</div></div><span class="nK"></span><span class="nD">${fmtD(f.mod)}</span></div>`).join('')
       : '<p class="muted" style="padding:20px">Még nincs mappád. Hozz létre egyet az „Új mappa” gombbal.</p>';
     return;
   }
@@ -2589,7 +2592,8 @@ function updBar() {
   const sel = byId(ui.sel);
   document.querySelectorAll('#bar [data-act]').forEach(b => {
     if (b.dataset.act === 'newFolder' || b.dataset.act === 'newNote') return;
-    b.disabled = !sel || (b.dataset.act === 'prio' && sel.type !== 'note');
+    if (b.dataset.act === 'fexam') { b.hidden = !ui.cur; const fx = byId(ui.cur); b.innerHTML = `<svg class="ico"><use href="#i-cal"/></svg> ${fx && fx.exam && fx.exam.ts > Date.now() ? 'Vizsga: ' + new Date(fx.exam.ts).toLocaleDateString('hu-HU', {month: 'short', day: 'numeric'}) : 'Vizsga a mappára'}`; return; }
+    b.disabled = !sel;
   });
 }
 function selectRow(id) {
@@ -4634,9 +4638,11 @@ $('#bar').onclick = async e => {
     const name = await askName('Új dokumentum neve');
     if (!name) return;
     const n = makeNote(name, ui.cur);
+    const fe = inhExam(ui.cur); if (fe) n.exam = {...fe, set: Date.now()};
     db.items.push(n); markItem(n.id); persist();
     return openItem(n.id);
   }
+  if (act === 'fexam') { const f = byId(ui.sel) && byId(ui.sel).type === 'folder' ? byId(ui.sel) : byId(ui.cur); return f && f.type === 'folder' ? folderExam(f) : null; }
   const it = byId(ui.sel);
   if (!it) return;
   if (act === 'open') return openItem(it.id);
@@ -4651,6 +4657,8 @@ $('#bar').onclick = async e => {
     if (r) { setMode(it, r.values.m); render(); }
     return;
   }
+  if (act === 'fexam') { const f = byId(ui.sel) && byId(ui.sel).type === 'folder' ? byId(ui.sel) : byId(ui.cur); return f && f.type === 'folder' ? folderExam(f) : null; }
+  if (act === 'prio' && it.type === 'folder') return folderPrio(it);
   if (act === 'prio') {
     const r = await dialog({title: 'Prioritás', fields: [{name: 'p', label: it.name, options: [['aktiv', '● Most tanulom'], ['nincs', '○ Nincs prioritás (a végére kerül)'], ['szunet', '❚❚ Szünetel (nem jön elő)']], value: it.prio}], actions: [{label: 'Mentés', key: 'ok', primary: true}, {label: 'Mégse', key: null}]});
     if (r) { it.prio = r.values.p; it.mod = Date.now(); markItem(it.id); persist(); render(); }
@@ -4667,6 +4675,55 @@ $('#bar').onclick = async e => {
   }
   if (act === 'del') trashItem(it);
 };
+
+
+/* egész mappa (tantárgy) vizsgára: minden benne lévő dokumentum ugyanazt a vizsgadátumot kapja, az újak is öröklik */
+const folderDocs = fid => allIds(fid).map(byId).filter(i => i && i.type === 'note' && !i.blk && live(i));
+function inhExam(pid) { for (let f = byId(pid); f; f = byId(f.parentId)) if (f.exam && f.exam.ts > Date.now()) return f.exam; return null; }
+async function folderExam(f) {
+  const ds = folderDocs(f.id), e = f.exam || (ds.find(d => d.exam) || {}).exam || null, st = f.study || {};
+  const r = await dialog({
+    title: 'Vizsga a mappára',
+    msg: `„${f.name}” mappa: ${ds.length} dokumentum (az almappákkal együtt) kapja meg ezt a vizsgadátumot, és az ide később létrehozottak is.`,
+    fields: [
+      {name: 'date', label: 'Vizsga dátuma', type: 'date', value: e ? e.date : ''},
+      {name: 'mode', label: 'Ütemezés', options: [['kvota', 'Kvóta: egyenletes napi új kártya'], ['cel', 'Célzott: ismétlés a vizsga előtt']], value: e ? e.mode : 'kvota'},
+      {name: 'kind', label: 'Vizsga típusa (Milly ehhez igazítja a kérdéseit)', options: [['', 'Még nem tudom'], ['irasbeli', 'Írásbeli'], ['szobeli', 'Szóbeli']], value: st.kind || ''},
+      {name: 'essay', label: 'Írásbelin lesz esszé / fogalmazás?', options: [['', 'Nem tudom'], ['1', 'Igen'], ['0', 'Nem, csak teszt']], value: st.essay == null ? '' : (st.essay ? '1' : '0')}
+    ],
+    actions: [{label: 'Mentés', key: 'ok', primary: true}, {label: 'Vizsga törlése', key: 'clear', danger: true}, {label: 'Mégse', key: null}]
+  });
+  if (!r) return;
+  const now = Date.now(), old = f.exam ? f.exam.date : null;
+  if (r.key === 'clear') {
+    f.exam = null;
+    ds.forEach(n => { if (n.exam && (!old || n.exam.date === old)) { n.exam = null; n.mod = now; markItem(n.id); syncBlocks(n); } });
+    toast('A mappa vizsgája törölve');
+  } else {
+    if (!r.values.date) return toast('Adj meg dátumot');
+    const ex = {date: r.values.date, ts: examTs(r.values.date), mode: r.values.mode};
+    f.exam = {...ex, set: f.exam && f.exam.date === ex.date && f.exam.set || now};
+    const sd = {}; if (r.values.kind) sd.kind = r.values.kind; if (r.values.essay) sd.essay = r.values.essay === '1';
+    f.study = sd;
+    ds.forEach(n => {
+      n.exam = {...ex, set: n.exam && n.exam.date === ex.date && n.exam.set || now};
+      n.study = {...(n.study || {}), ...sd};
+      if (n.mode === 'jegyzet') n.mode = 'tanulas';
+      n.mod = now; markItem(n.id); syncBlocks(n);
+    });
+    toast(`Vizsga beállítva: ${ds.length} dokumentum`);
+  }
+  f.mod = now; markItem(f.id); persist(); render();
+}
+async function folderPrio(f) {
+  const ds = folderDocs(f.id);
+  const r = await dialog({title: 'Prioritás a mappára', msg: `${ds.length} dokumentum kapja meg.`, fields: [{name: 'p', label: f.name, options: [['aktiv', '● Most tanulom'], ['nincs', '○ Nincs prioritás (a végére kerül)'], ['szunet', '❚❚ Szünetel (nem jön elő)']], value: f.prio || 'aktiv'}], actions: [{label: 'Mentés', key: 'ok', primary: true}, {label: 'Mégse', key: null}]});
+  if (!r) return;
+  const now = Date.now();
+  f.prio = r.values.p; f.mod = now; markItem(f.id);
+  ds.forEach(n => { n.prio = r.values.p; n.mod = now; markItem(n.id); });
+  persist(); render();
+}
 
 let editT = null;
 $('#noteName').oninput = e => { const n = byId(ui.noteId); if (!n) return; n.name = e.target.value; n.mod = Date.now(); markItem(n.id); persist(); };
@@ -5059,6 +5116,11 @@ function itemItems(id) {
     if (learnable(n)) its.push({l: n.ladder.done ? 'Tanulási útvonal' : 'Tanulás', ic: 'i-path', run: () => openPath(id)});
     its.push({l: 'Milly', ic: 'i-spark', run: () => { openItem(id); openMilly(); }});
   }
+  if (n.type === 'folder') {
+    its.push({l: n.exam && n.exam.ts > Date.now() ? 'Vizsga módosítása…' : 'Vizsga a mappára…', ic: 'i-cal', run: () => folderExam(n)});
+    if (n.exam && n.exam.ts > Date.now()) its.push({l: 'Vizsgaterv', ic: 'i-target', run: () => openPlan(n.exam.date)});
+    its.push({l: 'Prioritás…', ic: 'i-flame', run: () => folderPrio(n)});
+  }
   if (!n.blk) {
     its.push('-', {l: 'Átnevezés', ic: 'i-edit', run: () => fileAct('rename', id)}, {l: 'Áthelyezés', ic: 'i-folderF', run: () => fileAct('move', id)});
     if (n.type === 'note') its.push({l: 'Mód…', ic: 'i-cards', run: () => fileAct('mode', id)}, {l: 'Prioritás…', ic: 'i-cal', run: () => fileAct('prio', id)});
@@ -5102,7 +5164,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.11.28 22:12';
+const APP_V = '2026.11.30 09:20';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
