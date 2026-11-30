@@ -1072,6 +1072,17 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
 @media (max-width:760px){#planDlg .plBox{left:0;right:0;bottom:0;top:auto;transform:none;width:auto;max-height:90dvh;border-radius:20px 20px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}.plR{grid-template-columns:84px 1fr}}
 .fEx{color:var(--warn)}
 #bar .fexamB{color:var(--warn);border-color:rgba(251,191,36,.4)}#bar .fexamB[hidden]{display:none!important}
+#nOff.on{color:var(--bad);border-color:rgba(251,113,133,.45)}
+.ftree{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(var(--fg),.02)}
+.ftRow{display:flex;align-items:center;gap:6px;padding:0 12px 0 calc(6px + var(--d) * 20px);min-height:52px;border-top:1px solid var(--line)}
+.ftRow:first-child{border-top:0}
+.ftRow .ftTg{flex:none;width:36px;height:44px;border:0;background:none;color:var(--muted);font-size:16px;padding:0;display:grid;place-items:center}
+.ftRow .ftN{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;padding:12px 0}
+.ftRow .ftN>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftRow.doc .ftN{font-weight:500}.ftRow .ftC{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ftRow:hover{background:rgba(var(--fg),.04)}
+.scI.okP{border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.10)}.scI.badP{border-color:rgba(251,113,133,.7);background:rgba(251,113,133,.12);animation:gNo .5s ease}
+.phase span.lvN{letter-spacing:.08em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1242,7 +1253,7 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
         </div>
         <div id="blkStrip" class="card" hidden></div>
         <details id="noteMore"><summary><svg class="ico"><use href="#i-more"/></svg>Dokumentum beállításai és műveletek<svg class="ico chev"><use href="#i-chev"/></svg></summary>
-        <div id="noteModeRow"><div class="seg" id="modeSeg"><button type="button" data-mode="jegyzet">Jegyzet</button><button type="button" data-mode="tanulas">Tanulás</button><button type="button" data-mode="kartya">Kártya</button></div><button class="ghost" id="nBlocks" hidden></button><span class="muted small" id="modeHint"></span></div>
+        <div id="noteModeRow"><div class="seg" id="modeSeg"><button type="button" data-mode="jegyzet">Jegyzet</button><button type="button" data-mode="tanulas">Tanulás</button><button type="button" data-mode="kartya">Kártya</button></div><button class="ghost" id="nBlocks" hidden></button><span class="muted small" id="modeHint"></span><button class="ghost" id="nOff"></button></div>
         <div id="noteActions">
           <button class="primary" id="nLearn">Tanulás</button>
           <button id="nReview">Ismétlés ebből</button>
@@ -1250,7 +1261,7 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
           <button id="nAiCards"><svg class="ico"><use href="#i-spark"/></svg> AI kártyák</button>
           <button id="nChat">Milly</button>
           <button id="nExam">Vizsga</button>
-          <select id="nPrio" title="Prioritás"><option value="aktiv">● Most tanulom</option><option value="nincs">○ Nincs prioritás</option><option value="szunet">❚❚ Szünetel</option></select>
+          <select id="nPrio" title="Prioritás"><option value="aktiv">● Most tanulom</option><option value="nincs">○ Nincs prioritás</option><option value="szunet">❚❚ Szünetel</option><option value="ki">✕ Kikapcsolva</option></select>
         </div>
         <div>
           <div class="row-between"><span class="stats" id="noteStats"></span><span class="stats" id="examInfo"></span></div>
@@ -1499,7 +1510,7 @@ function fixItem(i) {
   if (i.type === 'note') {
     if (typeof i.text !== 'string') i.text = '';
     if (i.exam === undefined) i.exam = null;
-    if (!['aktiv', 'nincs', 'szunet'].includes(i.prio)) i.prio = 'aktiv';
+    if (!['aktiv', 'nincs', 'szunet', 'ki'].includes(i.prio)) i.prio = 'aktiv';
     if (!i.ladder || typeof i.ladder !== 'object') i.ladder = {step: 1, done: false};
     if (i.ladder.v === 2) {
       /* 12 szintes létra: a Sorbarendezés, Kitöltés, Szóválasztás nehéz szintje megszűnt */
@@ -1579,7 +1590,8 @@ const makeFolder = (name, parentId) => ({id: uid(), type: 'folder', name, parent
 const srsOf = id => db.srs[id] || (db.srs[id] = {});
 const notes = () => db.items.filter(i => i.type === 'note' && live(i));
 const docs = () => notes().filter(i => !i.blk);
-const learnable = n => !!n && (n.blk || n.mode === 'tanulas');
+/* a „Kikapcsolva” prioritású dokumentum (és blokkjai) kimarad a tanulásból és a vizsgából */
+const learnable = n => !!n && (n.blk || n.mode === 'tanulas') && (n.blk ? byId(n.blk) || n : n).prio !== 'ki';
 const blocksOf = n => db.items.filter(i => i.blk === n.id && live(i)).sort((a, b) => (a.bi || 0) - (b.bi || 0));
 const dispName = n => { if (!n) return ''; if (!n.blk) return n.name || 'Névtelen'; const p = byId(n.blk); return (p ? (p.name || 'Névtelen') + ' – ' : '') + (n.name || 'Blokk'); };
 
@@ -1795,7 +1807,7 @@ function groupByDoc(list) {
 }
 function buildQueue(now, noteId) {
   const today = dayKey(now), t0 = dayStart(now), due = [], stale = [], fresh = [];
-  const list = notes().filter(n => noteId ? n.id === noteId : n.prio !== 'szunet').sort((a, b) => (a.prio === 'aktiv' ? 0 : 1) - (b.prio === 'aktiv' ? 0 : 1));
+  const list = notes().filter(n => noteId ? n.id === noteId : n.prio !== 'szunet' && (n.blk ? byId(n.blk) || n : n).prio !== 'ki').sort((a, b) => (a.prio === 'aktiv' ? 0 : 1) - (b.prio === 'aktiv' ? 0 : 1));
   let used = 0;
   notes().forEach(n => { if (!isKvota(n, now)) used += introducedToday(n.id, today); });
   let room = Math.max(0, dailyOf('newPerDay') - used);
@@ -2278,7 +2290,7 @@ function paperCard(n, withBtn) {
 /* --- vizsgaterv --- */
 function examGroups(now) {
   const g = new Map();
-  docs().forEach(n => { if (n.exam && n.exam.ts > now) { if (!g.has(n.exam.date)) g.set(n.exam.date, []); g.get(n.exam.date).push(n); } });
+  docs().forEach(n => { if (n.exam && n.exam.ts > now && n.prio !== 'ki') { if (!g.has(n.exam.date)) g.set(n.exam.date, []); g.get(n.exam.date).push(n); } });
   return [...g.entries()].map(([date, ns]) => examPlan(date, ns, now)).sort((a, b) => a.ts - b.ts);
 }
 function examPlan(date, ns, now) {
@@ -2530,16 +2542,31 @@ function renderFiles() {
   if (ui.sel && !byId(ui.sel)) ui.sel = null;
   updBar();
   if (fold(ui.q).length >= 2) return renderHits();
-  $('#fSub').textContent = ui.cur ? 'A mappa tartalma.' : ui.recent ? 'A legutóbb módosított jegyzeteid.' : 'Az összes mappád. Nyiss meg egyet.';
+  $('#fSub').textContent = ui.cur ? 'A mappa tartalma.' : ui.recent ? 'A legutóbb módosított jegyzeteid.' : 'A mappáid fában: a nyíl lenyitja, a név megnyitja.';
   $('#foldAcc').hidden = true;
   $('#filesView').classList.toggle('root', !ui.cur);
   if (!ui.cur && !ui.recent) {
     $('#curTitle').textContent = 'Összes mappa';
-    const path = f => crumbs(f.parentId).map(p => p.name).join(' › ');
-    const fs = db.items.filter(i => i.type === 'folder' && live(i)).sort((a, b) => (path(a) + ' › ' + a.name).localeCompare(path(b) + ' › ' + b.name, 'hu', {numeric: true}));
+    /* mappafa, mint a gépes oldalsávban: a nyíl lenyitja, a név megnyitja a mappát */
+    const fs = db.items.filter(i => i.type === 'folder' && live(i));
+    const ex = f => f.exam && f.exam.ts > Date.now() ? ` <b class="fEx">Vizsga ${new Date(f.exam.ts).toLocaleDateString('hu-HU', {month: 'short', day: 'numeric'})}</b>` : '';
+    const byName = (a, b) => (a.name || '').localeCompare(b.name || '', 'hu', {numeric: true});
+    const rows = [];
+    const walk = (pid, d) => {
+      kids(pid).filter(i => i.type === 'folder').sort(byName).forEach(f => {
+        const open = ui.open.has(f.id), sub = kids(f.id), has = sub.some(k => k.type === 'folder' || (k.type === 'note' && !k.blk));
+        rows.push(`<div class="ftRow fold" style="--d:${d}" data-id="${f.id}" data-drop="${f.id}" draggable="${!coarse}"><button class="ftTg" data-ftg="${f.id}" aria-label="Lenyitás">${has ? (open ? '▾' : '▸') : ''}</button><span class="ftN" data-fgo="${f.id}"><svg class="ico" style="color:var(--a1)"><use href="#i-folderF"/></svg><span>${esc(f.name)}${ex(f)}</span></span><span class="ftC">${sub.filter(k => !k.blk && live(k)).length}</span></div>`);
+        if (open) {
+          walk(f.id, d + 1);
+          sub.filter(k => k.type === 'note' && !k.blk && live(k)).sort(byName).forEach(n => rows.push(`<div class="ftRow doc" style="--d:${d + 1}" data-id="${n.id}" data-fopen="${n.id}" draggable="${!coarse}"><span class="ftTg"></span><span class="ftN"><svg class="ico"><use href="#i-doc"/></svg><span>${esc(n.name || 'Névtelen')}</span></span><span class="ftC">${n.prio === 'ki' ? '✕' : n.mode === 'tanulas' ? (n.ladder.done ? '✓' : stTxt(n)) : ''}</span></div>`));
+        }
+      });
+    };
+    walk(null, 0);
+    /* a mappán kívüli dokumentumok a fa alján */
+    kids(null).filter(k => k.type === 'note' && !k.blk && live(k)).sort(byName).forEach(n => rows.push(`<div class="ftRow doc" style="--d:0" data-id="${n.id}" data-fopen="${n.id}" draggable="${!coarse}"><span class="ftTg"></span><span class="ftN"><svg class="ico"><use href="#i-doc"/></svg><span>${esc(n.name || 'Névtelen')}</span></span><span class="ftC">${n.prio === 'ki' ? '✕' : n.mode === 'tanulas' ? (n.ladder.done ? '✓' : stTxt(n)) : ''}</span></div>`));
     $('#summary').textContent = `${fs.length} mappa`;
-    $('#rows').innerHTML = fs.length ? fs.map(f => `<div class="row nrow" data-id="${f.id}" data-fgo="${f.id}" data-drop="${f.id}" draggable="${!coarse}"><svg class="ico" style="color:var(--a1)"><use href="#i-folderF"/></svg><div style="min-width:0"><div class="nN">${esc(f.name)}</div><div class="nP">${path(f) ? esc(path(f)) + ' · ' : ''}${kids(f.id).length} elem${f.exam && f.exam.ts > Date.now() ? ` · <b class="fEx">Vizsga ${new Date(f.exam.ts).toLocaleDateString('hu-HU', {month: 'short', day: 'numeric'})}</b>` : ''}</div></div><span class="nK"></span><span class="nD">${fmtD(f.mod)}</span></div>`).join('')
-      : '<p class="muted" style="padding:20px">Még nincs mappád. Hozz létre egyet az „Új mappa” gombbal.</p>';
+    $('#rows').innerHTML = rows.length ? `<div class="ftree">${rows.join('')}</div>` : '<p class="muted" style="padding:20px">Még nincs mappád. Hozz létre egyet az „Új mappa” gombbal.</p>';
     return;
   }
   if (!ui.cur) {
@@ -2665,7 +2692,12 @@ function renderMode(n) {
   const bl = blocksOf(n), nb = $('#nBlocks');
   nb.hidden = !bl.length;
   nb.textContent = bl.length + ' tanulóblokk';
+  const off = $('#nOff'), t = n.blk ? byId(n.blk) || n : n;
+  off.classList.toggle('on', t.prio === 'ki');
+  off.textContent = t.prio === 'ki' ? '✕ Kikapcsolva a tanulásból · bekapcsolás' : 'Kikapcsolás a tanulásból';
+  off.title = 'Kikapcsolva: nem kerül tanulásba, ismétlésbe és a vizsgatervbe sem (a mappa vizsgája sem vonatkozik rá).';
 }
+$('#nOff').onclick = () => { const n0 = byId(ui.noteId); if (!n0) return; const n = n0.blk ? byId(n0.blk) || n0 : n0; n.prio = n.prio === 'ki' ? 'aktiv' : 'ki'; n.mod = Date.now(); markItem(n.id); persist(); updateNoteStats(); toast(n.prio === 'ki' ? 'Kikapcsolva: nem tanulod, és nincs a vizsgában' : 'Újra a tanulásban'); };
 function setMode(n, mode, quiet) {
   if (!n || n.blk || n.mode === mode) return;
   n.mode = mode; n.mod = Date.now(); markItem(n.id); cardCache.delete(n.id);
@@ -2710,7 +2742,7 @@ const llSave = () => { try { localStorage.setItem('memo-llf', JSON.stringify({st
 const LL_ST = [['aktiv', 'Tanulandó'], ['folyamat', 'Folyamatban'], ['uj', 'Nem kezdett'], ['esedekes', 'Ismétlés esedékes'], ['kesz', 'Megtanult'], ['vizsga', 'Vizsgás'], ['szunet', 'Szüneteltetett'], ['mind', 'Mind']];
 function llStatus(n, now) {
   if (n.ladder.done) { const S = (db.srs[n.id] || {}).doc; return S && S.due <= now ? 'esedekes' : 'kesz'; }
-  if ((topDoc(n) || n).prio === 'szunet') return 'szunet';
+  if (['szunet', 'ki'].includes((topDoc(n) || n).prio)) return 'szunet';
   return n.ladder.step === 1 && !starsOf(n, 1) ? 'uj' : 'folyamat';
 }
 const llExam = n => { const t = topDoc(n) || n; return t.exam && t.exam.ts ? t.exam.ts : 0; };
@@ -2830,12 +2862,12 @@ function renderPath() {
     return `<button class="pnode ${cls}${an}" data-step="${s}" style="--x:${X[k++ % 4]}px"><span class="disc">${inner}</span><span class="nl">${SHORT[s]}</span>${under}</button>`;
   };
   PHASES.forEach(([name, steps], pi) => {
-    h += `<div class="phase"><span>${['I', 'II', 'III', 'IV', 'V'][pi]}</span><b>${name}</b><i></i></div>`;
+    h += `<div class="phase"><span class="lvN">${pi + 1}. szint</span><b>${name}</b><i></i></div>`;
     steps.forEach(s => { h += node(s); });
   });
   h += `<div class="phase"><span>✦</span><b>Ismétlés</b><i></i></div>`;
   h += `<button class="pnode trophy ${n.ladder.done ? 'done' : 'lock'}${a && a.step === NL + 1 ? ' justUnlocked' : ''}" data-step="${NL + 1}"><span class="disc">${svgI('i-trophy')}</span><span class="nl">${n.ladder.done ? 'Az ismétlésben' : 'Cél: az ismétlés'}</span></button>`;
-  h += `<div class="phase free"><span>+</span><b>${FREE[0]}</b><i></i></div><p class="freeHint">Bármikor elérhető. Nem számít bele a haladásba.</p>`;
+  h += `<div class="phase free"><span class="lvN">Extra</span><b>${FREE[0]}</b><i></i></div><p class="freeHint">Bármikor elérhető. Nem számít bele a haladásba.</p>`;
   FREE[1].forEach(s => { h += node(s); });
   $('#pathMap').innerHTML = h;
   ui.anim = null;
@@ -3196,10 +3228,11 @@ function buildFoot() {
   }
   const full = ls.step >= 5 || ls.mode === 'rev';
   const hint = ls.mode === 'rev' ? 'Gépeld be a szöveget fejből. Bekezdésenként az első hiba figyelmeztet, a második egy életbe kerül.' : HINTS[ls.step];
-  f.innerHTML = `<div id="lHint">${hint}</div><input id="lIn"${full ? '' : ' class="hideIn" aria-label="Kezdőbetűk"'} type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="${full ? 'Írd a szót…' : ''}">${full ? '' : '<button class="ghost" id="lKbd"><svg class="ico"><use href="#i-kbd"/></svg> Billentyűzet</button>'}${full && canDictate() ? '<button class="mic" id="lMic" title="Diktálás: mondd ki a szöveget"><svg class="ico"><use href="#i-mic"/></svg></button>' : ''}`;
+  f.innerHTML = `<div id="lHint">${hint}</div><input id="lIn"${full ? '' : ' class="hideIn" aria-label="Kezdőbetűk"'} type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="${full ? 'Írd a szót…' : ''}">${full ? '' : '<button class="ghost" id="lKbd"><svg class="ico"><use href="#i-kbd"/></svg> Billentyűzet</button>'}${full && ls.mode !== 'rev' && voiceOk() ? '<button class="mic" id="lMic" title="Beszéd: mondd fejből a szöveget"><svg class="ico"><use href="#i-mic"/></svg></button><button class="ghost small" id="lSkipW" title="Felfedi a szót, hibának számít">Nem jut eszembe</button>' : ''}`;
   const kb = $('#lKbd'); if (kb) kb.onclick = () => { const i = $('#lIn'); i && i.focus(); };
   const mic = $('#lMic');
-  if (mic) mic.onclick = () => dictate(mic, t => { t.split(/\s+/).forEach(w => { if (w && ls && !ls.ended && !ls.busy) submitWord(w); }); const i = $('#lIn'); i && i.focus(); });
+  if (mic) mic.onclick = () => engMic(mic);
+  const sk = $('#lSkipW'); if (sk) sk.onclick = () => { if (ls && !ls.ended && !ls.busy) submitWord('xqzx'); };
   const inp = $('#lIn');
   ls.consumed = 0;
   inp.addEventListener('input', onLearnInput);
@@ -3302,6 +3335,32 @@ function firstLetter(ch) {
   wrong(j);
   if (!ls.busy) { updTok(j); shakeEl(ls.spans[j]); }
 }
+
+/* Gépelés hanggal: a kimondott szavakat sorban a következő szóhoz méri; ami nem illik, azt figyelmen kívül hagyja (újra mondható) */
+const HU_NUM = {nulla: '0', egy: '1', első: '1', kettő: '2', két: '2', második: '2', három: '3', harmadik: '3', négy: '4', negyedik: '4', öt: '5', ötödik: '5', hat: '6', hatodik: '6', hét: '7', hetedik: '7', nyolc: '8', nyolcadik: '8', kilenc: '9', kilencedik: '9', tíz: '10', tizedik: '10', tizenegy: '11', tizenkettő: '12', húsz: '20'};
+function engVoice(text, final) {
+  if (!ls || ls.ended || ls.game) return;
+  const ws = String(text || '').split(/\s+/).filter(Boolean);
+  const upto = final ? ws.length : ws.length - 1;
+  ls.vSess = ls.vSess || 0;
+  for (let k = ls.vSess; k < upto; k++) {
+    if (!ls || ls.ended || ls.busy) break;
+    const t = ls.toks[ls.i]; if (!t) break;
+    const raw = ws[k].toLowerCase(), w = fold(HU_NUM[raw] || raw), tf = fold(t.w);
+    if (!w) continue;
+    if (w === tf || (!/\d/.test(tf) && matchWord(w, tf, 'med') !== 'bad')) submitWord(t.w);
+  }
+  ls.vSess = Math.max(ls.vSess, upto);
+  if (final) ls.vSess = 0;
+}
+function engMic(btn) {
+  if (VOICE.on && VOICE.h) { voiceListen(false); VOICE.h = null; btn.classList.remove('on'); const i = $('#lIn'); i && i.focus(); return; }
+  if (!voiceOk()) return toast('Ezen az eszközön nincs beszédfelismerés');
+  VOICE.h = engVoice; ls.vSess = 0; btn.classList.add('on');
+  toast('Mondd fejből a szöveget, szóról szóra halad');
+  voiceListen(true);
+}
+
 function submitWord(word) {
   if (!ls || ls.busy || ls.ended || !fold(word)) return;
   const j = ls.i, t = ls.toks[j];
@@ -3332,6 +3391,7 @@ function revealNext() {
 }
 function finishRun(pass) {
   if (!ls || ls.ended) return;
+  if (VOICE.h) { VOICE.h = null; voiceListen(false); }
   ls.ended = true; ls.busy = false;
   hideWarn(); learnTick();
   const n = byId(ls.noteId);
@@ -3573,6 +3633,8 @@ function gErr(j) {
   if (j != null && ls.toks[j]) recordErr(ls.toks[j].f);
   buzz();
   if (ls.mode === 'practice') return;
+  /* Sorbarendezés, Kitöltés, Szóválasztás: minden hiba egy élet, figyelmeztetés nélkül */
+  if (['scr', 'blk', 'mc'].includes(ls.game)) { gLoseHeart(); return; }
   const p = j != null && ls.toks[j] ? ls.toks[j].p : -1;
   if (p !== ls.para) { ls.para = p; ls.pe = 0; }
   ls.pe++;
@@ -3702,7 +3764,7 @@ function gScrStart() {
 }
 function gScrDraw() {
   $('#lText').innerHTML = `<div class="scHint">Fogd meg és húzd a darabokat a helyes sorrendbe.</div><div id="scList">${ls.order.map(i => `<div class="scI" data-i="${i}"><span class="hdl" aria-label="Húzás">${svgI('i-grip')}</span><span class="scT">${esc(ls.chunks[i].text)}</span></div>`).join('')}</div>`;
-  $('#lFootIn').innerHTML = `<div id="lHint">Ha kész vagy, ellenőrizd. Csak egyszer lehet.</div><button class="primary xl" id="gCheck">Ellenőrzés</button>`;
+  $('#lFootIn').innerHTML = `<div id="lHint">Ha kész vagy, ellenőrizd. Minden rossz ellenőrzés egy életbe kerül.</div><button class="primary xl" id="gCheck">Ellenőrzés</button>`;
   gInfo(0, 1, ls.order.length + ' darab');
 }
 function gScrDragInit() {
@@ -3736,16 +3798,24 @@ function gScrDragInit() {
       it.removeAttribute('style'); it.classList.remove('drag');
       list.insertBefore(it, ph); ph.remove();
       ls.order = [...list.children].map(x => +x.dataset.i);
+      list.querySelectorAll('.okP,.badP').forEach(x => x.classList.remove('okP', 'badP'));
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });
 }
 function gScrCheck() {
-  const ord = ls.order;
-  ls.first = ord.filter((x, i) => x === i).length;
-  ls.errs = ord.length - ls.first;
+  if (ls.busy) return;
+  const ord = ls.order, ok = ord.filter((x, i) => x === i).length;
+  if (ls.checks == null) { ls.checks = 0; ls.first = ok; }
+  ls.checks++;
   learnTick();
-  gFinish(true);
+  if (ok === ord.length) { sfx('ok'); ls.errs = ord.length - ls.first; return gFinish(true); }
+  /* rossz helyen lévő darabok pirosan villannak, a jók zöldek; egy élet, és lehet tovább rendezni */
+  ls.errs++;
+  [...$('#scList').children].forEach((el, i) => { el.classList.remove('okP', 'badP'); void el.offsetWidth; el.classList.add(+el.dataset.i === i ? 'okP' : 'badP'); });
+  sfx('bad'); buzz();
+  if (ls.mode === 'practice') return toast(`${ord.length - ok} darab még rossz helyen van`);
+  gLoseHeart(`${ord.length - ok} darab még rossz helyen van`);
 }
 
 /* --- Kitöltés és Szóválasztás --- */
@@ -3880,13 +3950,9 @@ function gFinish(completed) {
   const now = Date.now(), lvl = ls.lvl, mode = ls.mode, read = ls.game === 'read' || ls.game === 'tap';
   voiceListen(false); if (ls.vTimer) clearInterval(ls.vTimer);
   const score = read ? 100 : Math.round(100 * ls.first / Math.max(1, ls.steps));
-  let pass = completed && ls.hearts > 0 && (read || score >= 80);
-  /* 80% alatt egy szív, ha még van */
-  let below = false;
-  if (completed && !read && score < 80 && ls.hearts > 0 && mode === 'learn') {
-    below = true; ls.hearts--; ls.lost++;
-    n.ladder.lives = ls.hearts > 0 ? ls.hearts : 3;
-  }
+  /* a gépelés nélküli játékokban fix 3 élet: aki végigér élettel, továbbjut */
+  const pass = completed && ls.hearts > 0;
+  const below = false;
   const failHard = mode === 'learn' && ls.hearts <= 0;
   const stars = score >= 100 ? 3 : score >= 90 ? 2 : 1;
   /* eredmény mentése játékonként és szintenként */
@@ -4046,14 +4112,15 @@ function voiceListen(on) {
   try { if (AND && AND.canListen && AND.canListen()) { AND.startListen('hu-HU'); return; } } catch (e) {}
   if (!SR) return gVoiceErr('nosupport');
   const r = new SR(); r.lang = 'hu-HU'; r.continuous = true; r.interimResults = true;
-  r.onresult = e => { let txt = '', fin = true; for (let i = 0; i < e.results.length; i++) { txt += ' ' + e.results[i][0].transcript; if (!e.results[i].isFinal) fin = false; } gVoiceHeard(txt, false); r._last = txt; };
+  r.onresult = e => { let txt = '', fin = true; for (let i = 0; i < e.results.length; i++) { txt += ' ' + e.results[i][0].transcript; if (!e.results[i].isFinal) fin = false; } (VOICE.h || gVoiceHeard)(txt, false); r._last = txt; };
   r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') gVoiceErr('perm'); };
-  r.onend = () => { if (ls && ls.vw) ls.vbase = ls.vp; if (VOICE.on && VOICE.r === r && ls && !ls.ended) { try { r.start(); } catch (err) {} } };
+  r.onend = () => { if (ls && ls.vw) ls.vbase = ls.vp; if (ls) ls.vSess = 0; if (VOICE.on && VOICE.r === r && ls && !ls.ended) { try { r.start(); } catch (err) {} } };
   VOICE.r = r;
   try { r.start(); } catch (e) { gVoiceErr('start'); }
 }
 function gVoiceErr(code) {
   VOICE.on = false;
+  if (VOICE.h) { const m = $('#lMic'); if (m) m.classList.remove('on'); toast(code === 'perm' ? 'Nincs engedély a mikrofonhoz' : 'A beszédfelismerés nem indult el'); return; }
   const t = $('#vTxt'); if (!t) return;
   t.textContent = code === 'perm' ? 'Nincs engedély a mikrofonhoz. Engedélyezd, vagy lépj tovább a gépelésre.' : code === 'nosupport' ? 'Ezen az eszközön nem érhető el a beszédfelismerés.' : 'A beszédfelismerés nem indult el. Próbáld újra, vagy lépj tovább.';
   $('#vStat').classList.remove('on');
@@ -4061,8 +4128,8 @@ function gVoiceErr(code) {
 }
 /* az Android app natív felismerője ide küldi az eredményt */
 window.memoSpeech = (kind, text) => {
-  if (kind === 'partial') gVoiceHeard(text, false);
-  else if (kind === 'final') gVoiceHeard(text, true);
+  if (kind === 'partial') (VOICE.h || gVoiceHeard)(text, false);
+  else if (kind === 'final') (VOICE.h || gVoiceHeard)(text, true);
   else if (kind === 'error') gVoiceErr(text === 'perm' ? 'perm' : 'start');
 };
 /* közös létra-léptetés (játékok és gépelés) */
@@ -4108,6 +4175,7 @@ function ladderAfter(n, lvl, mode, pass, stars, failHard) {
 
 function closeLearn() {
   if (!ls) return;
+  if (VOICE.h) { VOICE.h = null; voiceListen(false); }
   voiceListen(false); if (ls.vTimer) clearInterval(ls.vTimer);
   if (!ls.ended) learnTick();
   const wasRev = ls.mode === 'rev', ended = ls.ended, pass = ls.revPass, nid = ls.noteId;
@@ -4527,9 +4595,14 @@ $('#crumbs').onclick = e => {
 };
 let noClick = 0;
 $('#foldList').onclick = e => { const f = e.target.closest('[data-fgo]'); if (f) goFolder(f.dataset.fgo); };
-$('#rows').addEventListener('click', e => { const f = e.target.closest('[data-fgo]'); if (f) { ui.recent = false; goFolder(f.dataset.fgo); } });
+$('#rows').addEventListener('click', e => {
+  const t = e.target.closest('[data-ftg]'); if (t) { const id = t.dataset.ftg; ui.open.has(id) ? ui.open.delete(id) : ui.open.add(id); return renderFiles(); }
+  const o = e.target.closest('[data-fopen]'); if (o) return openItem(o.dataset.fopen);
+  const f = e.target.closest('[data-fgo]'); if (f) { ui.recent = false; goFolder(f.dataset.fgo); }
+});
 $('#rows').onclick = e => {
   if (Date.now() < noClick) return;
+  if (e.target.closest('.ftree')) { const r = e.target.closest('.ftRow'); if (r && !coarse && !e.target.closest('[data-ftg],[data-fgo],[data-fopen]')) selectRow(r.dataset.id); return; }
   const xp = e.target.closest('[data-xp]');
   if (xp) { ui.xp = ui.xp || new Set(); const id = xp.dataset.xp; if (ui.xp.has(id)) ui.xp.delete(id); else ui.xp.add(id); return renderFiles(); }
   const h = e.target.closest('[data-open]');
@@ -4541,7 +4614,7 @@ $('#rows').onclick = e => {
   if (coarse) return openItem(r.dataset.id);
   selectRow(r.dataset.id);
 };
-$('#rows').ondblclick = e => { const r = e.target.closest('[data-id]'); if (r && !e.target.closest('[data-more]')) openItem(r.dataset.id); };
+$('#rows').ondblclick = e => { if (e.target.closest('[data-ftg]')) return; const r = e.target.closest('[data-id]'); if (r && !e.target.closest('[data-more]')) openItem(r.dataset.id); };
 $('#rows').addEventListener('contextmenu', e => { if (coarse && e.target.closest('[data-id]')) e.preventDefault(); });
 $('#fSearch').oninput = e => { ui.q = e.target.value; renderFiles(); };
 
@@ -4660,7 +4733,7 @@ $('#bar').onclick = async e => {
   if (act === 'fexam') { const f = byId(ui.sel) && byId(ui.sel).type === 'folder' ? byId(ui.sel) : byId(ui.cur); return f && f.type === 'folder' ? folderExam(f) : null; }
   if (act === 'prio' && it.type === 'folder') return folderPrio(it);
   if (act === 'prio') {
-    const r = await dialog({title: 'Prioritás', fields: [{name: 'p', label: it.name, options: [['aktiv', '● Most tanulom'], ['nincs', '○ Nincs prioritás (a végére kerül)'], ['szunet', '❚❚ Szünetel (nem jön elő)']], value: it.prio}], actions: [{label: 'Mentés', key: 'ok', primary: true}, {label: 'Mégse', key: null}]});
+    const r = await dialog({title: 'Prioritás', fields: [{name: 'p', label: it.name, options: [['aktiv', '● Most tanulom'], ['nincs', '○ Nincs prioritás (a végére kerül)'], ['szunet', '❚❚ Szünetel (nem jön elő)'], ['ki', '✕ Kikapcsolva: nem tanulom, nincs a vizsgában']], value: it.prio}], actions: [{label: 'Mentés', key: 'ok', primary: true}, {label: 'Mégse', key: null}]});
     if (r) { it.prio = r.values.p; it.mod = Date.now(); markItem(it.id); persist(); render(); }
     return;
   }
@@ -4678,7 +4751,7 @@ $('#bar').onclick = async e => {
 
 
 /* egész mappa (tantárgy) vizsgára: minden benne lévő dokumentum ugyanazt a vizsgadátumot kapja, az újak is öröklik */
-const folderDocs = fid => allIds(fid).map(byId).filter(i => i && i.type === 'note' && !i.blk && live(i));
+const folderDocs = fid => allIds(fid).map(byId).filter(i => i && i.type === 'note' && !i.blk && live(i) && i.prio !== 'ki');
 function inhExam(pid) { for (let f = byId(pid); f; f = byId(f.parentId)) if (f.exam && f.exam.ts > Date.now()) return f.exam; return null; }
 async function folderExam(f) {
   const ds = folderDocs(f.id), e = f.exam || (ds.find(d => d.exam) || {}).exam || null, st = f.study || {};
@@ -4717,7 +4790,7 @@ async function folderExam(f) {
 }
 async function folderPrio(f) {
   const ds = folderDocs(f.id);
-  const r = await dialog({title: 'Prioritás a mappára', msg: `${ds.length} dokumentum kapja meg.`, fields: [{name: 'p', label: f.name, options: [['aktiv', '● Most tanulom'], ['nincs', '○ Nincs prioritás (a végére kerül)'], ['szunet', '❚❚ Szünetel (nem jön elő)']], value: f.prio || 'aktiv'}], actions: [{label: 'Mentés', key: 'ok', primary: true}, {label: 'Mégse', key: null}]});
+  const r = await dialog({title: 'Prioritás a mappára', msg: `${ds.length} dokumentum kapja meg.`, fields: [{name: 'p', label: f.name, options: [['aktiv', '● Most tanulom'], ['nincs', '○ Nincs prioritás (a végére kerül)'], ['szunet', '❚❚ Szünetel (nem jön elő)'], ['ki', '✕ Kikapcsolva: nem tanulom, nincs a vizsgában']], value: f.prio || 'aktiv'}], actions: [{label: 'Mentés', key: 'ok', primary: true}, {label: 'Mégse', key: null}]});
   if (!r) return;
   const now = Date.now();
   f.prio = r.values.p; f.mod = now; markItem(f.id);
@@ -5164,7 +5237,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.11.30 09:20';
+const APP_V = '2026.11.30 15:51';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
@@ -5300,6 +5373,7 @@ function renderDocBar(n) {
   const now = Date.now(), bl = blocksOf(n);
   let st;
   if (n.prio === 'szunet') st = '<span class="dot szunet"></span>Szünetel';
+  if ((topDoc(n) || n).prio === 'ki') st = '<span class="dot szunet"></span>Kikapcsolva';
   else if (n.mode === 'tanulas') st = n.ladder.done ? '<span class="dot aktiv"></span>Ismétlésben' : `<span class="dot aktiv"></span>Tanulás ${stTxt(n)}`;
   else if (n.mode === 'kartya') st = '<span class="dot aktiv"></span>Kártya';
   else st = '<span class="dot nincs"></span>Jegyzet' + (bl.length ? ` · ${bl.length} blokk` : '');
