@@ -3715,8 +3715,10 @@ function gDragAt(x, y) {
   const s = ls.spans && ls.spans[ls.next];
   if (s) {
     const r = s.getBoundingClientRect(), lh = r.height || 30;
+    /* csak akkor lép a következő sorra, ha az ujj már abban a sorban (vagy alatta) jár: a sor végén húzva nem jelöli a következő sor elejét */
     if (y > r.bottom + lh * 0.9) return ls.next + 20;
-    if (y > r.bottom + lh * 0.15 || (y >= r.top - lh * 0.6 && x >= r.left - 14)) return ls.next;
+    if (y > r.bottom + lh * 0.35 || (y >= r.top - lh * 0.1 && x >= r.left - 14)) return ls.next;
+    return null;
   }
   const el = document.elementFromPoint(x, y), t = el && el.closest && el.closest('#lText [data-j]');
   return t ? +t.dataset.j : null;
@@ -5237,7 +5239,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.11.30 15:51';
+const APP_V = '2026.11.30 16:31';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
