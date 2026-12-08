@@ -4324,7 +4324,29 @@ function millyThink(text) {
   el.querySelector('.msBtns').innerHTML = '<span class="msDots"><i></i><i></i><i></i></span>';
 }
 function millyHide() { const el = $('#mStage'); if (el) el.hidden = true; document.body.classList.remove('msOpen'); MS.typing++; if (MS.res) msDone(null); }
-const jsonOf = t => { const m = String(t || '').match(/[\[{][\s\S]*[\]}]/); if (!m) throw new Error('Nem értelmezhető válasz'); return JSON.parse(m[0]); };
+function jsonFix(t) { // AI-JSON javítás: idézetben maradt " és sortörés escape-elése
+  let o = '', ins = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (ins) {
+      if (c === '\\') { o += c + (t[i + 1] || ''); i++; continue; }
+      if (c === '\n' || c === '\r') { o += '\\n'; continue; }
+      if (c === '"') { const nx = t.slice(i + 1).match(/^\s*(.)/); if (!nx || ',}]:'.includes(nx[1])) { ins = false; o += c; } else o += '\\"'; continue; }
+      o += c;
+    } else { if (c === '"') ins = true; o += c; }
+  }
+  return o;
+}
+const jsonOf = t => {
+  const m = String(t || '').match(/[\[{][\s\S]*[\]}]/); if (!m) throw new Error('Nem értelmezhető válasz');
+  try { return JSON.parse(m[0]); } catch (e) {}
+  const f = jsonFix(m[0]);
+  try { return JSON.parse(f); } catch (e) {}
+  if (f[0] === '[') { // csonka tömb: a teljes elemek megmentése
+    for (let k = f.lastIndexOf('}'); k > 0; k = f.lastIndexOf('}', k - 1)) { try { const r = JSON.parse(f.slice(0, k + 1) + ']'); if (r.length) return r; } catch (e) {} }
+  }
+  throw new Error('Nem értelmezhető válasz');
+};
 const needKey = async () => {
   if (localStorage.getItem(API_KEY)) return true;
   const r = await millySay('Ehhez a mesterséges intelligenciát használom, de még nincs megadva API-kulcs. A Beállítások → AI résznél tudod megadni.', {mood: 'think', buttons: [['Beállítások', 'set', 1], ['Mégse', 'x']]});
@@ -4406,7 +4428,7 @@ async function testStart(n) {
   let qs;
   try {
     const txt = testText(n, src);
-    qs = jsonOf(await claude({system: `Tanár vagy. Az alábbi tananyagból készíts ${cnt} kérdéses magyar nyelvű dolgozatot. Csak a tananyagból kérdezz. Szempont: ${kind}. Jogi szövegnél kérdezhetsz esetre alkalmazást is. Minden kérdéshez adj forrásmegjelölést: \\"src\\" a tananyag pontos, szó szerinti idézete (max. 30 szó), amelyből a válasz kiderül; \\"doc\\" a dokumentum neve, ha a tananyag ### címekkel több dokumentumból áll (különben üres). Válasz CSAK JSON tömb: [{"t":"mc"|"tf"|"short"|"essay","q":"kérdés","o":["A","B","C","D"] (csak mc-nél),"a":"helyes válasz (mc-nél a helyes opció szövege, tf-nél \\"igaz\\" vagy \\"hamis\\")","p":pontszám (mc/tf 1, short 2, essay 5),"r":"értékelési szempont röviden (short/essay)","src":"szó szerinti idézet","doc":"dokumentum neve vagy üres"}].`, messages: [{role: 'user', content: txt}], maxTokens: 3000}));
+    qs = jsonOf(await claude({system: `Tanár vagy. Az alábbi tananyagból készíts ${cnt} kérdéses magyar nyelvű dolgozatot. Csak a tananyagból kérdezz. Szempont: ${kind}. Jogi szövegnél kérdezhetsz esetre alkalmazást is. Minden kérdéshez adj forrásmegjelölést: \\"src\\" a tananyag pontos, szó szerinti idézete (max. 30 szó), benne idézőjel helyett „ ” jelet használj, amelyből a válasz kiderül; \\"doc\\" a dokumentum neve, ha a tananyag ### címekkel több dokumentumból áll (különben üres). Válasz CSAK JSON tömb: [{"t":"mc"|"tf"|"short"|"essay","q":"kérdés","o":["A","B","C","D"] (csak mc-nél),"a":"helyes válasz (mc-nél a helyes opció szövege, tf-nél \\"igaz\\" vagy \\"hamis\\")","p":pontszám (mc/tf 1, short 2, essay 5),"r":"értékelési szempont röviden (short/essay)","src":"szó szerinti idézet","doc":"dokumentum neve vagy üres"}].`, messages: [{role: 'user', content: txt}], maxTokens: 6000}));
     if (!Array.isArray(qs) || !qs.length) throw new Error('üres dolgozat');
   } catch (e) { await millySay('Most nem sikerült összeállítani: ' + e.message, {mood: 'think', buttons: [['Rendben', 'x', 1]]}); return millyHide(); }
   millyHide();
@@ -5601,7 +5623,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.12.08 14:30';
+const APP_V = '2026.12.08 14:46';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
