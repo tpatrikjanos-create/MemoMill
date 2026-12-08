@@ -406,7 +406,7 @@ button.g3{color:var(--ok);border-color:rgba(52,211,153,.5)}
 .stepper button{width:36px;height:36px;padding:0;font-size:18px;flex-shrink:0}
 .stepper input{text-align:center;font-weight:600;font-size:16px}
 .danger-card{border-color:rgba(251,113,133,.35)}
-#setBar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:12px 16px;margin:0 -2px;background:rgba(10,14,34,.92);border:1px solid var(--line2);border-radius:16px;box-shadow:0 -10px 30px -12px #000;transform:translateY(120%);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
+#setBar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:12px 16px;margin:0 -2px;background:var(--menu,rgba(10,14,34,.92));border:1px solid var(--line2);border-radius:16px;box-shadow:0 -10px 30px -12px #000;transform:translateY(120%);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
 #setBar.show{transform:none;opacity:1;pointer-events:auto}
 #setBar span{flex:1;font-size:13px;color:var(--muted)}
 
@@ -1136,6 +1136,10 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
 #guideDlg .gdBar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
 #guideDlg iframe{flex:1;border:0;width:100%;background:#fff}
 .tsrc{margin-top:6px;font-size:13.5px}.tsrc button{font-style:italic;text-align:left;white-space:normal;line-height:1.4;padding:4px 8px}
+/* sötét kártyaszín világos témán is olvasható: a kártya saját, világos szövegszíneket kap */
+#card:not(.c-papir) .face{--text:#eef0fa;--ink:#eef0fa;--ink2:#b9bfdc;--muted:#a2a8c6;--fg:255,255,255;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.16);color:#eef0fa}
+#card:not(.c-papir) .face textarea{background:rgba(255,255,255,.06);color:#eef0fa;border-color:rgba(255,255,255,.18)}
+#ghost{background:var(--menu,#141a3a)}
 </style>
 </head>
 <body>
@@ -3345,8 +3349,8 @@ function wrong(j) {
   recordErr(ls.toks[j].k);
   buzz(); sfx('bad');
   if (ls.step === 1 && ls.mode !== 'rev') return;
-  ls.pe++;
-  if (ls.pe === 1) warn(ls.hearts > 1 || ls.max === 1 ? 'Első hiba ebben a bekezdésben. Még egy, és elveszítesz egy ' + (ls.mode === 'rev' ? 'életet.' : 'szívet.') : 'Első hiba. Még egy, és elfogy az utolsó szíved!');
+  /* az egész feladat alatt egyszer figyelmeztet, utána minden hiba egy szív (élet) */
+  if (!ls.warned) { ls.warned = true; warn('Első hiba. Innentől minden hiba ' + (ls.mode === 'rev' ? 'egy életbe' : 'egy szívbe') + ' kerül.'); }
   else loseHeart();
 }
 function loseHeart() {
@@ -3697,9 +3701,7 @@ function gErr(j) {
   /* Sorbarendezés, Kitöltés, Szóválasztás: minden hiba egy élet, figyelmeztetés nélkül */
   if (['scr', 'blk', 'mc'].includes(ls.game)) { gLoseHeart(); return; }
   const p = j != null && ls.toks[j] ? ls.toks[j].p : -1;
-  if (p !== ls.para) { ls.para = p; ls.pe = 0; }
-  ls.pe++;
-  if (ls.pe === 1) warn(ls.hearts > 1 ? 'Első hiba ebben a bekezdésben. Még egy, és elveszítesz egy szívet.' : 'Első hiba. Még egy, és elfogy az utolsó szíved!');
+  if (!ls.warned) { ls.warned = true; warn('Első hiba. Innentől minden hiba egy szívbe kerül.'); }
   else gLoseHeart();
 }
 function gLoseHeart(msg) {
@@ -5599,7 +5601,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.11.30 17:14';
+const APP_V = '2026.12.08 14:30';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
