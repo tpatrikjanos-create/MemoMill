@@ -18,7 +18,7 @@ Egyfájlos tanuló- és jegyzetapp (Memo). GitHub Pages-en fut.
 - **Sorokból dokumentumok:** jelöld ki a sorokat (pl. tételsor), és minden sorból dokumentum lesz egy mappában.
 
 ## Ismétlés
-- Gyakorlás a dokumentum sávjáról: ütemezés szerint, összes kártya sorrendben, vagy gyors átismétlés (nem számít bele az ütemezésbe).
+- **Kártyák menü** (`renderFlash`, `flashGo`): dokumentumra, mappára vagy mindenre: esedékes, összes sorban, vagy csak gyakorlás (nem számít bele az ütemezésbe).
 - Gyakorlás közben: javítás (✏️), átugrás, előző kártya, kikapcsolás, javítandó jelölés, ugrás a forráshoz, felolvasás, beírós mód, diktálás (🎤).
 - Elhanyagolt kártyák: naponta legfeljebb a beállított számú régen esedékes kártya jön vissza. Az új kártyák helye (elöl, keverve, hátul) és a dokumentumonkénti csoportosítás beállítható.
 - Kártyalista szűrőcsipekkel és több kártya egyszerre kezelésével; állapotsáv és 30 napos grafikonok az Ismétlés oldalon.
@@ -36,14 +36,14 @@ Egyfájlos tanuló- és jegyzetapp (Memo). GitHub Pages-en fut.
   5. Gépelés: közepes (kezdőbetű-súgás), nehéz (súgás nélkül). A nehéz teljesítése után az anyag az ismétlésbe kerül (másnap kötelező, utána FSRS).
   + Felidézés (tap to reveal, szó / kifejezés / mondat): szabad gyakorlás a létrán kívül, írás és szív nélkül.
   Hangeffektek (kapcsolható).
-- **Egy AI-gomb („Tanulás Millyvel”)**: első alkalommal megkérdezi a célt (megérteni / szó szerint), utána a következő lépést indítja (`undStart`, `undGo`).
+- **Tanulás Millyvel**: egyből a chat (`tutStart`), tetején Megértés és Memorizálás (`tutGo`), kilépéskor vissza a chatbe (`ui.tutRet`). A két út haladása párhuzamos: az aktív az `n.ladder`-ben, a másik félretéve (`und.lad`, `und.okd`); az anyag akkor kész, ha minden elkezdett út kész (`undBal`).
 - **Megértés út** (`und…` függvények, tárolás: `n.und`, a jegyzettel szinkronizálódik): szakaszonként olvasás → felidézés → ellenőrzés (50% alatt újraolvasás, legfeljebb egyszer) → kérdések; a fejezet végén fogalmak szó szerint, évszámok, vázlatépítő, dolgozat (80%-tól kész).
   - `n.und`: `way` ('ert' | 'szo'), `parts` (szakaszok állapota, pontjai), `q` (kérdések), `fog`, `ev`, `asked` (korábbi dolgozatkérdések), `ex` (dolgozateredmény), `lad` (a szó szerinti létra félretett állása).
   - **Forrás**: az AI sorszámozott mondatokat kap és csak sorszámmal hivatkozhat; forrás nélküli feladat nem jöhet létre, és ha a mondat eltűnik a jegyzetből, a feladat sem jelenik meg. A kérdéseket külön AI-kör ellenőrzi.
   - A kérdésekből a `makeCards` készít kártyát (`undCards`, azonosító: `u…`), a tanulás közbeni első válasz számít első ismétlésnek.
 - **Próbadolgozat**: ugyanaz a dolgozat mindkét úton (blokk, dokumentum, mappa), választható típusokkal, felülbírálható javítással.
-- **Extra a létra alján**: Felidézés, Tanulj Millyvel, Próbadolgozat.
-- **Tanulj Millyvel (tanító chat)**: blokkra, dokumentumra vagy mappára; kizárólag az anyagból válaszol, minden állításnál forrásmegjelöléssel (koppintva megnyílik a jegyzet a kijelölt idézettel); sorban halad (magyarázat → kikérdezés → Feynman → következő rész); kép, PDF, szöveg csatolható; a beszélgetés és a haladás az anyagon tárolódik és szinkronizálódik.
+- **Extra a létra alján**: Felidézés, Beszélgetés Millyvel, Próbadolgozat.
+- **A chat**: blokkra, dokumentumra vagy mappára; kizárólag az anyagból válaszol, minden állításnál forrásmegjelöléssel (koppintva megnyílik a jegyzet a kijelölt idézettel); sorban halad (magyarázat → kikérdezés → Feynman → következő rész); kép, PDF, szöveg csatolható; a beszélgetés és a haladás az anyagon tárolódik és szinkronizálódik.
 - **Mellékletek**: kép és PDF a jegyzetben (📎), appon belüli kamera több oldalhoz (📷). Milly kiolvassa a szöveget a jegyzetbe (szöveges PDF-nél helyben, pdf.js), „Átnézendő” jelöléssel; átnézés nélkül nem indul a tanulási létra. Képek tömörítve szinkronizálva (users/<uid>/memoblobs), PDF eredetije csak a feltöltő eszközön (IndexedDB).
 - **Lapszkennelés** (`scanOpen`): kiolvasás előtt lapkeresés, perspektíva-kiegyenesítés, automatikus állás (0/90/180/270) és dőlés, háttér-kiegyenlítés; könyvtár nélkül, helyben. Csak a kivágott lap tárolódik.
 - **Átnézés nézet**: kép/PDF és szöveg egymás mellett, oda-vissza kiemeléssel. A szavak helyét helyben tesseract.js (hun, jsDelivr) adja, PDF-nél a szövegréteg; az eltérések pirosan aláhúzva. A helyek eszközönként gyorsítótárazva (IndexedDB, `pos1:`). A könyvfotók mellékletként a fejezetekhez kerülnek.

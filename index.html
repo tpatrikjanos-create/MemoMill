@@ -491,10 +491,6 @@ body.docfull #noteWrap{max-width:none;min-height:100%;padding:28px 64px 110px}
 .split{position:relative;display:inline-flex;margin-left:auto}
 .split>button:first-child{border-radius:12px 0 0 12px;padding-right:12px}
 .split>button:nth-child(2){border-radius:0 12px 12px 0;padding:8px 10px;border-left:1px solid rgba(6,16,34,.35)}
-#dbMenu{position:absolute;right:0;top:44px;z-index:30;background:var(--menu);border:1px solid var(--line2);border-radius:14px;padding:6px;display:flex;flex-direction:column;min-width:260px;box-shadow:0 20px 50px -16px #000}
-#dbMenu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:10px;font-size:14px;display:flex;flex-direction:column;gap:2px}
-#dbMenu button small{color:var(--muted);font-size:12px}
-#dbMenu button:hover{background:var(--panel2)}
 .edWrap{position:relative;flex:1;display:flex;margin-top:6px}
 #edBack,#noteText{font-family:var(--sans);font-size:16.5px;line-height:1.95;padding:6px 8px 6px 14px;letter-spacing:normal;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4}
 #edBack{position:absolute;inset:0;color:transparent;pointer-events:none;overflow:hidden;border:0}
@@ -632,7 +628,7 @@ body[data-theme=erdo]{--bg:#0c1a14;--bgimg:radial-gradient(60% 50% at 0% 0%,rgba
 /* mattüveg */
 body.glass #side,body.glass #main{background:var(--glass);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(var(--fg),.06),var(--shadow)}
 body.glass .card,body.glass .panel,body.glass .box{box-shadow:inset 0 1px 0 rgba(var(--fg),.05)}
-body.glass #slashMenu,body.glass #dbMenu,body.glass #revMenu,body.glass #toast,body.glass #cmdk .ck{background:color-mix(in srgb,var(--menu) 78%,transparent);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+body.glass #slashMenu,body.glass #revMenu,body.glass #toast,body.glass #cmdk .ck{background:color-mix(in srgb,var(--menu) 78%,transparent);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
 /* gombok: textúra + fényvillanás ráhúzáskor, összehúzódás lenyomáskor */
 button.primary,button.tex{position:relative;overflow:hidden;isolation:isolate}
 button.primary::before,button.tex::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 1px,transparent 1px 6px);transition:opacity .2s ease}
@@ -1330,13 +1326,35 @@ body.attOpen,body.camOpen{overflow:hidden}
 #scan .scBar .on{border-color:#22d3ee;background:rgba(34,211,238,.18)}
 #scan.busy .scBar,#scan.busy .scTop button{opacity:.4;pointer-events:none}
 @media (max-width:760px){#scan .scBar .primary{flex-basis:100%;order:9;padding:14px}#scan .scBar button{font-size:14px;padding:10px 12px}}
+
+/* A két út a chat tetején */
+#tWays{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);width:100%;max-width:1100px;margin:0 auto;box-sizing:border-box}
+#tWays[hidden],#tNew[hidden]{display:none}
+#tWays button{flex:1 1 0;min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px 12px;border-radius:14px;text-align:left;border:1px solid rgba(var(--a1r),.45);background:rgba(var(--a1r),.1)}
+#tWays b{font-size:16px}#tWays small{font-size:12px;color:var(--muted);line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#tWays i{position:absolute;left:0;bottom:0;height:4px;background:var(--grad,linear-gradient(90deg,rgb(var(--a1r)),rgb(var(--a2r))))}
+@media (max-width:760px){#tForm{flex-wrap:wrap}#tIn{flex:1 0 100%;order:-1}#tForm .primary{margin-left:auto}
+#tWays{padding:8px 10px;gap:6px}#tWays button{padding:8px 9px 11px}#tWays b{font-size:14.5px}#tWays small{font-size:11.5px}#side .navi .lbl{font-size:11px;letter-spacing:-.01em}}
+/* Kártyák menü */
+.flTop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.flNum{font-size:44px;font-weight:700;line-height:1}
+.flBtns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.flList{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.flRow{display:flex;align-items:center;gap:2px;padding-left:calc(var(--d) * 18px)}
+.flTg{width:36px;flex:none;padding:8px 0;border:0;background:none;text-align:center}
+.flGo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px}
+.flGo .ico{flex:none;width:18px;height:18px;opacity:.7}.flGo .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.flGo b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flGo small{color:var(--muted);font-size:12px}.flRow.fo b{font-weight:700}
+.flDue{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(var(--a1r),.2)}
+.flDlg input{width:100%;margin-bottom:8px}.flDlg .tPick{max-height:56vh;overflow:auto}.flDlg .row{display:flex;margin-top:10px}.flDlg .tPr:disabled{opacity:.5}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.4L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.4l1.7-1.9M20 20v-4.5h-4.5"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v5h5 M8.5 13h7M8.5 16.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
     <symbol id="i-path" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <linearGradient id="gFold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient>
@@ -1386,7 +1404,8 @@ body.attOpen,body.camOpen{overflow:hidden}
     </div>
     <button class="navi" id="tabHome"><svg class="ico"><use href="#i-home"/></svg><span class="lbl">Kezdőoldal</span></button>
     <button class="navi" id="tabNotes"><svg class="ico dk"><use href="#i-notes"/></svg><svg class="ico mb"><use href="#i-folderF"/></svg><span class="lbl dk">Jegyzetek</span><span class="lbl mb">Mappák</span></button>
-    <button class="navi" id="tabReview"><svg class="ico"><use href="#i-cards"/></svg><span class="lbl">Ismétlés</span><span class="badge" id="dueBadge">0</span></button>
+    <button class="navi" id="tabReview"><svg class="ico"><use href="#i-redo"/></svg><span class="lbl">Ismétlés</span><span class="badge" id="dueBadge">0</span></button>
+    <button class="navi" id="tabFlash"><svg class="ico"><use href="#i-cards"/></svg><span class="lbl">Kártyák</span></button>
     <button class="navi" id="tabLearn"><svg class="ico"><use href="#i-path"/></svg><span class="lbl">Tanulás</span><span class="badge zero" id="learnBadge">0</span></button>
     <div class="sec">Mappák</div>
     <div id="tree"></div>
@@ -1417,7 +1436,7 @@ body.attOpen,body.camOpen{overflow:hidden}
         <div class="hCols"><div class="hMain">
         <section class="card" id="startChk" hidden></section>
         <section class="card qCard" id="todayCard"><div class="row-between"><h2 class="h2">Mai teendők</h2><span class="muted small" id="todayProg"></span></div><ol class="tList" id="todayList"></ol></section>
-        <section class="card tutCard" id="tutCard"><div class="row-between"><h2 class="h2"><span class="mAv sm"></span> Tanulj Millyvel</h2><button class="primary small" id="tutNew">Új beszélgetés</button></div><p class="muted small">Milly elmagyarázza az anyagot sorban, válaszol a kérdéseidre és kikérdez. Csak a kiválasztott anyagból dolgozik, és mindig megmutatja a forrást.</p><div id="tutRecent"></div><button class="ghost small" id="impHome">Tananyag beolvasása (fotó vagy szöveg)</button></section>
+        <section class="card tutCard" id="tutCard"><div class="row-between"><h2 class="h2"><span class="mAv sm"></span> Tanulás Millyvel</h2><button class="primary small" id="tutNew">Új beszélgetés</button></div><p class="muted small">Milly elmagyarázza az anyagot sorban, válaszol a kérdéseidre és kikérdez. Csak a kiválasztott anyagból dolgozik, és mindig megmutatja a forrást.</p><div id="tutRecent"></div><button class="ghost small" id="impHome">Tananyag beolvasása (fotó vagy szöveg)</button></section>
         <section class="card" id="examPanel" aria-roledescription="carousel" aria-label="Vizsgatervek">
           <div class="exHead"><h2 class="h2">Vizsgaterv</h2><span class="muted small" id="exPos"></span><span style="flex:1"></span><button class="exNav" id="exPrev" aria-label="Előző vizsga"><svg class="ico"><use href="#i-left"/></svg></button><button class="exNav" id="exNext" aria-label="Következő vizsga"><svg class="ico"><use href="#i-right"/></svg></button></div>
           <div id="examBox"></div><div class="exDots" id="exDots"></div><div class="swipeHint" id="exHint">Oldalra húzva vált</div>
@@ -1497,8 +1516,6 @@ body.attOpen,body.camOpen{overflow:hidden}
         <div id="docBar">
           <span class="chip" id="dbState"></span>
           <button class="chip" id="dbExam"></button>
-          <span class="split"><button class="primary" id="dbPractice">Gyakorlás</button><button class="primary" id="dbMore" title="Gyakorlás módja">▾</button>
-            <span id="dbMenu" hidden><button data-pm="sched">Ütemezés szerint<small>az esedékes és az új kártyák</small></button><button data-pm="all">Összes kártya sorrendben<small>beleszámít az ütemezésbe</small></button><button data-pm="cram">Gyors átismétlés<small>nem számít bele az ütemezésbe, vizsga előttre</small></button></span></span>
           <span class="dbSp"></span>
           <button class="primary" id="dbLearn"><svg class="ico"><use href="#i-play"/></svg> Tanulás Millyvel</button>
         </div>
@@ -1573,11 +1590,14 @@ body.attOpen,body.camOpen{overflow:hidden}
           <div class="lb" id="pathCrumb"></div>
           <h1 class="h1" id="pathTitle"></h1>
           <p class="sub" id="pathMeta"></p>
-          <div class="btns" style="margin-top:12px"><button id="pathEdit">Szöveg</button><button id="pathErr">Hibatérkép</button><button id="pathQuiz">Kikérdezés</button><button id="pathCards">AI kártyák</button><button id="pathErt">Átváltás megértésre</button></div>
+          <div class="btns" style="margin-top:12px"><button id="pathEdit">Szöveg</button><button id="pathErr">Hibatérkép</button><button id="pathQuiz">Kikérdezés</button><button id="pathCards">AI kártyák</button><button id="pathErt">Megértés</button></div>
         </div>
         <div id="pathMap"></div>
       </div>
     </section>
+
+    <!-- KÁRTYÁK -->
+    <section id="flashView" class="view" hidden><div class="wrap" id="flashWrap"></div></section>
 
     <!-- KÁRTYALISTA -->
     <section id="cardsView" class="view" hidden>
@@ -2080,7 +2100,7 @@ function buildQueue(now, noteId) {
         if (kv ? kroom > 0 : room > 0) { fresh.push({...c, noteId: note.id, isNew: true}); kv ? kroom-- : room--; }
       } else if (st.due <= now) (st.due < t0 ? stale : due).push({...c, noteId: note.id, isNew: false, due: st.due, stale: st.due < t0});
     });
-    if (learnable(note) && !undOn(note) && note.ladder.done && S.doc && S.doc.due <= now) due.push({id: 'doc', kind: 'doc', noteId: note.id, front: dispName(note), back: docText(note), isNew: false, due: S.doc.due});
+    if (learnable(note) && memoLad(note).done && S.doc && S.doc.due <= now) due.push({id: 'doc', kind: 'doc', noteId: note.id, front: dispName(note), back: docText(note), isNew: false, due: S.doc.due});
   });
   /* elhanyagolt kártyák: naponta legfeljebb staleMax jön vissza, a legkevésbé régóta esedékesek előbb */
   const sm = +db.settings.staleMax || 0;
@@ -2468,8 +2488,8 @@ async function logout() {
 const ui = {view: 'home', cur: null, sel: null, open: new Set(), noteId: null, q: '', pathId: null, anim: null, errOpen: false, recent: true};
 let rq = null, ls = null, chatOpen = false, chatBusy = false;
 const coarse = matchMedia('(pointer: coarse)').matches;
-const VIEWS = ['home', 'review', 'files', 'note', 'learnlist', 'path', 'trash', 'settings', 'cards'];
-function show(view) { setTimeout(() => { try { if (view === 'path') tip('path'); else if (view === 'note') tip('note'); else if (view === 'review') tip('review'); } catch (e) {} }, 300); if (view !== 'note' && typeof chatOpen !== 'undefined' && chatOpen) closeMilly(); if (view !== 'settings') ui.setDraft = null; else if (ui.view !== 'settings') ui.setBack = ui.view; ui.view = view; render(); const v = $('#' + view + 'View'); if (v) v.scrollTop = 0; }
+const VIEWS = ['home', 'flash', 'review', 'files', 'note', 'learnlist', 'path', 'trash', 'settings', 'cards'];
+function show(view) { setTimeout(() => { try { if (view === 'path') tip('path'); else if (view === 'note') tip('note'); else if (view === 'review') tip('review'); } catch (e) {} }, 300); if (view !== 'note' && typeof chatOpen !== 'undefined' && chatOpen) closeMilly(); if (ui.tutRet && view !== 'path' && view !== 'note') { ui.tutRet = null; tutBack(false); } if (view !== 'settings') ui.setDraft = null; else if (ui.view !== 'settings') ui.setBack = ui.view; ui.view = view; render(); const v = $('#' + view + 'View'); if (v) v.scrollTop = 0; }
 const svgI = (id, cls = '') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
 const learningNotes = () => notes().filter(n => learnable(n) && !n.ladder.done && n.prio !== 'szunet' && n.text.trim());
 const starsOf = (n, s) => (n.ladder.stars || {})['s' + s] || 0;
@@ -2506,11 +2526,11 @@ function render() {
   $('#learnBadge').textContent = nl;
   $('#learnBadge').classList.toggle('zero', !nl);
   ['#brand', '#topBrand'].forEach(sel => { const br = $(sel); br.classList.toggle('idle', false); br.style.setProperty('--spd', clamp(10 - due / 4, 2.5, 10) + 's'); });
-  const tabOf = {home: 'tabHome', files: 'tabNotes', note: 'tabNotes', trash: 'trashBtn', review: 'tabReview', cards: 'tabReview', learnlist: 'tabLearn', path: 'tabLearn'};
-  ['tabHome', 'tabNotes', 'tabReview', 'tabLearn', 'trashBtn'].forEach(t => $('#' + t).classList.toggle('on', tabOf[ui.view] === t));
+  const tabOf = {home: 'tabHome', files: 'tabNotes', note: 'tabNotes', trash: 'trashBtn', review: 'tabReview', cards: 'tabFlash', flash: 'tabFlash', learnlist: 'tabLearn', path: 'tabLearn'};
+  ['tabHome', 'tabNotes', 'tabReview', 'tabFlash', 'tabLearn', 'trashBtn'].forEach(t => $('#' + t).classList.toggle('on', tabOf[ui.view] === t));
   $('#settingsBtn').classList.toggle('on', ui.view === 'settings');
   VIEWS.forEach(v => $('#' + v + 'View').hidden = ui.view !== v);
-  $('#top').classList.toggle('home', ui.view === 'home' || ui.view === 'learnlist' || ui.view === 'review' || (ui.view === 'files' && !ui.cur));
+  $('#top').classList.toggle('home', ui.view === 'home' || ui.view === 'learnlist' || ui.view === 'review' || ui.view === 'flash' || (ui.view === 'files' && !ui.cur));
   document.body.classList.toggle('docfull', ui.view === 'note');
   if (ui.view !== 'note') { hideSel(); hideSlash(); }
   $('#backBtn').style.display = (['note', 'path', 'trash', 'settings', 'cards'].includes(ui.view) || (ui.view === 'files' && ui.cur)) ? '' : 'none';
@@ -2519,12 +2539,13 @@ function render() {
   if (ui.view === 'files') renderFiles();
   if (ui.view === 'note') renderNote();
   if (ui.view === 'review') renderReview();
+  if (ui.view === 'flash') renderFlash();
   if (ui.view === 'learnlist') renderLearnList();
   if (ui.view === 'path') renderPath();
   if (ui.view === 'trash') renderTrash();
   if (ui.view === 'settings') renderSettings();
   if (ui.view === 'cards') renderCards();
-  const names = {home: 'Kezdőoldal', review: 'Ismétlés', learnlist: 'Tanulás', trash: 'Jegyzetek › Kuka', settings: 'Beállítások', cards: 'Ismétlés › Kártyák'};
+  const names = {home: 'Kezdőoldal', review: 'Ismétlés', learnlist: 'Tanulás', trash: 'Jegyzetek › Kuka', settings: 'Beállítások', flash: 'Kártyák', cards: 'Kártyák › Kártyalista'};
   if (names[ui.view]) $('#crumbs').innerHTML = `<span>${names[ui.view]}</span>`;
 }
 
@@ -2585,7 +2606,7 @@ function examPlan(date, ns, now) {
   const wd = Math.max(1, daysLeft - buffer), per = Math.max(1, Math.ceil((rem.length + lt.length) / wd)), todayLeft = Math.max(0, per - lt.length);
   const sched = rem.map((u, i) => ({u, day: i < todayLeft ? t0 : t0 + (1 + Math.floor((i - todayLeft) / per)) * DAY, kind: 'learn'}));
   lt.forEach(u => sched.push({u, day: t0, kind: 'done'}));
-  units.filter(u => u.ladder.done && !undOn(u) && !lt.includes(u)).forEach(u => { const S = (db.srs[u.id] || {}).doc; if (S && S.due < ts) sched.push({u, day: Math.max(t0, dayStart(S.due)), kind: 'rev', late: S.due < t0}); });
+  units.filter(u => u.ladder.done && memoLad(u).done && !lt.includes(u)).forEach(u => { const S = (db.srs[u.id] || {}).doc; if (S && S.due < ts) sched.push({u, day: Math.max(t0, dayStart(S.due)), kind: 'rev', late: S.due < t0}); });
   return {date, ts, ns, daysLeft, buffer, expected, actual, units, sched, per, learned: units.length - rem.length,
     ahead: Math.round((actual - expected) * span / DAY),
     todaySteps: Math.ceil(remSteps / workDays), todayNew: Math.ceil(newCards / workDays),
@@ -2688,8 +2709,8 @@ function renderCd() {
 setInterval(() => { if (ui.view === 'home') renderCd(); }, 30000);
 /* a mai tanulási sor: ismétlés → félbehagyott → új → kártyák */
 function todaySteps(now) {
-  const q = buildQueue(now, null), S0 = id => undOn(byId(id)) ? null : (db.srs[id] || {}).doc;
-  const dueDocs = notes().filter(n => learnable(n) && n.ladder.done && S0(n.id) && S0(n.id).due < dayStart(now) + DAY).sort((a, b) => S0(a.id).due - S0(b.id).due);
+  const q = buildQueue(now, null), S0 = id => (db.srs[id] || {}).doc;
+  const dueDocs = notes().filter(n => learnable(n) && memoLad(n).done && S0(n.id) && S0(n.id).due < dayStart(now) + DAY).sort((a, b) => S0(a.id).due - S0(b.id).due);
   const learning = learningNotes(), started = n => n.ladder.step > 1 || starsOf(n, 1) > 0;
   const inProg = learning.filter(started).sort((a, b) => (b.ladder.at || 0) - (a.ladder.at || 0));
   const plans = examGroups(now), t0 = dayStart(now);
@@ -2973,7 +2994,7 @@ function showBlocks(n) {
   const html = bl.map(b => `<div class="dl" data-blk="${b.id}"><span class="dn">${esc(b.name)}</span><span class="dv b">${b.ladder.done ? 'ismétlésben' : stTxt(b)}</span></div>`).join('');
   dialog({title: 'Tanulóblokkok', msg: 'Mindegyik blokk külön tanulási útvonalat kap. Koppints egyre a megnyitásához.', html: `<div style="margin-top:8px">${html}</div>`, actions: [{label: 'Bezárás', key: null}]});
 }
-$('#dlg').addEventListener('click', e => { const b = e.target.closest('[data-blk]'); if (b) { $('#dlg').close(); openPath(b.dataset.blk); } });
+$('#dlg').addEventListener('click', e => { const b = e.target.closest('[data-blk]'); if (b) { $('#dlg').close(); if ($('#tut') && !$('#tut').hidden && TUT.ses) tutLeave(); openPath(b.dataset.blk); } });
 $('#modeSeg').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); const n = byId(ui.noteId); if (!b || !n) return; setMode(n, b.dataset.mode); renderNote(); });
 $('#nBlocks').onclick = () => { const n = byId(ui.noteId); if (n) showBlocks(n); };
 function renderNote() {
@@ -3188,13 +3209,73 @@ function docCards(noteId) {
   const S = db.srs[n.id] || {}, F = flagsOf(n.id);
   return makeCards(n).filter(c => !(F[c.id] || {}).off).map(c => ({...c, noteId: n.id, isNew: !S[c.id]}));
 }
-function startReview(noteId, mode) {
-  const items = mode === true ? shuffle(leeches()) : (mode === 'all' || mode === 'cram') ? docCards(noteId) : buildQueue(Date.now(), noteId);
-  if (!items.length) { toast(mode === true ? 'Nincs makacs kártya' : mode ? 'Ebben a dokumentumban nincs kártya' : 'Nincs ismétlendő kártya'); return show('review'); }
-  const nm = noteId && byId(noteId) ? dispName(byId(noteId)) : 'Ismétlés';
-  rq = {items, total: items.length, done: 0, shown: false, typed: '', practice: mode === true || mode === 'cram', mode: mode || 'sched', name: mode === true ? 'Makacs kártyák' : mode === 'cram' ? nm + ' · gyors átismétlés' : mode === 'all' ? nm + ' · mind' : nm, t0: Date.now(), shownAt: Date.now(), n: 0, ok: 0, sec: 0, failed: new Set(), hist: []};
+/* noteId: dokumentum, mappa vagy null (mind); from: honnan indult, oda tér vissza */
+function startReview(noteId, mode, from) {
+  const it = noteId ? byId(noteId) : null, all = !it && from === 'flash', D = from === 'flash' ? flashDocs(noteId) : it ? [it] : [], ids = new Set(D.map(n => n.id));
+  D.forEach(migrateCards);
+  const items = mode === true ? shuffle(leeches()) : (mode === 'all' || mode === 'cram') ? D.flatMap(n => docCards(n.id))
+    : from === 'flash' ? buildQueue(Date.now(), it && it.type === 'note' ? it.id : null).filter(c => c.kind !== 'doc' && (all || ids.has(c.noteId))) : buildQueue(Date.now(), noteId);
+  if (!items.length) { toast(mode === true ? 'Nincs makacs kártya' : mode ? 'Itt nincs kártya' : 'Mára nincs esedékes kártya'); return show(from || 'review'); }
+  const nm = it ? it.type === 'folder' ? it.name : dispName(it) : all ? 'Minden kártya' : 'Ismétlés';
+  rq = {items, total: items.length, done: 0, shown: false, typed: '', practice: mode === true || mode === 'cram', mode: mode || 'sched', from, name: mode === true ? 'Makacs kártyák' : mode === 'cram' ? nm + ' · csak gyakorlás' : mode === 'all' ? nm + ' · mind' : nm, t0: Date.now(), shownAt: Date.now(), n: 0, ok: 0, sec: 0, failed: new Set(), hist: []};
   show('review');
 }
+/* ===== Kártyák menü: mappánként, dokumentumonként ===== */
+function flashDocs(id) {
+  const it = id ? byId(id) : null; if (it && it.type === 'note') return [it];
+  const out = [], walk = pid => kids(pid).forEach(k => { if (k.type === 'folder') walk(k.id); else if (!k.blk && live(k) && k.prio !== 'ki' && docCards(k.id).length) out.push(k); });
+  walk(id || null); return out;
+}
+function renderFlash() {
+  const due = {}, q = buildQueue(Date.now(), null).filter(c => c.kind !== 'doc'), L = leeches().length, D = flashDocs(null), cnt = new Map(D.map(n => [n.id, docCards(n.id).length]));
+  q.forEach(c => { due[c.noteId] = (due[c.noteId] || 0) + 1; });
+  const tot = [...cnt.values()].reduce((a, b) => a + b, 0), few = D.length <= 14; ui.fcl = ui.fcl || {};
+  const row = (it, d, n, k, dep, op) => `<div class="flRow${it.type === 'folder' ? ' fo' : ''}" style="--d:${dep}">${it.type === 'folder' ? `<button class="ghost flTg" data-ftg="${it.id}" aria-label="${op ? 'Becsukás' : 'Kinyitás'}">${op ? '▾' : '▸'}</button>` : '<span class="flTg"></span>'}<button class="flGo" data-fl="${it.id}">${svgI(it.type === 'folder' ? 'i-folderF' : 'i-doc', 'ico')}<span class="tx"><b>${esc(it.type === 'folder' ? it.name : dispName(it))}</b><small>${n} kártya${it.type === 'folder' ? ` · ${k} dokumentum` : it.prio === 'szunet' ? ' · szünetel' : ''}</small></span>${d ? `<span class="flDue">${d} ma</span>` : ''}</button></div>`;
+  const walk = (pid, dep) => kids(pid).map(it => {
+    if (it.type === 'note') return cnt.has(it.id) ? row(it, due[it.id] || 0, cnt.get(it.id), 0, dep) : '';
+    const S = D.filter(n => crumbs(n.parentId).some(c => c.id === it.id)); if (!S.length) return '';
+    const op = it.id in ui.fcl ? ui.fcl[it.id] : few, sum = f => S.reduce((a, n) => a + f(n), 0);
+    return row(it, sum(n => due[n.id] || 0), sum(n => cnt.get(n.id)), S.length, dep, op) + (op ? walk(it.id, dep + 1) : '');
+  }).join('');
+  $('#flashWrap').innerHTML = `<div><h1 class="h1">Kártyák</h1><p class="sub">Válaszd ki, mit gyakorolsz: egy dokumentumot, egy mappát vagy mindet.</p></div>`
+    + (tot ? `<div class="card flTop"><div><div class="flNum">${q.length}</div><div class="muted small">esedékes ma · összesen ${tot} kártya</div></div><div class="flBtns"><button class="primary" data-fla="due" ${q.length ? '' : 'disabled'}>Mai kártyák</button><button data-fl="">Minden kártya</button>${L ? `<button data-fla="leech">Makacs kártyák (${L})</button>` : ''}</div></div>` : `<div class="card"><p style="margin:0">Még nincs kártyád. Kérd meg Millyt, hogy készítsen egy jegyzetedből, vagy írj a jegyzetbe egy ilyen sort: <b>kérdés &gt;&gt; válasz</b></p></div>`)
+    + `<div class="flBtns"><button data-fla="new">${svgI('i-spark', 'ico')} Új kártyák Millyvel</button>${tot ? '<button data-fla="list">Kártyalista</button>' : ''}</div><div class="flList">${walk(null, 0)}</div>`;
+}
+/* saját kis ablak: gombok listája → a választott kulcs vagy null */
+function pickDlg(title, msg, rows, search) {
+  return new Promise(ok => {
+    const d = document.createElement('dialog'); d.className = 'flDlg';
+    d.innerHTML = `<h3>${esc(title)}</h3>${msg ? `<p class="muted small">${esc(msg)}</p>` : ''}${search ? '<input type="search" placeholder="Keresés…" autocomplete="off">' : ''}<div class="tPick">${rows.map(([k, l, sub, dis]) => `<button class="tPr" data-k="${esc(k)}" data-f="${esc(fold(l + ' ' + (sub || '')))}" ${dis ? 'disabled' : ''}><b>${esc(l)}</b>${sub ? `<span class="muted small">${esc(sub)}</span>` : ''}</button>`).join('')}</div><div class="row"><span style="flex:1"></span><button class="ghost" data-k="">Mégse</button></div>`;
+    const end = v => { d.close(); d.remove(); ok(v); };
+    d.onclick = e => { const b = e.target.closest('[data-k]'); if (b) end(b.dataset.k || null); };
+    d.addEventListener('cancel', e => { e.preventDefault(); end(null); });
+    const i = d.querySelector('input'); if (i) i.oninput = () => { const q = fold(i.value); d.querySelectorAll('.tPr').forEach(b => { b.hidden = !!q && !b.dataset.f.includes(q); }); };
+    document.body.append(d); d.showModal();
+  });
+}
+async function flashGo(id) {
+  const it = id ? byId(id) : null, D = flashDocs(id || null), ids = new Set(D.map(n => n.id)), n = D.reduce((a, x) => a + docCards(x.id).length, 0);
+  const due = buildQueue(Date.now(), it && it.type === 'note' ? id : null).filter(c => c.kind !== 'doc' && ids.has(c.noteId)).length;
+  const k = await pickDlg(it ? it.type === 'folder' ? it.name : dispName(it) : 'Minden kártya', '', [['sched', 'Esedékes kártyák', due ? `${due} kártya vár ma` : 'Mára nincs több', !due], ['all', 'Összes kártya sorban', `${n} kártya, beleszámít az ütemezésbe`], ['cram', 'Csak gyakorlás', `${n} kártya, nem változtat az ütemezésen`], ...(it && it.type === 'note' ? [['ai', 'Új kártyák Millyvel', 'ebből a dokumentumból'], ['open', 'Dokumentum megnyitása', '']] : [])]);
+  if (!k) return;
+  if (k === 'open') return openItem(id);
+  if (k === 'ai') return flashAi(id);
+  startReview(id || null, k === 'sched' ? undefined : k, 'flash');
+}
+async function flashAi(id) {
+  if (!id) id = await pickDlg('Új kártyák Millyvel', 'Melyik jegyzetből készüljenek?', db.items.filter(i => i.type === 'note' && !i.blk && live(i) && i.prio !== 'ki' && i.text.trim()).sort((a, b) => (b.mod || 0) - (a.mod || 0)).map(i => [i.id, dispName(i), crumbs(i.parentId).map(c => c.name).join(' › ')]), true);
+  if (!id || !(await needKey())) return;
+  openItem(id); toast('Milly kártyákat készít…'); setTimeout(aiCards, 150);
+}
+$('#flashWrap').onclick = e => {
+  const t = e.target.closest('[data-ftg]'); if (t) { ui.fcl[t.dataset.ftg] = t.textContent !== '▾'; return renderFlash(); }
+  const f = e.target.closest('[data-fl]'); if (f) return flashGo(f.dataset.fl);
+  const a = e.target.closest('[data-fla]'); if (!a) return;
+  if (a.dataset.fla === 'due') return startReview(null, undefined, 'flash');
+  if (a.dataset.fla === 'leech') return startReview(null, true, 'flash');
+  if (a.dataset.fla === 'new') return flashAi();
+  ui.cf = ui.cf || 'all'; ui.csel = new Set(); show('cards');
+};
 function renderReview() {
   $('#revIdle').hidden = !!rq;
   $('#revSession').hidden = !rq || rq.finished;
@@ -3207,7 +3288,6 @@ function renderReview() {
         ? `<div class="sumBig">${q.length}</div><p style="text-align:center;margin:0 0 18px" class="muted">${q.length - nNew - nDoc} esedékes kártya · ${nNew} új${nDoc ? ` · ${nDoc} teljes szöveg` : ''}</p><div style="text-align:center"><button class="primary xl" id="revGo">Indítás</button></div>`
         : `<div class="sumBig">✓</div><p style="text-align:center" class="muted">Mára nincs ismétlendő kártya.</p>`)
       + (L ? `<p style="text-align:center;margin-top:18px"><button id="leechGo2">Makacs kártyák gyakorlása (${L})</button></p>` : '')
-      + `<p style="text-align:center;margin-top:14px"><button id="cardsGo">Kártyalista</button></p>`
       + `<p class="muted small" style="text-align:center;margin:18px 0 0">Telefonon: koppints a kártyára, majd húzd jobbra (Sikerült) vagy balra (Nem sikerült). Gépen: szóköz, majd 1 = nem, 2 = sikerült.</p>`
       + statsHtml();
     return;
@@ -3312,7 +3392,7 @@ function renderDone() {
     <div class="doneMilly">${MILLY_SVG}</div>
     <div class="sumGrid"><div><b>${rq.done}</b><span class="muted small">kártya</span></div><div><b>${mins}′</b><span class="muted small">idő</span></div><div><b>${acc}%</b><span class="muted small">elsőre sikerült</span></div></div>
     <p style="text-align:center" class="muted">Sorozat: <b style="color:var(--text)">${streak()} nap</b> · mai idő: ${Math.round(dayStat(dayKey(Date.now())).sec / 60)} / ${dailyOf('goalMin')} perc</p>
-    <div style="text-align:center"><button class="primary xl" id="doneHome">Vissza a kezdőoldalra</button></div>`;
+    <div style="text-align:center"><button class="primary xl" id="doneHome">${rq.from ? 'Vissza a kártyákhoz' : 'Vissza a kezdőoldalra'}</button></div>`;
 }
 
 /* húzás a kártyán: jobbra Sikerült, balra Nem sikerült */
@@ -3362,7 +3442,7 @@ const NL = 9;
 LV[21] = {g: 'tap', st: 0, d: 0, nm: 'Felidézés – szó', sh: 'Szó', free: true};
 LV[22] = {g: 'tap', st: 0, d: 1, nm: 'Felidézés – kifejezés', sh: 'Kifejezés', free: true};
 LV[23] = {g: 'tap', st: 0, d: 2, nm: 'Felidézés – mondat', sh: 'Mondat', free: true};
-LV[24] = {g: 'feyn', st: 0, d: 0, nm: 'Tanulj Millyvel', sh: 'Tanulj Millyvel', free: true};
+LV[24] = {g: 'feyn', st: 0, d: 0, nm: 'Beszélgetés Millyvel', sh: 'Beszélgetés Millyvel', free: true};
 LV[25] = {g: 'test', st: 0, d: 0, nm: 'Próbadolgozat', sh: 'Próbadolgozat', free: true};
 const STEPS = [], SHORT = [];
 LV.forEach((l, i) => { if (l) { STEPS[i] = l.nm; SHORT[i] = l.sh; } });
@@ -3408,6 +3488,7 @@ function shakeEl(el, msg) { if (el) { el.classList.remove('shake'); void el.offs
 function startLearn(noteId, step, mode = 'learn') {
   const n = byId(noteId);
   if (!n) return;
+  if (mode === 'rev' && undOn(n)) undWay(n, 'szo');
   if (mode === 'learn' && !n.blk && (undOn(n) || (!(n.und || {}).way && n.ladder.step === 1 && !n.ladder.done && !starsOf(n, 1) && ui.view !== 'path'))) return undStart(n.id);
   if (mode !== 'rev' && LV[step] && LV[step].g !== 'feyn' && (topDoc(n) || n).rev) { revGate(n); return; }
   if (mode !== 'rev') { if (!LV[step]) return; if (LV[step].g !== 'type') return startGame(n, step, mode); }
@@ -4652,6 +4733,7 @@ SZIGORÚ SZABÁLYOK:
 3. A válasz legvégén új sorba írd: @@FORRÁSOK, alatta minden felhasznált forráshoz egy sort: azonosító | rövid, SZÓ SZERINTI idézet a forrásból (legfeljebb 25 szó), ami alátámasztja, amit mondtál. Az idézetben ne használj idézőjelet.
 4. Röviden válaszolj (kb. 60–170 szó), rövid bekezdésekben. Felsoroláshoz a „• ” jelet használd. Markdown címsort és csillagos kiemelést ne használj.
 5. A források sorrendje a tananyag sorrendje.${p ? ` A tanuló most ennél a résznél tart: [R${k + 1}] ${p.t}.` : ''}
+6. A tanuló haladása az appban: ${tutProg(byId(TUT.id))}. Ha erről kérdez, ebből válaszolj, forrásjelölés nélkül.
 <források>
 ${tutSrc(ses, parts, q)}
 </források>`;
@@ -4682,7 +4764,8 @@ function tutAllSessions() {
 function tutEl() {
   let el = $('#tut'); if (el) return el;
   el = document.createElement('div'); el.id = 'tut'; el.hidden = true;
-  el.innerHTML = `<div class="tHead"><button class="ghost tBk" id="tX" aria-label="Bezárás">‹</button><span class="mAv"></span><div class="tTt"><b>Tanulj Millyvel</b><div class="muted small" id="tScope"></div></div><button class="ghost small" id="tTocB">Tartalom</button><button class="ghost small" id="tPickB">Másik anyag</button></div>
+  el.innerHTML = `<div class="tHead"><button class="ghost tBk" id="tX" aria-label="Bezárás">‹</button><span class="mAv"></span><div class="tTt"><b>Tanulás Millyvel</b><div class="muted small" id="tScope"></div></div><button class="ghost small" id="tNew" title="Új beszélgetés">+ Új</button><button class="ghost small" id="tTocB">Tartalom</button></div>
+  <div id="tWays" hidden></div>
   <div id="tMain"><div id="tLog"></div><div id="tSide" hidden></div></div>
   <div id="tAttRow"></div>
   <form id="tForm"><button type="button" class="ghost tClip" id="tClip" title="Kép vagy dokumentum csatolása">📎</button><button type="button" class="ghost tClip" id="tCam" title="Fotózás">📷</button><textarea id="tIn" rows="1" placeholder="Kérdezz Millytől…" autocomplete="off"></textarea><button type="button" class="mic" id="tMic" title="Diktálás"><svg class="ico"><use href="#i-mic"/></svg></button><button class="primary" type="submit">Küldés</button></form>
@@ -4691,7 +4774,8 @@ function tutEl() {
   const av = el.querySelector('.mAv'), svg = document.querySelector('#milly .mLogo svg');
   if (svg && !av.innerHTML) av.innerHTML = svg.outerHTML.replace(/id="mi/g, 'id="tm').replace(/url\(#mi/g, 'url(#tm');
   $('#tX').onclick = tutClose;
-  $('#tPickB').onclick = () => tutPick();
+  $('#tNew').onclick = () => { if (!TUT.busy && TUT.id) tutOpen(TUT.id, 'new'); };
+  $('#tWays').onclick = e => { const b = e.target.closest('[data-tw]'); if (b) tutGo(b.dataset.tw); };
   $('#tTocB').onclick = () => { TUT.toc = !TUT.toc; tutRender(); };
   $('#tForm').onsubmit = e => { e.preventDefault(); const t = $('#tIn').value.trim(); if (!t) return; $('#tIn').value = ''; tutGrow(); tutSend(t); };
   $('#tIn').addEventListener('input', tutGrow);
@@ -4707,6 +4791,7 @@ function tutEl() {
     const pk = e.target.closest('[data-tpick]'); if (pk) return tutStart(pk.dataset.tpick);
     const ps = e.target.closest('[data-tses]'); if (ps) { const [id, sid] = ps.dataset.tses.split('|'); return tutOpen(id, sid); }
     const pn = e.target.closest('[data-tnew]'); if (pn) return tutOpen(pn.dataset.tnew, 'new');
+    if (e.target.closest('#tPickB')) return tutPick();
     const so = e.target.closest('[data-tord]'); if (so) return tocEdit(byId(so.dataset.tord));
   });
   return el;
@@ -4715,7 +4800,7 @@ function tutGrow() { const ta = $('#tIn'); if (!ta) return; ta.style.height = 'a
 function tutClose() { const el = $('#tut'); if (el) el.hidden = true; document.body.classList.remove('tutOpen'); tutBack(false); }
 function tutBack(on) {
   let b = $('#tBack');
-  if (!b) { b = document.createElement('button'); b.id = 'tBack'; b.className = 'primary'; b.innerHTML = '‹ Vissza Millyhez'; b.onclick = () => { tutBack(false); tutShow(); }; document.body.append(b); }
+  if (!b) { b = document.createElement('button'); b.id = 'tBack'; b.className = 'primary'; b.innerHTML = '‹ Vissza Millyhez'; b.onclick = () => { tutBack(false); if (!tutReturn()) tutShow(); }; document.body.append(b); }
   b.hidden = !on;
 }
 function tutShow() { const el = tutEl(); el.hidden = false; document.body.classList.add('tutOpen'); tutRender(); }
@@ -4723,30 +4808,65 @@ function tutShow() { const el = tutEl(); el.hidden = false; document.body.classL
 function tutOpen(id, sid) {
   const it = byId(id); if (!it) return;
   if (!tutParts(id).length) return toast('Ebben az anyagban még nincs szöveg');
-  tutEl();
+  tutEl(); ui.tutRet = null;
   const L = tutList(id);
   let s = sid === 'new' ? null : sid ? L.find(x => x.id === sid) : L[0];
   TUT.id = id; TUT.toc = false;
   if (!s) {
     const parts = tutParts(id), f = it.type === 'folder' ? it : null;
     s = {id: uid(), at: Date.now(), k: 0, done: [], att: [], m: []};
-    s.m.push({r: 'l', t: `Szia! Ebből tanulunk: „${tutNm(it)}”. ${parts.length > 1 ? `${parts.length} részből áll, és sorban haladunk${f && arr(f.toc).length ? ' a tananyag sorrendjében' : ''}.` : ''}\n\nElmagyarázom, kérdezhetsz bármit, és ki is kérdezlek. Csak ebből az anyagból dolgozom, és mindig megmutatom, honnan vettem: a kis számra koppintva megnyílik a forrás.\n\nKezdjük${parts.length > 1 ? " az elsővel" : ""}: „${parts[0].t}”?`});
+    s.m.push({r: 'l', t: `Szia! Ebből tanulunk: „${tutNm(it)}”. ${parts.length > 1 ? `${parts.length} részből áll, és sorban haladunk${f && arr(f.toc).length ? ' a tananyag sorrendjében' : ''}.` : ''}\n\nFent indíthatod a Megértést (olvasás, kérdések, dolgozat) és a Memorizálást (szó szerint), innen pedig bármit kérdezhetsz: elmagyarázom, és ki is kérdezlek. Csak ebből az anyagból dolgozom, és mindig megmutatom, honnan vettem: a kis számra koppintva megnyílik a forrás.\n\nKezdjük${parts.length > 1 ? " az elsővel" : ""}: „${parts[0].t}”?`});
     TUT.ses = s; tutSave();
   } else TUT.ses = s;
   tutBack(false); tutShow();
 }
-function tutStart(id) { const L = tutList(id); if (!L.length) return tutOpen(id, 'new'); tutPick(id); }
+/* egyből a chat: a legutóbbi beszélgetés folytatódik */
+function tutStart(id) { tutOpen(id); }
+/* a két út a chatből. Kilépéskor ide érünk vissza (ui.tutRet) */
+function tutDocs(it) { return it.type === 'folder' ? tutParts(it.id).map(p => p.d).filter((d, i, A) => A.indexOf(d) === i).map(byId).filter(Boolean) : [it]; }
+function tutMemo(n) { /* → [kész, elkezdve, felirat] */
+  const bl = n.blk ? [] : blocksOf(n);
+  if (bl.length && !(memoBegun(n) && !undOn(n) && n.mode === 'tanulas')) { const k = bl.filter(b => b.ladder.done).length; return [k === bl.length, bl.some(memoBegun), `${k}/${bl.length} blokk kész`]; }
+  const l = memoLad(n), st = (LV[l.step] || LV[1]).st; return [!!l.done, memoBegun(n), `${st}/${NST} · ${STAGES[st - 1] ? STAGES[st - 1][0] : ''}`];
+}
+function tutWays(it) {
+  const D = tutDocs(it), f = it.type === 'folder', W = [];
+  const add = (k, t, sub, pct) => W.push(`<button data-tw="${k}" class="${pct >= 100 ? 'ok' : ''}"><b>${t}${pct >= 100 ? ' ✓' : ''}</b><small>${esc(sub)}</small><i style="width:${pct}%"></i></button>`);
+  if (f) {
+    const e = D.filter(ertDone).length, m = D.filter(n => tutMemo(n)[0]).length, N = Math.max(1, D.length);
+    add('ert', 'Megértés', `${e}/${D.length} fejezet kész`, 100 * e / N); add('szo', 'Memorizálás', `${m}/${D.length} fejezet kész`, 100 * m / N); add('exam', 'Dolgozat', 'az egész anyagból', 0);
+  } else {
+    if (!it.blk) { const p = ertBegun(it) ? undPct(it) : 0; add('ert', 'Megértés', ertDone(it) ? 'Kész, újra megnézheted' : p ? `${p}% · ${undLabel(it)}` : 'Olvasás, kérdések, dolgozat', p); }
+    const [d, b, t] = tutMemo(it), l = memoLad(it), bl = it.blk ? [] : blocksOf(it);
+    add('szo', 'Memorizálás', d ? 'Kész, újra megnézheted' : b ? t : 'Szó szerint, lépésenként', d ? 100 : bl.length ? 100 * bl.filter(x => x.ladder.done).length / bl.length : b ? 100 * (l.step - 1) / NL : 0);
+  }
+  return W.join('');
+}
+function tutProg(it) { /* Millynek: hol tart a tanuló */
+  const D = tutDocs(it); if (it.type === 'folder') return `Megértés: ${D.filter(ertDone).length}/${D.length} fejezet kész, memorizálás: ${D.filter(n => tutMemo(n)[0]).length}/${D.length} fejezet kész`;
+  const m = tutMemo(it); return `${it.blk ? '' : `Megértés: ${ertBegun(it) ? undPct(it) + '%, ' + undLabel(it) : 'még nem kezdte el'}; `}memorizálás: ${m[0] ? 'kész' : m[1] ? m[2] : 'még nem kezdte el'}`;
+}
+function tutGo(k) {
+  const it = byId(TUT.id); if (!it || TUT.busy || !TUT.ses) return;
+  const D = tutDocs(it), ert = k === 'ert', dn = n => ert ? ertDone(n) : tutMemo(n)[0], bg = n => ert ? ertBegun(n) : tutMemo(n)[1];
+  const n = k === 'exam' ? it : D.find(x => !dn(x) && bg(x)) || D.find(x => !dn(x)) || D[0]; if (!n) return;
+  if (!ert && k !== 'exam' && !n.blk && blocksOf(n).length && !(memoBegun(n) && !undOn(n) && n.mode === 'tanulas')) { if (undOn(n)) undWay(n, 'szo'); return showBlocks(n); } /* a blokkválasztó a chat fölött nyílik */
+  tutLeave();
+  if (k === 'exam') { undEl(); U.id = null; return undExSet(it.id, true); }
+  if (!ert) return undMemo(n);
+  syncBlocks(n); undWay(n, 'ert'); undStart(n.id, ertDone(n));
+}
+function tutLeave() { const ret = {id: TUT.id, sid: TUT.ses.id, view: ui.view, noteId: ui.noteId, cur: ui.cur, pathId: ui.pathId}; tutClose(); ui.tutRet = ret; }
+function tutReturn() {
+  const r = ui.tutRet; if (!r || !byId(r.id)) { ui.tutRet = null; return false; }
+  ui.tutRet = null; Object.assign(ui, {view: r.view, noteId: r.noteId, cur: r.cur, pathId: r.pathId}); render(); tutOpen(r.id, r.sid); return true;
+}
 /* anyagválasztó: mappák és dokumentumok, korábbi beszélgetések */
-function tutPick(id) {
+function tutPick() {
   tutEl(); TUT.ses = null; TUT.id = null; tutShow();
   const log = $('#tLog');
   $('#tScope').textContent = 'Válaszd ki, miből tanulunk';
-  $('#tForm').hidden = true; $('#tTocB').hidden = true; $('#tSide').hidden = true; $('#tAttRow').innerHTML = '';
-  if (id) {
-    const it = byId(id), L = tutList(id);
-    log.innerHTML = `<div class="msg assistant milly">Ehhez már beszélgettünk. Folytassuk, vagy kezdjünk újat?</div><div class="tPick">${L.map(s => `<button class="tPr" data-tses="${id}|${s.id}"><b>${esc(tutNm(it))}</b><span class="muted small">${fmtD(s.at)} · ${s.m.length} üzenet · ${(s.done.length)} rész kész</span></button>`).join('')}<button class="tPr primary" data-tnew="${id}"><b>Új beszélgetés</b></button></div>`;
-    return;
-  }
+  $('#tForm').hidden = true; $('#tTocB').hidden = true; $('#tNew').hidden = true; $('#tWays').hidden = true; $('#tSide').hidden = true; $('#tAttRow').innerHTML = '';
   const rec = tutAllSessions().slice(0, 4);
   const path = i => crumbs(i.parentId).map(p => p.name).join(' › ');
   const rows = db.items.filter(i => live(i) && !i.deleted && (i.type === 'folder' || (i.type === 'note' && !i.blk && i.prio !== 'ki' && i.text.trim()))).sort((a, b) => (path(a) + ' ' + a.name).localeCompare(path(b) + ' ' + b.name, 'hu', {numeric: true}));
@@ -4761,13 +4881,13 @@ function tutCiteHtml(t, c) {
 function tutRender() {
   const s = TUT.ses, it = byId(TUT.id);
   if (!s || !it) return;
-  $('#tForm').hidden = false; $('#tTocB').hidden = false;
+  $('#tForm').hidden = false; $('#tTocB').hidden = false; $('#tNew').hidden = false; $('#tWays').hidden = false; $('#tWays').innerHTML = tutWays(it);
   const parts = tutParts(it.id), k = clamp(s.k || 0, 0, Math.max(0, parts.length - 1));
   $('#tScope').textContent = `${tutNm(it)} · ${parts.length > 1 ? `${k + 1}/${parts.length}. rész` : '1 rész'}${s.done.length ? ` · ${s.done.length} kész` : ''}`;
   $('#tTocB').classList.toggle('on', TUT.toc);
   const side = $('#tSide');
   side.hidden = !TUT.toc;
-  if (TUT.toc) side.innerHTML = `<div class="tPh">Tartalom${it.type === 'folder' ? ` <button class="ghost small" data-tord="${it.id}">Sorrend…</button>` : ''}</div>` + parts.map((p, i) => `<button class="tPart ${i === k ? 'cur' : ''} ${s.done.includes(i) ? 'done' : ''}" data-tp="${i}"><span class="tPn">${s.done.includes(i) ? '✓' : i + 1}</span><span><b>${esc(p.t)}</b>${it.type === 'folder' && p.t !== p.dn ? `<span class="muted small">${esc(p.dn)}</span>` : ''}</span></button>`).join('');
+  if (TUT.toc) side.innerHTML = `<div class="tPh">Tartalom${it.type === 'folder' ? ` <button class="ghost small" data-tord="${it.id}">Sorrend…</button>` : ''}</div>` + parts.map((p, i) => `<button class="tPart ${i === k ? 'cur' : ''} ${s.done.includes(i) ? 'done' : ''}" data-tp="${i}"><span class="tPn">${s.done.includes(i) ? '✓' : i + 1}</span><span><b>${esc(p.t)}</b>${it.type === 'folder' && p.t !== p.dn ? `<span class="muted small">${esc(p.dn)}</span>` : ''}</span></button>`).join('') + (() => { const L = tutList(it.id); return `<div class="tPh">Beszélgetések</div>` + L.map(x => `<button class="tPart ${x.id === s.id ? 'cur' : ''}" data-tses="${it.id}|${x.id}"><span><b>${fmtD(x.at)}</b><span class="muted small">${x.m.length} üzenet</span></span></button>`).join('') + `<button class="ghost small" id="tPickB">Másik anyag választása</button>`; })();
   const lab = id => { if (id[0] === 'C') { const a = s.att[+id.slice(1) - 1]; return a ? 'Csatolt: ' + a.n : id; } const p = parts[+id.slice(1) - 1]; return p ? (p.t !== p.dn && it.type === 'folder' ? p.dn + ' › ' + p.t : p.t) : id; };
   const msgs = s.m.map(m => {
     if (m.r === 'u') return `<div class="msg user">${esc(m.t)}</div>`;
@@ -4999,7 +5119,7 @@ function impOpen() {
     d.close(); d.remove(); goFolder(f.id);
     const r = await millySay(`Kész! ${chs.length} fejezetet készítettem${toc.length ? ', a tartalomjegyzék sorrendjében' : ''}.${kind === 'foto' ? ' Mivel fényképről olvastam, mindegyik „Átnézendő”: nézd át, javítsd, ha valamit rosszul olvastam, aztán nyomd meg az „Átnéztem” gombot.' : ''}${fails ? ` ${fails} oldalt nem tudtam kiolvasni.` : ''}\n\nKezdjünk el tanulni belőle?`, {mood: 'happy', buttons: [['Kezdjük', 'go', 1], ['Később', 'x']]});
     millyHide();
-    if (r && r.value === 'go') { const first = arr(f.toc).map(byId).find(x => x && x.type === 'note' && !x.ladder.done); if (first) undStart(first.id); }
+    if (r && r.value === 'go') { const first = arr(f.toc).map(byId).find(x => x && x.type === 'note' && !x.ladder.done); if (first) tutOpen(f.id, 'new'); }
   };
 }
 
@@ -5854,6 +5974,16 @@ async function revGate(n) {
    A forrás mindig a jegyzet egy valódi mondata: a mondatokat sorszámozva kapja az AI, és csak sorszámmal hivatkozhat. */
 const U = {id: null, v: '', jobs: new Map(), last: 0};
 const undOn = n => !!(n && !n.blk && n.und && n.und.way === 'ert');
+/* a két út haladása egymás mellett él: az éppen aktív az n.ladder-ben, a másik félretéve (und.lad, und.okd) */
+const memoLad = n => undOn(n) ? n.und.lad || {step: 1, done: false, stars: {}} : n.ladder;
+const ertDone = n => undOn(n) ? n.ladder.done : !!(n.und && n.und.okd);
+const memoBegun = n => { const l = memoLad(n); return l.done || l.step > 1 || !!(l.stars || {}).s1; };
+const ertBegun = n => !!n.und && (ertDone(n) || arr(n.und.parts).some(p => p.rd));
+/* ha az egyik út kész, de a másikat is elkezdte, az marad soron: az anyag csak mindkettővel kész */
+function undBal(n) {
+  if (!n || n.blk || !n.ladder.done || !n.und) return;
+  if (undOn(n) ? memoBegun(n) && !memoLad(n).done : ertBegun(n) && !ertDone(n)) undWay(n, undOn(n) ? 'szo' : 'ert');
+}
 const U_NM = {tf: 'Igaz vagy hamis', mc: 'Feleletválasztós', pair: 'Párosítás', group: 'Hová tartozik?', order: 'Rakd sorba', open: 'Kifejtős', case: 'Eset', gap: 'Kiegészítés', type: 'Szó szerint'};
 const uComp = s => fold(s).replace(/ /g, '');
 const uId = () => uid().slice(0, 10);
@@ -5959,13 +6089,13 @@ function undNext(n) {
 }
 const U_ST = {read: 'Olvasás', recall: 'Mire emlékszel?', quiz: 'Kérdések', fog: 'Fogalmak', ev: 'Évszámok', ol: 'Vázlatépítő', exam: 'Dolgozat'};
 function undLabel(n) {
-  if (n.ladder.done) return 'Megértve';
+  if (ertDone(n)) return 'Megértve';
   const x = undNext(n), i = x.p ? n.und.parts.indexOf(x.p) + 1 : 0;
   return i ? `${i}. szakasz, ${U_ST[x.k].toLowerCase()}` : U_ST[x.k];
 }
 function undPct(n) {
   const u = undBase(n), N = Math.max(1, u.parts.length);
-  if (n.ladder.done) return 100;
+  if (ertDone(n)) return 100;
   let v = 0; u.parts.forEach(p => { v += p.qz ? 1 : p.rk ? .6 : p.rd ? .2 : 0; });
   v = v / N * 70;
   if (v >= 69.9) {
@@ -5987,7 +6117,10 @@ function undWay(n, way) {
   if (way === 'ert') { u.lad = {step: n.ladder.step, done: n.ladder.done, lives: n.ladder.lives || 3, stars: n.ladder.stars || {}}; n.ladder = {step: 1, done: !!u.okd, lives: 3, stars: {}, v: 5}; }
   else if (u.way === 'ert') { u.okd = n.ladder.done ? 1 : 0; const l = u.lad || {}; n.ladder = {step: l.step || 1, done: !!l.done, lives: l.lives || 3, stars: l.stars || {}, v: 5}; }
   u.way = way;
-  if (n.mode !== 'tanulas') { n.mode = 'tanulas'; cardCache.delete(n.id); }
+  /* blokkokra bontott jegyzetnél a szó szerinti tanulás a blokkoké, ezért ott visszaáll az eredeti mód */
+  const bl = blocksOf(n).length, md = way === 'szo' && bl ? u.md || n.mode : 'tanulas';
+  if (way === 'ert') u.md = n.mode;
+  if (n.mode !== md) { n.mode = md; cardCache.delete(n.id); }
   undSave(n);
 }
 
@@ -6288,16 +6421,17 @@ function undPaint(v, {t1, t2 = '', bar = null, body, foot = ''}) {
 const uB = (act, label, pri) => `<button data-u="${act}" class="${pri ? 'primary xl' : 'ghost'}">${label}</button>`;
 const uMil = t => `<div class="uMil"><span class="mAv">${MILLY_SVG.replace(/id="md/g, 'id="mu').replace(/url\(#md/g, 'url(#mu')}</span><p>${t}</p></div>`;
 const undN = () => byId(U.id);
-function undClose() {
-  undCommit(); const el = $('#und'); if (!el || el.hidden) return;
+function undClose(stay) {
+  undCommit(); const el = $('#und'); if (!el || el.hidden) { if (stay !== true) tutReturn(); return; }
+  undBal(undN());
   el.hidden = true; document.body.classList.remove('undOpen'); U.v = ''; U.R = null; U.run = (U.run || 0) + 1;
-  millyHide(); render();
+  millyHide(); render(); if (stay !== true) tutReturn();
 }
 function undBack() {
   if (U.v === 'home' || U.solo) return undClose();
   undCommit(); U.R = null; U.run = (U.run || 0) + 1; undHome();
 }
-/* belépés: az egyetlen AI-gomb. Első alkalommal megkérdezi, mi a cél, utána mindig a következő lépést indítja */
+/* belépés a tanuló-listákból: az elkezdett út következő lépése; ha még nincs elkezdve, Milly chatje, onnan választ */
 async function undStart(id, map) {
   const n = byId(id); if (!n) return;
   if (n.blk) return openPath(n.id);
@@ -6305,16 +6439,19 @@ async function undStart(id, map) {
   if (!(n.und && n.und.way)) {
     syncBlocks(n);
     if (blocksOf(n).length || (n.mode === 'tanulas' && (n.ladder.done || n.ladder.step > 1 || starsOf(n, 1)))) return undSzo(n);
-    const r = await millySay('Hogyan szeretnéd megtanulni ezt az anyagot?\n\nMegérteni: szakaszonként olvasod, elmondod, mire emlékszel, és kérdéseket kapsz. Könyvfejezethez ez való.\n\nSzó szerint: a tanulási létra, tételhez, vershez, definícióhoz.', {buttons: [['Meg akarom érteni', 'ert', 1], ['Szó szerint kell tudnom', 'szo'], ['Mégse', 'x']]});
-    millyHide();
-    if (!r || r.value === 'x') return;
-    undWay(byId(id), r.value);
+    return tutStart(n.id);
   }
   const m = byId(id);
   if (!undOn(m)) return undSzo(m);
   U.id = m.id; U.solo = false; undSync(m); undSave(m);
   if (map) return undHome();
   undGo();
+}
+/* Memorizálás: a szó szerinti létra (blokkoknál a blokkok listája) */
+function undMemo(n) {
+  if (!n.blk) { syncBlocks(n); if (undOn(n) || !((n.und || {}).way || blocksOf(n).length)) undWay(n, 'szo'); }
+  if (n.blk) { ui.pathId = n.id; return show('path'); }
+  undSzo(n); if (ui.view === 'note' && ui.tutRet) tutBack(true);
 }
 function undSzo(n) {
   migrateCards(n); syncBlocks(n);
@@ -6326,7 +6463,7 @@ async function undGo(k, pid) {
   if ((topDoc(n) || n).rev) { undClose(); return revGate(n); }
   undSync(n);
   const x = k ? {k, p: n.und.parts.find(p => p.id === pid)} : undNext(n);
-  if (!['fog', 'ev', 'ol'].includes(x.k) && !(await needKey())) { if (ui.view === 'settings') undClose(); else if (!U.v) undHome(); return; }
+  if (!['fog', 'ev', 'ol'].includes(x.k) && !(await needKey())) { if (ui.view === 'settings') undClose(true); else if (!U.v) undHome(); return; }
   U.p = x.p ? x.p.id : null; U.jump = true;
   ({read: undRead, recall: undRecall, quiz: undQuiz, fog: () => undList('fog'), ev: () => undList('ev'), ol: undOl, exam: () => undExSet(n.id)})[x.k]();
 }
@@ -6345,7 +6482,7 @@ function undHome() {
     row('exam', svgI('i-edit'), 'Dolgozat', u.ex ? `Legjobb: ${u.ex.best}%${u.ex.best >= 80 ? '' : ' · 80%-tól kész a fejezet'}` : '80%-tól kész a fejezet', u.ex && u.ex.best >= 80 ? 'ok' : nx.k === 'exam' ? 'cur' : '')].join('');
   undPaint('home', {t1: dispName(n), t2: `${undPct(n)}% · ${undLabel(n)}`, bar: undPct(n),
     body: (n.ladder.done ? uMil('Ezt a fejezetet megértetted! A kérdései az Ismétlésben jönnek vissza, amikor esedékesek.') : '')
-      + `<div class="uSteps">${parts}</div><h3 class="uH">A fejezet végén</h3><div class="uSteps">${end}</div><h3 class="uH">Egyéb</h3><div class="uMore">${uB('bank', 'Kérdések és kimaradt mondatok')}${uB('chat', 'Magyarázat és beszélgetés Millyvel')}${uB('text', 'Jegyzet megnyitása')}${uB('szo', 'Átváltás szó szerinti tanulásra')}</div>`,
+      + `<div class="uSteps">${parts}</div><h3 class="uH">A fejezet végén</h3><div class="uSteps">${end}</div><h3 class="uH">Egyéb</h3><div class="uMore">${uB('bank', 'Kérdések és kimaradt mondatok')}${uB('chat', 'Magyarázat és beszélgetés Millyvel')}${uB('text', 'Jegyzet megnyitása')}${uB('szo', 'Memorizálás szó szerint')}</div>`,
     foot: n.ladder.done ? uB('exam', 'Új dolgozat', 1) : uB('go', undPct(n) ? `Folytatás: ${esc(U_ST[nx.k])}` : 'Kezdés', 1)});
 }
 
@@ -6740,9 +6877,9 @@ async function undAct(k) {
   if (c === 'part') { const q = u.parts.find(z => z.id === x); if (!q.qz) return undGo(undStage(q), x); const r = await dialog({title: undTitle(q), msg: 'Ez a szakasz már kész.', actions: [{label: 'Újraolvasom', key: 'r', primary: true}, {label: 'Kérdések újra', key: 'q'}, {label: 'Mégse', key: null}]}); if (!r) return; if (r.key === 'r') { q.rd = q.rk = q.qz = 0; q.tr = 0; undSave(n); return undGo('read', x); } u.q.forEach(z => { if (z.p === x) z.d = 0; }); q.qz = 0; undSave(n); return undGo('quiz', x); }
   if (['fog', 'ev', 'ol', 'exam'].includes(c)) { if (c === 'exam') U.solo = false; if (c === 'fog' || c === 'ev') U.lst = 1; return undGo(c); }
   if (c === 'bank') { U.jump = true; U.bk = null; return undBank(); }
-  if (c === 'chat') { undClose(); return tutStart(n.id); }
-  if (c === 'text') { undClose(); return openItem(n.id); }
-  if (c === 'szo') { const r = await dialog({title: 'Szó szerinti tanulás', msg: 'A fejezet átkerül a tanulási létrára. A mostani haladásod megmarad, bármikor visszaválthatsz.', actions: [{label: 'Átváltok', key: 'ok', primary: true}, {label: 'Mégse', key: null}]}); if (!r) return; undWay(n, 'szo'); undClose(); return undSzo(byId(n.id)); }
+  if (c === 'chat') { if (ui.tutRet) return undClose(); undClose(true); return tutStart(n.id); }
+  if (c === 'text') { undClose(true); openItem(n.id); return ui.tutRet && tutBack(true); }
+  if (c === 'szo') { undClose(true); return undMemo(byId(n.id)); }
   if (c === 'tts') return speak(undX(n, p.id));
   if (c === 'readok') { p.rd = 1; undSave(n); U.jump = true; if (window.speechSynthesis) speechSynthesis.cancel(); return undRecall(); }
   if (c === 'reread') { p.rd = 0; undSave(n); U.jump = true; return undRead(); }
@@ -6784,19 +6921,6 @@ async function undFill(pid) {
   } catch (e) { toast('Nem sikerült: ' + e.message); }
   if (U.run === run && U.v === 'wait') { U.jump = true; undBank(); }
 }
-/* mappa: a következő fejezet, dolgozat az egészből, vagy beszélgetés */
-async function undFolder(fid) {
-  const f = byId(fid), D = tutParts(fid).map(p => p.d).filter((d, i, A) => A.indexOf(d) === i).map(byId).filter(Boolean);
-  if (!D.length) return toast('Ebben a mappában még nincs szöveg');
-  const nx = D.find(d => !d.ladder.done && (d.ladder.step > 1 || undOn(d))) || D.find(d => !d.ladder.done) || null;
-  const r = await millySay(`„${f.name}”: ${D.filter(d => d.ladder.done).length}/${D.length} fejezet kész. Mit csináljunk?`, {buttons: [...(nx ? [[`Tanulás: ${nx.name}`.slice(0, 60), 'go', 1]] : []), ['Dolgozat az egész anyagból', 'ex', nx ? 0 : 1], ['Beszélgetés az anyagról', 'chat'], ['Mégse', 'x']]});
-  millyHide(); if (!r) return;
-  if (r.value === 'go') return undStart(nx.id);
-  if (r.value === 'ex') { undEl(); U.id = null; return undExSet(fid, true); }
-  if (r.value === 'chat') tutStart(fid);
-}
-
-
 /* közös létra-léptetés (játékok és gépelés) */
 function ladderAfter(n, lvl, mode, pass, stars, failHard) {
   const L = n.ladder, now = Date.now();
@@ -6848,6 +6972,7 @@ function closeLearn() {
   hideFlash(); hideWarn();
   $('#learn').hidden = true;
   document.body.style.overflow = '';
+  undBal(byId(nid));
   persist();
   if (wasRev) {
     const c = curCard();
@@ -7194,16 +7319,17 @@ $('#tabHome').onclick = () => show('home');
 $('#tabNotes').onclick = () => { ui.q = ''; ui.recent = !matchMedia('(max-width:760px)').matches; const fs = $('#fSearch'); if (fs) fs.value = ''; goFolder(null); };
 $('#tabReview').onclick = () => { if (rq && rq.finished) rq = null; show('review'); };
 $('#tabLearn').onclick = () => show('learnlist');
+$('#tabFlash').onclick = () => show('flash');
 $('#filesTrash').onclick = () => show('trash');
 $('#trashBtn').onclick = () => show('trash');
 $('#brand').onclick = () => show('home');
 $('#backBtn').onclick = () => {
   if (ui.view === 'note') { const n = byId(ui.noteId); if (n && n.blk) return openItem(n.blk); return goFolder(n ? n.parentId : null); }
   if (ui.view === 'files' && ui.cur) { const p = byId(ui.cur); return goFolder(p ? p.parentId : null); }
-  if (ui.view === 'path') return show('learnlist');
+  if (ui.view === 'path') return ui.tutRet ? tutReturn() : show('learnlist');
   if (ui.view === 'trash') return goFolder(ui.cur);
   if (ui.view === 'settings') return show(ui.setBack && ui.setBack !== 'settings' ? ui.setBack : 'home');
-  if (ui.view === 'cards') return show('review');
+  if (ui.view === 'cards') return show('flash');
 };
 $('#homeGo').onclick = () => { const b = $('#todayList [data-go-rev], #todayList [data-go-learn], #todayList [data-go-cards]'); if (b) b.click(); };
 function exGo(i) { const n = examGroups(Date.now()).length; if (!n) return; ui.exI = (i + n) % n; renderHome(); }
@@ -7246,7 +7372,7 @@ $('#pathMap').onclick = e => {
 $('#pathEdit').onclick = () => { const n = byId(ui.pathId); if (n) openItem(n.id); };
 $('#pathQuiz').onclick = () => { if (ui.pathId) { openItem(ui.pathId); openMilly(); } };
 $('#pathCards').onclick = () => { const n = topDoc(byId(ui.pathId)); if (n) { openItem(n.id); setTimeout(aiCards, 150); } };
-$('#pathErt').onclick = async () => { const n = byId(ui.pathId); if (!n || n.blk) return; const r = await dialog({title: 'Megértés út', msg: 'Szakaszonként olvasod, elmondod, mire emlékszel, és kérdéseket kapsz. A létrán elért haladásod megmarad, bármikor visszaválthatsz.', actions: [{label: 'Átváltok', key: 'ok', primary: true}, {label: 'Mégse', key: null}]}); if (r) { undWay(n, 'ert'); undStart(n.id, true); } };
+$('#pathErt').onclick = () => { const n = byId(ui.pathId); if (!n || n.blk) return; undWay(n, 'ert'); undStart(n.id, true); };
 $('#pathErr').onclick = () => { if (ui.pathId) { openItem(ui.pathId); ui.errOpen = true; render(); } };
 
 $('#tree').onclick = e => {
@@ -7384,7 +7510,7 @@ $('#bar').onclick = async e => {
     return openItem(n.id);
   }
   if (act === 'fexam') { const f = byId(ui.sel) && byId(ui.sel).type === 'folder' ? byId(ui.sel) : byId(ui.cur); return f && f.type === 'folder' ? folderExam(f) : null; }
-  if (act === 'tutor') return ui.cur && undFolder(ui.cur);
+  if (act === 'tutor') return ui.cur && tutStart(ui.cur);
   if (act === 'order') return ui.cur && tocEdit(byId(ui.cur));
   if (act === 'import') return impOpen();
   const it = byId(ui.sel);
@@ -7513,7 +7639,7 @@ $('#nPrio').onchange = e => { const n = byId(ui.noteId); if (!n) return; n.prio 
 $('#nLearn').onclick = () => {
   const n = byId(ui.noteId); if (!n) return;
   migrateCards(n); syncBlocks(n);
-  undStart(n.id);
+  tutStart(n.id);
 };
 /* gyakorlás és ismétlés csak a tanulás végigvitele után: tanulós dokumentumnál a dokumentumé, blokkosnál minden blokké */
 function learnDone(n) { if (!n || undOn(n)) return true; if (learnable(n)) return !!n.ladder.done; const bl = blocksOf(n); return !bl.length || bl.every(b => b.ladder.done); }
@@ -7702,9 +7828,9 @@ $('#pomoReset').onclick = () => { pomo = {mode: pomo.mode, running: false, end: 
 $('#pomoSkip').onclick = () => pomoSwitch(false);
 $('#pomoPill').onclick = () => show('home');
 
-$('#revIdle').onclick = e => { if (e.target.id === 'revGo') startReview(null); if (e.target.id === 'leechGo2') startReview(null, true); if (e.target.id === 'cardsGo') { ui.cf = ui.cf || 'all'; ui.csel = new Set(); show('cards'); } };
-$('#revDone').onclick = e => { if (e.target.id === 'doneHome') { rq = null; show('home'); } };
-$('#revExit').onclick = () => { if (rq && rq.n) finishSession(); else { rq = null; render(); } };
+$('#revIdle').onclick = e => { if (e.target.id === 'revGo') startReview(null); if (e.target.id === 'leechGo2') startReview(null, true); };
+$('#revDone').onclick = e => { if (e.target.id === 'doneHome') { const f = rq && rq.from; rq = null; show(f || 'home'); } };
+$('#revExit').onclick = () => { if (rq && rq.n) finishSession(); else { const f = rq && rq.from; rq = null; f ? show(f) : render(); } };
 $('#revShowBtn').onclick = showBack;
 $('#grades').onclick = e => { const b = e.target.closest('[data-g]'); if (b) grade(+b.dataset.g); };
 
@@ -7753,8 +7879,9 @@ function ckCmds() {
     {l: 'Új jegyzet', k: 'Alt N', ic: 'i-doc', run: () => newNoteCmd()},
     {l: 'Kezdőoldal', k: 'Alt 1', ic: 'i-home', run: () => show('home')},
     {l: 'Jegyzetek – legutóbbiak', k: 'Alt 2', ic: 'i-notes', run: () => $('#tabNotes').click()},
-    {l: 'Ismétlés', k: 'Alt 3', ic: 'i-cards', run: () => $('#tabReview').click()},
+    {l: 'Ismétlés', k: 'Alt 3', ic: 'i-redo', run: () => $('#tabReview').click()},
     {l: 'Tanulás', k: 'Alt 4', ic: 'i-path', run: () => $('#tabLearn').click()},
+    {l: 'Kártyák', k: 'Alt 5', ic: 'i-cards', run: () => show('flash')},
     {l: 'Kuka', k: '', ic: 'i-trash', run: () => show('trash')},
     {l: 'Beállítások', k: 'Alt ,', ic: 'i-gear', run: () => show('settings')}
   ];
@@ -7809,7 +7936,7 @@ document.addEventListener('keydown', e => {
   if (mod && k === 'enter' && !typing) { e.preventDefault(); return ckCmds()[0].run(); }
   if (mod && k === 'z' && !typing && $('#toast').classList.contains('show') && $('#toast button')) { e.preventDefault(); return $('#toast button').click(); }
   if (e.altKey && !mod) {
-    const m = {r: () => startReview(null), n: newNoteCmd, '1': () => show('home'), '2': () => $('#tabNotes').click(), '3': () => $('#tabReview').click(), '4': () => $('#tabLearn').click(), ',': () => show('settings'), m: () => ui.view === 'note' && openMilly()};
+    const m = {r: () => startReview(null), n: newNoteCmd, '1': () => show('home'), '2': () => $('#tabNotes').click(), '3': () => $('#tabReview').click(), '4': () => $('#tabLearn').click(), '5': () => show('flash'), ',': () => show('settings'), m: () => ui.view === 'note' && openMilly()};
     const f = m[e.code === 'Comma' ? ',' : e.code.startsWith('Digit') ? e.code.slice(5) : k];
     if (f) { e.preventDefault(); f(); }
   }
@@ -7857,14 +7984,14 @@ function itemItems(id) {
   const its = [{l: 'Megnyitás', ic: n.type === 'folder' ? 'i-folderF' : 'i-doc', run: () => n.type === 'folder' ? goFolder(id) : openItem(id)}];
   if (n.type === 'note') {
     if (learnable(n)) its.push({l: n.ladder.done ? 'Tanulási útvonal' : 'Tanulás', ic: 'i-path', run: () => openPath(id)});
-    its.push({l: 'Tanulás Millyvel', ic: 'i-spark', run: () => undStart(id)});
+    its.push({l: 'Tanulás Millyvel', ic: 'i-spark', run: () => tutStart(id)});
     its.push({l: 'Milly kikérdez', ic: 'i-spark', run: () => { openItem(id); openMilly(); }});
   }
   if (n.type === 'folder') {
     its.push({l: n.exam && n.exam.ts > Date.now() ? 'Vizsga módosítása…' : 'Vizsga a mappára…', ic: 'i-cal', run: () => folderExam(n)});
     if (n.exam && n.exam.ts > Date.now()) its.push({l: 'Vizsgaterv', ic: 'i-target', run: () => openPlan(n.exam.date)});
     its.push({l: 'Prioritás…', ic: 'i-flame', run: () => folderPrio(n)});
-    its.push({l: 'Tanulás Millyvel', ic: 'i-spark', run: () => undFolder(id)}, {l: 'Tananyag sorrend…', ic: 'i-path', run: () => tocEdit(n)});
+    its.push({l: 'Tanulás Millyvel', ic: 'i-spark', run: () => tutStart(id)}, {l: 'Tananyag sorrend…', ic: 'i-path', run: () => tocEdit(n)});
   }
   if (!n.blk) {
     its.push('-', {l: 'Átnevezés', ic: 'i-edit', run: () => fileAct('rename', id)}, {l: 'Áthelyezés', ic: 'i-folderF', run: () => fileAct('move', id)});
@@ -7909,7 +8036,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.12.22 15:40';
+const APP_V = '2026.12.22 15:50';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
@@ -7929,10 +8056,12 @@ if (AND && AND.setCanBack) { let last = null; setInterval(() => { const c = !!(u
 window.memoMillStatus = () => JSON.stringify({day: dayKey(Date.now()), todaySec: dayStat(dayKey(Date.now())).sec, goalMin: dailyOf('goalMin'), due: buildQueue(Date.now(), null).length});
 window.memoMillLs = () => ls;
 window.memoMillOpenPath = id => openPath(id);
-window.memoMillOpenReview = () => { undClose(); if (ls) closeLearn(); startReview(null); };
+window.memoMillOpenReview = () => { undClose(true); if (ls) closeLearn(); startReview(null); };
 /* Android Vissza gomb: true, ha az app kezelte */
 window.memoMillBack = () => {
   if (!$('#cmdk').hidden) { ckClose(); return true; }
+  const d = $('#dlg');
+  if (d.open) { d.dispatchEvent(new Event('cancel', {cancelable: true})); return true; }
   /* a legfelső ablak záródik be: kamera, Milly buborékja, képnéző, tananyag-ablakok, tanító chat */
   const us = $('#undSrc'); if (us && !us.hidden) { us.hidden = true; return true; }
   const cam = $('#cam'); if (cam) { cam.camClose(); return true; }
@@ -7942,8 +8071,7 @@ window.memoMillBack = () => {
   const av = $('#attView'); if (av && !av.hidden) { av.querySelector('[data-av="x"]').click(); return true; }
   const xd = document.querySelector('dialog.impDlg[open],dialog.tocDlg[open]'); if (xd) { const x = xd.querySelector('[data-k="x"]'); if (x) x.click(); return true; }
   if ($('#tut') && !$('#tut').hidden) { tutClose(); return true; }
-  const d = $('#dlg');
-  if (d.open) { d.dispatchEvent(new Event('cancel', {cancelable: true})); return true; }
+  const fd = document.querySelector('dialog.flDlg[open]'); if (fd) { fd.dispatchEvent(new Event('cancel', {cancelable: true})); return true; }
   if (ls) { closeLearn(); return true; }
   if ($('#und') && !$('#und').hidden) { undBack(); return true; }
   if (ui.view === 'review' && rq && !rq.finished) { $('#revExit').click(); return true; }
@@ -8065,12 +8193,7 @@ function renderDocBar(n) {
   $('#dbState').innerHTML = st;
   if (n.exam) { const left = Math.ceil((n.exam.ts - now) / DAY); $('#dbExam').textContent = `Vizsga ${new Date(n.exam.ts).toLocaleDateString('hu-HU', {month: 'short', day: 'numeric'})} · ${left > 0 ? left + ' nap' : 'lejárt'}`; }
   else $('#dbExam').textContent = '+ Vizsgadátum';
-  const q = buildQueue(now, n.id).length + bl.reduce((k, b) => k + buildQueue(now, b.id).length, 0);
-  const total = makeCards(n).length;
-  $('#dbPractice').textContent = q ? `Gyakorlás · ${q} esedékes` : total ? `Gyakorlás · ${total} kártya` : 'Gyakorlás';
-  /* gyakorlás csak a tanulás végigvitele után (blokknál a blokké, tanulós dokumentumnál a dokumentumé) */
-  const ld = learnDone(n);
-  $('#dbPractice').closest('.split').hidden = !ld || (undOn(n) && !total); $('#nReview').hidden = !ld;
+  const ld = learnDone(n); $('#nReview').hidden = !ld;
   const lb = $('#dbLearn');
   const lt = learnable(n) ? n : bl.find(b => !b.ladder.done) || null;
   lb.innerHTML = '<svg class="ico"><use href="#i-play"/></svg> Tanulás Millyvel';
@@ -8142,10 +8265,6 @@ $('#revGo').onclick = () => ui.noteId && rvOpen(ui.noteId);
 $('#revOk').onclick = () => { const n = byId(ui.noteId), t = n && (topDoc(n) || n); if (!t) return; delete t.rev; t.rev = null; attsOf(t).forEach(a => { a.ok = 1; }); t.mod = Date.now(); markItem(t.id); persist(); renderNote(); toast('Átnézettnek jelölve'); };
 $('#dbExam').onclick = () => { const n = byId(ui.noteId), d = n && (n.exam ? n : n.blk && byId(n.blk)); if (d && d.exam && d.exam.ts > Date.now()) openPlan(d.exam.date); else $('#nExam').click(); };
 $('#dbLearn').onclick = () => $('#nLearn').click();
-$('#dbPractice').onclick = () => { const n = byId(ui.noteId); if (!n) return; if (!learnDone(n)) return toast('Előbb fejezd be a tanulást'); migrateCards(n); const q = buildQueue(Date.now(), n.id); if (q.length) startReview(n.id); else startReview(n.id, 'all'); };
-$('#dbMore').onclick = e => { e.stopPropagation(); $('#dbMenu').hidden = !$('#dbMenu').hidden; };
-document.addEventListener('click', e => { if (!e.target.closest('#dbMenu,#dbMore')) { const m = $('#dbMenu'); if (m) m.hidden = true; } });
-$('#dbMenu').onclick = e => { const b = e.target.closest('[data-pm]'); const n = byId(ui.noteId); if (!b || !n) return; $('#dbMenu').hidden = true; migrateCards(n); const m = b.dataset.pm; startReview(n.id, m === 'sched' ? undefined : m); };
 
 /* ===== szerkesztő: színes háttér-réteg és automatikus magasság ===== */
 function edLines(text) {
