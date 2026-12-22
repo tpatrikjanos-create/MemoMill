@@ -1140,6 +1140,58 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
 #card:not(.c-papir) .face{--text:#eef0fa;--ink:#eef0fa;--ink2:#b9bfdc;--muted:#a2a8c6;--fg:255,255,255;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.16);color:#eef0fa}
 #card:not(.c-papir) .face textarea{background:rgba(255,255,255,.06);color:#eef0fa;border-color:rgba(255,255,255,.18)}
 #ghost{background:var(--menu,#141a3a)}
+
+/* Tanulj Millyvel */
+#tut[hidden]{display:none}
+#tut{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:radial-gradient(60% 45% at 0% 0%,rgba(var(--a1r),.16),transparent 70%),radial-gradient(55% 45% at 100% 100%,rgba(var(--a2r),.14),transparent 70%),var(--bg);color:var(--text)}
+body.tutOpen{overflow:hidden}
+#tut .tHead{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+#tut .tTt{flex:1;min-width:0}#tut .tTt b{font-size:17px}#tut #tScope{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tut .tTt b{white-space:nowrap}
+@media (max-width:760px){#tut .tHead .mAv{display:none}#tut .tHead{gap:6px;padding-left:6px}#tut .tHead .small{padding:6px 9px}}
+#tut .tBk{font-size:26px;padding:2px 12px;line-height:1}
+#tut #tTocB.on{background:rgba(var(--a1r),.18);border-color:rgba(var(--a1r),.5)}
+#tMain{flex:1;min-height:0;display:flex;width:100%;max-width:1100px;margin:0 auto}
+#tLog{flex:1;min-width:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px 16px 8px}
+#tLog .msg{max-width:min(760px,92%);font-size:16px}
+#tSide{width:300px;flex:none;overflow-y:auto;border-left:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:760px){#tSide{position:absolute;inset:auto 0 0 0;top:62px;width:auto;z-index:3;background:var(--bg);border:0}}
+.tPh{font-weight:700;font-size:14px;color:var(--ink2,var(--muted));margin:8px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tPart{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:9px 10px;border-radius:12px;background:none;border:1px solid transparent;width:100%}
+.tPart b{display:block;font-weight:600;font-size:14px}.tPart .muted{display:block}
+.tPart.cur{border-color:rgba(var(--a1r),.55);background:rgba(var(--a1r),.1)}
+.tPn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--panel2)}
+.tPart.done .tPn{background:var(--good,#34d399);color:#062}
+.tCite{min-height:0!important;min-width:20px;box-sizing:border-box;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin:0 1px;border-radius:7px;font-size:11px;font-weight:700;vertical-align:2px;background:rgba(var(--a1r),.22);border:1px solid rgba(var(--a1r),.45);color:inherit;line-height:1}
+.tSrcs{display:flex;flex-direction:column;gap:4px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);white-space:normal}
+.tSrc{text-align:left;font-size:13px;padding:6px 9px;border-radius:10px;background:rgba(var(--a1r),.06);border:1px solid var(--line)}
+.tSrc b{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:6px;background:rgba(var(--a1r),.22);font-size:11px;margin-right:4px}
+.tSrc i{display:block;color:var(--muted);margin-top:2px}
+#tAttRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 16px;max-width:1100px;margin:0 auto;width:100%}#tAttRow:empty{display:none}
+#tForm{display:flex;gap:8px;align-items:flex-end;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);max-width:1100px;margin:0 auto;width:100%}
+#tForm[hidden]{display:none}
+#tIn{flex:1;resize:none;min-height:46px;max-height:160px;font-size:16px}
+#tut .tClip{font-size:20px;padding:8px 10px}
+#tut .mChips{margin-left:0}
+.tPick{display:flex;flex-direction:column;gap:6px}
+.tPr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;width:100%}
+.tPr[hidden]{display:none}
+#tPq{width:100%;margin:4px 0}
+#tutRecent{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+#tutCard h2{display:flex;align-items:center}
+#tBack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:95;border-radius:999px;padding:10px 18px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+#tBack[hidden]{display:none}
+#revBan{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);font-size:14px}
+#revBan[hidden]{display:none}#revBan button{flex:none;white-space:nowrap}
+.revB{color:var(--warn,#f59e0b);font-weight:700}
+.tocNo{color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums}
+.tocL{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:4px}
+.tocL li{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;background:var(--panel2)}
+.tocN{width:28px;color:var(--muted);font-variant-numeric:tabular-nums}.tocT{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tocDlg .row,.impDlg .row{display:flex;gap:8px;align-items:center;margin-top:12px}
+.impPick{display:flex;flex-direction:column;gap:8px;margin:12px 0}.impPick[hidden]{display:none}.impPick button{padding:14px;font-size:16px}
+.impDlg textarea{width:100%}.impFoto{display:flex;align-items:center;gap:10px;margin:10px 0}.impFoto[hidden],.impLab[hidden],.impTxt[hidden]{display:none}
+.impProg{min-height:18px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -1227,6 +1279,7 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
         <div class="hCols"><div class="hMain">
         <section class="card" id="startChk" hidden></section>
         <section class="card qCard" id="todayCard"><div class="row-between"><h2 class="h2">Mai teendők</h2><span class="muted small" id="todayProg"></span></div><ol class="tList" id="todayList"></ol></section>
+        <section class="card tutCard" id="tutCard"><div class="row-between"><h2 class="h2"><span class="mAv sm"></span> Tanulj Millyvel</h2><button class="primary small" id="tutNew">Új beszélgetés</button></div><p class="muted small">Milly elmagyarázza az anyagot sorban, válaszol a kérdéseidre és kikérdez. Csak a kiválasztott anyagból dolgozik, és mindig megmutatja a forrást.</p><div id="tutRecent"></div><button class="ghost small" id="impHome">Tananyag beolvasása (fotó vagy szöveg)</button></section>
         <section class="card" id="examPanel" aria-roledescription="carousel" aria-label="Vizsgatervek">
           <div class="exHead"><h2 class="h2">Vizsgaterv</h2><span class="muted small" id="exPos"></span><span style="flex:1"></span><button class="exNav" id="exPrev" aria-label="Előző vizsga"><svg class="ico"><use href="#i-left"/></svg></button><button class="exNav" id="exNext" aria-label="Következő vizsga"><svg class="ico"><use href="#i-right"/></svg></button></div>
           <div id="examBox"></div><div class="exDots" id="exDots"></div><div class="swipeHint" id="exHint">Oldalra húzva vált</div>
@@ -1284,6 +1337,9 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
           <button data-act="rename" disabled>Átnevezés</button>
           <button data-act="move" disabled>Áthelyezés</button>
           <button data-act="prio" disabled>Prioritás</button>
+          <button data-act="tutor" class="millyBtn"><span class="mAv sm"></span> Tanulj Millyvel</button>
+          <button data-act="order">Sorrend</button>
+          <button data-act="import">Tananyag beolvasása</button>
           <button data-act="fexam" class="fexamB"><svg class="ico"><use href="#i-cal"/></svg> Vizsga a mappára</button>
           <button data-act="mode" disabled>Mód</button>
           <button data-act="del" class="danger" disabled>Kukába</button>
@@ -1306,9 +1362,11 @@ body.mOpen #mVeil{display:block;position:fixed;inset:0;z-index:80;background:rgb
           <span class="split"><button class="primary" id="dbPractice">Gyakorlás</button><button class="primary" id="dbMore" title="Gyakorlás módja">▾</button>
             <span id="dbMenu" hidden><button data-pm="sched">Ütemezés szerint<small>az esedékes és az új kártyák</small></button><button data-pm="all">Összes kártya sorrendben<small>beleszámít az ütemezésbe</small></button><button data-pm="cram">Gyors átismétlés<small>nem számít bele az ütemezésbe, vizsga előttre</small></button></span></span>
           <span class="dbSp"></span>
-          <button class="tex millyBtn" id="dbMilly"><span class="mAv sm"></span>Milly</button>
+          <button class="tex millyBtn" id="dbTut"><span class="mAv sm"></span>Tanulj Millyvel</button>
+          <button class="tex" id="dbMilly">Kikérdezés</button>
           <button class="primary" id="dbLearn"><svg class="ico"><use href="#i-play"/></svg> Tanulás folytatása</button>
         </div>
+        <div id="revBan" hidden><span><b>Átnézendő.</b> <span id="revTx"></span></span><button class="primary small" id="revOk">Átnéztem</button></div>
         <div id="blkStrip" class="card" hidden></div>
         <details id="noteMore"><summary><svg class="ico"><use href="#i-more"/></svg>Dokumentum beállításai és műveletek<svg class="ico chev"><use href="#i-chev"/></svg></summary>
         <div id="noteModeRow"><div class="seg" id="modeSeg"><button type="button" data-mode="jegyzet">Jegyzet</button><button type="button" data-mode="tanulas">Tanulás</button><button type="button" data-mode="kartya">Kártya</button></div><button class="ghost" id="nBlocks" hidden></button><span class="muted small" id="modeHint"></span><button class="ghost" id="nOff"></button></div>
@@ -1565,6 +1623,7 @@ const MODE_NAME = {jegyzet: 'Jegyzet', tanulas: 'Tanulás', kartya: 'Kártya'};
 function fixItem(i) {
   if (i.parentId === undefined || i.parentId === '') i.parentId = null;
   if (typeof i.name !== 'string') i.name = '';
+  if (i.toc && !Array.isArray(i.toc)) i.toc = Object.values(i.toc);
   if (i.type === 'note') {
     if (typeof i.text !== 'string') i.text = '';
     if (i.exam === undefined) i.exam = null;
@@ -1640,7 +1699,9 @@ addEventListener('pagehide', saveLocal);
 
 const live = i => { let c = i, g = 0; while (c && g++ < 200) { if (c.deleted) return false; c = c.parentId ? byId(c.parentId) : null; } return true; };
 const rawKids = pid => db.items.filter(i => i.parentId === pid);
-const kids = pid => rawKids(pid).filter(i => !i.deleted).sort((a, b) => ((a.type === 'folder' ? 0 : 1) - (b.type === 'folder' ? 0 : 1)) || a.name.localeCompare(b.name, 'hu', {numeric: true}));
+/* tananyag-sorrend: a mappa saját sorrendje (toc), a később hozzáadottak a végére; különben mappák elöl, számozás szerint */
+const tocIx = (toc, i) => { const x = toc.indexOf(i.id); return x < 0 ? 1e9 : x; };
+const kids = pid => { const f = pid ? byId(pid) : null, toc = f && Array.isArray(f.toc) && f.toc.length ? f.toc : null; return rawKids(pid).filter(i => !i.deleted).sort((a, b) => (toc ? tocIx(toc, a) - tocIx(toc, b) : 0) || ((a.type === 'folder' ? 0 : 1) - (b.type === 'folder' ? 0 : 1)) || a.name.localeCompare(b.name, 'hu', {numeric: true})); };
 function allIds(id) { const out = [id]; rawKids(id).forEach(k => out.push(...allIds(k.id))); return out; }
 function crumbs(id) { const p = []; let c = id ? byId(id) : null; while (c) { p.unshift(c); c = c.parentId ? byId(c.parentId) : null; } return p; }
 const makeNote = (name, parentId, mode = 'jegyzet') => ({id: uid(), type: 'note', name, parentId, text: '', mode, exam: null, prio: 'aktiv', ladder: {step: 1, done: false, lives: 3, stars: {}, v: 5}, mod: Date.now(), cr: Date.now()});
@@ -2504,6 +2565,7 @@ function todaySteps(now) {
 }
 function renderHome() {
   try { startChk(); } catch (e) {}
+  try { $('#tutRecent').innerHTML = tutAllSessions().slice(0, 3).map(x => { const it = byId(x.id); return `<button class="tPr" data-hses="${x.id}|${x.s.id}"><b>${esc(tutNm(it))}</b><span class="muted small">${fmtD(x.s.at)} · ${arr(x.s.done).length} rész kész · folytatás</span></button>`; }).join(''); } catch (e) {}
   const now = Date.now(), today = dayKey(now);
   const q = buildQueue(now, null);
   const nNew = q.filter(c => c.isNew).length;
@@ -2618,7 +2680,7 @@ function renderFiles() {
         rows.push(`<div class="ftRow fold" style="--d:${d}" data-id="${f.id}" data-drop="${f.id}" draggable="${!coarse}"><button class="ftTg" data-ftg="${f.id}" aria-label="Lenyitás">${has ? (open ? '▾' : '▸') : ''}</button><span class="ftN" data-fgo="${f.id}"><svg class="ico" style="color:var(--a1)"><use href="#i-folderF"/></svg><span>${esc(f.name)}${ex(f)}</span></span><span class="ftC">${sub.filter(k => !k.blk && live(k)).length}</span></div>`);
         if (open) {
           walk(f.id, d + 1);
-          sub.filter(k => k.type === 'note' && !k.blk && live(k)).sort(byName).forEach(n => rows.push(`<div class="ftRow doc" style="--d:${d + 1}" data-id="${n.id}" data-fopen="${n.id}" draggable="${!coarse}"><span class="ftTg"></span><span class="ftN"><svg class="ico"><use href="#i-doc"/></svg><span>${esc(n.name || 'Névtelen')}</span></span><span class="ftC">${n.prio === 'ki' ? '✕' : n.mode === 'tanulas' ? (n.ladder.done ? '✓' : stTxt(n)) : ''}</span></div>`));
+          sub.filter(k => k.type === 'note' && !k.blk && live(k)).sort(arr(f.toc).length ? () => 0 : byName).forEach(n => rows.push(`<div class="ftRow doc" style="--d:${d + 1}" data-id="${n.id}" data-fopen="${n.id}" draggable="${!coarse}"><span class="ftTg"></span><span class="ftN"><svg class="ico"><use href="#i-doc"/></svg><span>${esc(n.name || 'Névtelen')}</span></span><span class="ftC">${n.prio === 'ki' ? '✕' : n.mode === 'tanulas' ? (n.ladder.done ? '✓' : stTxt(n)) : ''}</span></div>`));
         }
       });
     };
@@ -2651,11 +2713,11 @@ function renderFiles() {
       const {d, t} = noteDue(i, now);
       info = `${d} / ${t}`;
       date = fmtD(i.mod);
-      sub = `<div class="muted small"><span class="dot ${i.prio}"></span>${!i.text.trim() ? 'Üres' : i.mode === 'jegyzet' ? 'Jegyzet' + (blocksOf(i).length ? ' · ' + blocksOf(i).length + ' tanulóblokk' : '') : i.mode === 'kartya' ? 'Kártya' : i.ladder.done ? 'Ismétlésben' : 'Tanulás ' + stTxt(i)}</div>${i.mode === 'tanulas' ? `<div class="pbar"><i style="width:${ladderPct(i)}%"></i></div>` : ''}`;
+      sub = `<div class="muted small"><span class="dot ${i.prio}"></span>${i.rev ? '<b class="revB">Átnézendő</b> ' : ''}${!i.text.trim() ? 'Üres' : i.mode === 'jegyzet' ? 'Jegyzet' + (blocksOf(i).length ? ' · ' + blocksOf(i).length + ' tanulóblokk' : '') : i.mode === 'kartya' ? 'Kártya' : i.ladder.done ? 'Ismétlésben' : 'Tanulás ' + stTxt(i)}</div>${i.mode === 'tanulas' ? `<div class="pbar"><i style="width:${ladderPct(i)}%"></i></div>` : ''}`;
     } else sub = `<div class="muted small">${kids(i.id).length} elem</div>`;
     const bl = i.type === 'note' ? blocksOf(i) : [], xo = ui.xp && ui.xp.has(i.id);
     const tog = bl.length ? `<button class="xp" data-xp="${i.id}" title="Tanulóblokkok">${xo ? '▾' : '▸'} ${bl.length}</button>` : '';
-    return `<div class="row ${ui.sel === i.id ? 'sel' : ''}" data-id="${i.id}"${i.type === 'folder' ? ` data-drop="${i.id}"` : ''} draggable="${!coarse}"><svg class="ico" style="width:22px;height:22px"><use href="#${i.type === 'folder' ? 'i-folderF' : bl.length ? 'i-docF' : 'i-doc'}"/></svg><div class="nm"><div>${esc(i.name)} ${tog}</div>${sub}</div><span class="m">${info}</span><span class="m d">${date}</span><button class="more" data-more="${i.id}" title="Kijelölés">⋯</button></div>`
+    return `<div class="row ${ui.sel === i.id ? 'sel' : ''}" data-id="${i.id}"${i.type === 'folder' ? ` data-drop="${i.id}"` : ''} draggable="${!coarse}"><svg class="ico" style="width:22px;height:22px"><use href="#${i.type === 'folder' ? 'i-folderF' : bl.length ? 'i-docF' : 'i-doc'}"/></svg><div class="nm"><div>${cur && arr(cur.toc).length ? `<span class="tocNo">${list.indexOf(i) + 1}.</span>` : ''}${esc(i.name)} ${tog}</div>${sub}</div><span class="m">${info}</span><span class="m d">${date}</span><button class="more" data-more="${i.id}" title="Kijelölés">⋯</button></div>`
       + (xo ? bl.map(b => `<div class="row sub" data-open="${b.id}"><svg class="ico" style="width:18px;height:18px"><use href="#i-doc"/></svg><div class="nm"><div>${esc(b.name)}</div><div class="muted small">Tanulóblokk · ${b.ladder.done ? 'Ismétlésben' : 'Tanulás ' + stTxt(b)}</div></div><span class="m"></span><span class="m d"></span><span></span></div>`).join('') : '');
   }).join('');
   $('#rows').innerHTML = list.length ? head + body : '<p class="muted" style="padding:20px">Ez a mappa üres. Hozz létre mappát vagy dokumentumot.</p>';
@@ -2678,7 +2740,8 @@ function renderHits() {
 function updBar() {
   const sel = byId(ui.sel);
   document.querySelectorAll('#bar [data-act]').forEach(b => {
-    if (b.dataset.act === 'newFolder' || b.dataset.act === 'newNote') return;
+    if (b.dataset.act === 'newFolder' || b.dataset.act === 'newNote' || b.dataset.act === 'import') return;
+    if (b.dataset.act === 'tutor' || b.dataset.act === 'order') { b.hidden = !ui.cur; return; }
     if (b.dataset.act === 'fexam') { b.hidden = !ui.cur; const fx = byId(ui.cur); b.innerHTML = `<svg class="ico"><use href="#i-cal"/></svg> ${fx && fx.exam && fx.exam.ts > Date.now() ? 'Vizsga: ' + new Date(fx.exam.ts).toLocaleDateString('hu-HU', {month: 'short', day: 'numeric'}) : 'Vizsga a mappára'}`; return; }
     b.disabled = !sel;
   });
@@ -2786,6 +2849,7 @@ function renderNote() {
   $('#nPrio').value = n.prio;
   renderMode(n);
   renderDocBar(n);
+  { const t = topDoc(n) || n; $('#revBan').hidden = !t.rev; $('#revTx').textContent = t.rev === 'foto' ? 'Milly fényképről olvasta ki, lehetnek benne olvasási hibák. Vesd össze a könyvvel.' : 'Bemásolt szövegből készült, nézd át a tagolást.'; }
   requestAnimationFrame(edSync);
   $('#chatPanel').hidden = !chatOpen; document.body.classList.toggle('mOpen', chatOpen);
   if (chatOpen) renderChat();
@@ -2927,7 +2991,7 @@ function renderPath() {
   });
   h += `<div class="phase"><span>✦</span><b>Ismétlés</b><i></i></div>`;
   h += `<button class="pnode trophy ${n.ladder.done ? 'done' : 'lock'}${a && a.step === NL + 1 ? ' justUnlocked' : ''}" data-step="${NL + 1}"><span class="disc">${svgI('i-trophy')}</span><span class="nl">${n.ladder.done ? 'Az ismétlésben' : 'Cél: az ismétlés'}</span></button>`;
-  h += `<div class="phase free"><span class="lvN">Extra</span><b>${FREE[0]}</b><i></i></div><p class="freeHint">Felidézés, Feynman-magyarázat Millynek, próbadolgozat. Bármikor elérhető, nem számít bele a haladásba.</p>`;
+  h += `<div class="phase free"><span class="lvN">Extra</span><b>${FREE[0]}</b><i></i></div><p class="freeHint">Felidézés, tanulás Millyvel (magyarázat, kikérdezés, Feynman), próbadolgozat. Bármikor elérhető, nem számít bele a haladásba.</p>`;
   FREE[1].forEach(s => { h += node(s); });
   $('#pathMap').innerHTML = h;
   ui.anim = null;
@@ -3157,7 +3221,7 @@ const NL = 9;
 LV[21] = {g: 'tap', st: 0, d: 0, nm: 'Felidézés – szó', sh: 'Szó', free: true};
 LV[22] = {g: 'tap', st: 0, d: 1, nm: 'Felidézés – kifejezés', sh: 'Kifejezés', free: true};
 LV[23] = {g: 'tap', st: 0, d: 2, nm: 'Felidézés – mondat', sh: 'Mondat', free: true};
-LV[24] = {g: 'feyn', st: 0, d: 0, nm: 'Tanítsd meg Millyt', sh: 'Tanítsd meg Millyt', free: true};
+LV[24] = {g: 'feyn', st: 0, d: 0, nm: 'Tanulj Millyvel', sh: 'Tanulj Millyvel', free: true};
 LV[25] = {g: 'test', st: 0, d: 0, nm: 'Próbadolgozat', sh: 'Próbadolgozat', free: true};
 const STEPS = [], SHORT = [];
 LV.forEach((l, i) => { if (l) { STEPS[i] = l.nm; SHORT[i] = l.sh; } });
@@ -3640,7 +3704,7 @@ function gUnits(toks, d) {
 /* --- indítás --- */
 function startGame(n, lvl, mode) {
   const L = LV[lvl];
-  if (L.g === 'feyn') return feynStart(n);
+  if (L.g === 'feyn') return tutOpen(n.id);
   if (L.g === 'test') return testStart(n);
   const toks = gTok(docText(n));
   if (!toks.some(t => t.type !== 'pun')) return toast('A dokumentum üres, előbb írj bele szöveget');
@@ -4394,6 +4458,399 @@ async function feynStart(n) {
   millyHide();
 }
 
+/* ===== Tanulj Millyvel: tanító chat, kizárólag a kiválasztott anyagból, forrásmegjelöléssel ===== */
+const TUT = {id: null, ses: null, busy: false, toc: false};
+const arr = x => Array.isArray(x) ? x : x && typeof x === 'object' ? Object.values(x) : [];
+const tutNm = it => !it ? '' : it.type === 'folder' ? it.name : dispName(it);
+/* egy dokumentum részei: címsoronként; címsor nélkül hosszabb szövegnél bekezdéscsoportokban */
+function tutDocParts(n) {
+  const dn = dispName(n), raw = stripBlk(n.text).replace(/\r/g, '').split('\n');
+  const clean = ls => ls.map(l => learnText(l.trim().replace(/^!!\s*/, ''))).filter(Boolean).join('\n');
+  const out = [];
+  let cur = {t: '', ls: []};
+  raw.forEach(l => {
+    const h = l.match(/^\s*#{1,3}\s+(.+)/);
+    if (h) { if (clean(cur.ls)) out.push(cur); cur = {t: learnText(h[1].trim()), ls: []}; }
+    else cur.ls.push(l);
+  });
+  if (clean(cur.ls)) out.push(cur);
+  let parts = out.map(p => ({t: p.t, x: clean(p.ls)}));
+  if (parts.length === 1 && !parts[0].t && parts[0].x.length > 3000) {
+    const ps = parts[0].x.split(/\n(?=\S)/), ch = [];
+    let acc = '';
+    ps.forEach(p => { if (acc && acc.length + p.length > 1800) { ch.push(acc); acc = ''; } acc += (acc ? '\n' : '') + p; });
+    if (acc) ch.push(acc);
+    parts = ch.map((x, i) => ({t: `${i + 1}. rész`, x}));
+  }
+  return parts.map(p => ({d: n.id, dn, t: p.t || dn, x: p.x}));
+}
+/* a tananyag részei sorrendben: mappa (tananyag-sorrend, különben számozás) → dokumentumok → részek */
+function tutParts(id) {
+  const it = byId(id); if (!it) return [];
+  if (it.type === 'note') return tutDocParts(it);
+  const out = [];
+  const walk = fid => kids(fid).forEach(k => { if (k.type === 'folder') walk(k.id); else if (k.type === 'note' && !k.blk && live(k) && k.prio !== 'ki') out.push(...tutDocParts(k)); });
+  walk(id);
+  return out;
+}
+function tutSrc(ses, parts, q) {
+  const k = ses.k || 0, total = parts.reduce((a, p) => a + p.x.length, 0), full = total < 60000;
+  /* nagy anyagnál: az aktuális rész környezete + a kérdés szavaival leginkább egyező részek */
+  let hit = new Set();
+  if (!full && q) {
+    const ws = fold(q).split(/[^a-z0-9áéíóöőúüű]+/).filter(w => w.length > 3);
+    parts.map((p, i) => [i, ws.reduce((a, w) => a + (fold(p.t + ' ' + p.x).includes(w) ? 1 : 0), 0)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 6).forEach(x => hit.add(x[0]));
+  }
+  let s = parts.map((p, i) => `[R${i + 1}] ${p.dn}${p.t !== p.dn ? ' › ' + p.t : ''}\n` + (full || Math.abs(i - k) <= 3 || hit.has(i) ? p.x : '(ennek a résznek most csak a címe van betöltve)')).join('\n\n');
+  arr(ses.att).forEach((a, i) => { s += `\n\n[C${i + 1}] Csatolt anyag: ${a.n}\n${a.x}`; });
+  return s;
+}
+function tutSys(ses, parts, q) {
+  const k = ses.k || 0, p = parts[k];
+  return `Te Milly vagy, a MemoMill tanítója. Türelmes, kedves, magyarul tegezve beszélsz, egyszerűen és érthetően magyarázol, hétköznapi példákkal. A szakszavakat megmagyarázod.
+SZIGORÚ SZABÁLYOK:
+1. Kizárólag az alábbi <források> tartalmára támaszkodhatsz. Saját tudást, internetet vagy bármilyen más forrást nem használhatsz, és nem egészítheted ki az anyagot. Ha a kérdésre nincs válasz a forrásokban, mondd ki: „Ez nincs benne az anyagban.”, és ne találgass. A példáid is csak a forrás tartalmát szemléltethetik.
+2. Minden állításod végén szögletes zárójelben jelöld a forrást, például [R3] vagy [C1].
+3. A válasz legvégén új sorba írd: @@FORRÁSOK, alatta minden felhasznált forráshoz egy sort: azonosító | rövid, SZÓ SZERINTI idézet a forrásból (legfeljebb 25 szó), ami alátámasztja, amit mondtál. Az idézetben ne használj idézőjelet.
+4. Röviden válaszolj (kb. 60–170 szó), rövid bekezdésekben. Felsoroláshoz a „• ” jelet használd. Markdown címsort és csillagos kiemelést ne használj.
+5. A források sorrendje a tananyag sorrendje.${p ? ` A tanuló most ennél a résznél tart: [R${k + 1}] ${p.t}.` : ''}
+<források>
+${tutSrc(ses, parts, q)}
+</források>`;
+}
+function tutParse(raw) {
+  const sp = String(raw || '').split(/\n?[ \t]*@@FORR[ÁA]SOK[ \t]*:?/i);
+  let sc = null;
+  const t = sp[0].replace(/@@PONT\s*:?\s*(\d+)\s*%?/i, (m, x) => { sc = clamp(+x, 0, 100); return ''; }).trim();
+  const c = (sp[1] || '').split('\n').map(l => l.match(/\[?([RC]\d+)\]?\s*[|:–-]\s*(.+)/)).filter(Boolean).map(m => ({id: m[1], q: m[2].trim().replace(/^[„"'“]+|[”"'“]+$/g, '').trim()}));
+  return {t, c, s: sc};
+}
+/* --- tárolás: a beszélgetések a kiválasztott anyagon (blokk, dokumentum, mappa) vannak, így szinkronizálódnak --- */
+function tutList(id) { const it = byId(id); return it ? arr(it.tut).map(s => ({...s, m: arr(s.m), att: arr(s.att), done: arr(s.done)})) : []; }
+function tutSave() {
+  const it = byId(TUT.id), s = TUT.ses; if (!it || !s) return;
+  s.at = Date.now();
+  if (s.m.length > 90) s.m = s.m.slice(-90);
+  const L = tutList(it.id).filter(x => x.id !== s.id);
+  L.unshift(s);
+  it.tut = L.slice(0, 6); it.mod = Date.now(); markItem(it.id); persist();
+}
+function tutAllSessions() {
+  const out = [];
+  db.items.forEach(i => { if (i.tut && live(i)) arr(i.tut).forEach(s => out.push({id: i.id, s})); });
+  return out.sort((a, b) => (b.s.at || 0) - (a.s.at || 0));
+}
+/* --- felület --- */
+function tutEl() {
+  let el = $('#tut'); if (el) return el;
+  el = document.createElement('div'); el.id = 'tut'; el.hidden = true;
+  el.innerHTML = `<div class="tHead"><button class="ghost tBk" id="tX" aria-label="Bezárás">‹</button><span class="mAv"></span><div class="tTt"><b>Tanulj Millyvel</b><div class="muted small" id="tScope"></div></div><button class="ghost small" id="tTocB">Tartalom</button><button class="ghost small" id="tPickB">Másik anyag</button></div>
+  <div id="tMain"><div id="tLog"></div><div id="tSide" hidden></div></div>
+  <div id="tAttRow"></div>
+  <form id="tForm"><button type="button" class="ghost tClip" id="tClip" title="Kép vagy dokumentum csatolása">📎</button><textarea id="tIn" rows="1" placeholder="Kérdezz Millytől…" autocomplete="off"></textarea><button type="button" class="mic" id="tMic" title="Diktálás"><svg class="ico"><use href="#i-mic"/></svg></button><button class="primary" type="submit">Küldés</button></form>
+  <input type="file" id="tFile" multiple accept="image/*,application/pdf,.txt,.md,text/plain" hidden>`;
+  document.body.append(el);
+  const av = el.querySelector('.mAv'), svg = document.querySelector('#milly .mLogo svg');
+  if (svg && !av.innerHTML) av.innerHTML = svg.outerHTML.replace(/id="mi/g, 'id="tm').replace(/url\(#mi/g, 'url(#tm');
+  $('#tX').onclick = tutClose;
+  $('#tPickB').onclick = () => tutPick();
+  $('#tTocB').onclick = () => { TUT.toc = !TUT.toc; tutRender(); };
+  $('#tForm').onsubmit = e => { e.preventDefault(); const t = $('#tIn').value.trim(); if (!t) return; $('#tIn').value = ''; tutGrow(); tutSend(t); };
+  $('#tIn').addEventListener('input', tutGrow);
+  $('#tIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !coarse) { e.preventDefault(); $('#tForm').requestSubmit(); } });
+  $('#tMic').onclick = () => dictate($('#tMic'), t => { const ta = $('#tIn'); ta.value = (ta.value ? ta.value.replace(/\s*$/, ' ') : '') + t; tutGrow(); ta.focus(); });
+  $('#tClip').onclick = () => { if (TUT.ses) $('#tFile').click(); };
+  $('#tFile').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) tutAttach(fs); };
+  el.addEventListener('click', e => {
+    const ch = e.target.closest('[data-tc]'); if (ch) return tutChip(ch.dataset.tc);
+    const ci = e.target.closest('[data-cite]'); if (ci) return tutOpenSrc(ci.dataset.cite, ci.dataset.q || '');
+    const pt = e.target.closest('[data-tp]'); if (pt) { TUT.toc = false; return tutGoPart(+pt.dataset.tp); }
+    const pk = e.target.closest('[data-tpick]'); if (pk) return tutStart(pk.dataset.tpick);
+    const ps = e.target.closest('[data-tses]'); if (ps) { const [id, sid] = ps.dataset.tses.split('|'); return tutOpen(id, sid); }
+    const pn = e.target.closest('[data-tnew]'); if (pn) return tutOpen(pn.dataset.tnew, 'new');
+    const so = e.target.closest('[data-tord]'); if (so) return tocEdit(byId(so.dataset.tord));
+  });
+  return el;
+}
+function tutGrow() { const ta = $('#tIn'); if (!ta) return; ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px'; }
+function tutClose() { const el = $('#tut'); if (el) el.hidden = true; document.body.classList.remove('tutOpen'); tutBack(false); }
+function tutBack(on) {
+  let b = $('#tBack');
+  if (!b) { b = document.createElement('button'); b.id = 'tBack'; b.className = 'primary'; b.innerHTML = '‹ Vissza Millyhez'; b.onclick = () => { tutBack(false); tutShow(); }; document.body.append(b); }
+  b.hidden = !on;
+}
+function tutShow() { const el = tutEl(); el.hidden = false; document.body.classList.add('tutOpen'); tutRender(); }
+/* megnyitás egy anyagra: a legutóbbi beszélgetés folytatása, vagy új */
+function tutOpen(id, sid) {
+  const it = byId(id); if (!it) return;
+  if (!tutParts(id).length) return toast('Ebben az anyagban még nincs szöveg');
+  tutEl();
+  const L = tutList(id);
+  let s = sid === 'new' ? null : sid ? L.find(x => x.id === sid) : L[0];
+  TUT.id = id; TUT.toc = false;
+  if (!s) {
+    const parts = tutParts(id), f = it.type === 'folder' ? it : null;
+    s = {id: uid(), at: Date.now(), k: 0, done: [], att: [], m: []};
+    s.m.push({r: 'l', t: `Szia! Ebből tanulunk: „${tutNm(it)}”. ${parts.length > 1 ? `${parts.length} részből áll, és sorban haladunk${f && arr(f.toc).length ? ' a tananyag sorrendjében' : ''}.` : ''}\n\nElmagyarázom, kérdezhetsz bármit, és ki is kérdezlek. Csak ebből az anyagból dolgozom, és mindig megmutatom, honnan vettem: a kis számra koppintva megnyílik a forrás.\n\nKezdjük${parts.length > 1 ? " az elsővel" : ""}: „${parts[0].t}”?`});
+    TUT.ses = s; tutSave();
+  } else TUT.ses = s;
+  tutBack(false); tutShow();
+}
+function tutStart(id) { const L = tutList(id); if (!L.length) return tutOpen(id, 'new'); tutPick(id); }
+/* anyagválasztó: mappák és dokumentumok, korábbi beszélgetések */
+function tutPick(id) {
+  tutEl(); TUT.ses = null; TUT.id = null; tutShow();
+  const log = $('#tLog');
+  $('#tScope').textContent = 'Válaszd ki, miből tanulunk';
+  $('#tForm').hidden = true; $('#tTocB').hidden = true; $('#tSide').hidden = true; $('#tAttRow').innerHTML = '';
+  if (id) {
+    const it = byId(id), L = tutList(id);
+    log.innerHTML = `<div class="msg assistant milly">Ehhez már beszélgettünk. Folytassuk, vagy kezdjünk újat?</div><div class="tPick">${L.map(s => `<button class="tPr" data-tses="${id}|${s.id}"><b>${esc(tutNm(it))}</b><span class="muted small">${fmtD(s.at)} · ${s.m.length} üzenet · ${(s.done.length)} rész kész</span></button>`).join('')}<button class="tPr primary" data-tnew="${id}"><b>Új beszélgetés</b></button></div>`;
+    return;
+  }
+  const rec = tutAllSessions().slice(0, 4);
+  const path = i => crumbs(i.parentId).map(p => p.name).join(' › ');
+  const rows = db.items.filter(i => live(i) && !i.deleted && (i.type === 'folder' || (i.type === 'note' && !i.blk && i.prio !== 'ki' && i.text.trim()))).sort((a, b) => (path(a) + ' ' + a.name).localeCompare(path(b) + ' ' + b.name, 'hu', {numeric: true}));
+  log.innerHTML = (rec.length ? `<div class="tPh">Folytatás</div><div class="tPick">${rec.map(x => { const it = byId(x.id); return `<button class="tPr" data-tses="${x.id}|${x.s.id}"><b>${esc(tutNm(it))}</b><span class="muted small">${fmtD(x.s.at)} · ${arr(x.s.done).length} rész kész</span></button>`; }).join('')}</div>` : '')
+    + `<div class="tPh">Miből tanulunk?</div><input type="search" id="tPq" placeholder="Keresés…" autocomplete="off"><div class="tPick" id="tPl">${rows.map(i => `<button class="tPr" data-tpick="${i.id}" data-f="${esc(fold(i.name + ' ' + path(i)))}"><b>${i.type === 'folder' ? '📁 ' : '📄 '}${esc(i.name)}</b><span class="muted small">${esc(path(i) || (i.type === 'folder' ? 'Mappa' : 'Dokumentum'))}${arr(i.tut).length ? ' · ' + arr(i.tut).length + ' beszélgetés' : ''}</span></button>`).join('') || '<p class="muted">Még nincs jegyzeted.</p>'}</div>`;
+  $('#tPq').oninput = e => { const q = fold(e.target.value); $('#tPl').querySelectorAll('.tPr').forEach(b => { b.hidden = q && !b.dataset.f.includes(q); }); };
+}
+function tutCiteHtml(t, c) {
+  let h = esc(t).replace(/\[((?:[RC]\d+)(?:\s*[,;]\s*[RC]\d+)*)\]/g, (m, ids) => ids.split(/\s*[,;]\s*/).map(id => { const q = (c || []).find(x => x.id === id); return `<button class="tCite" data-cite="${id}" data-q="${esc(q ? q.q : '')}" title="Forrás megnyitása">${id[0] === 'R' ? id.slice(1) : id}</button>`; }).join(''));
+  return h;
+}
+function tutRender() {
+  const s = TUT.ses, it = byId(TUT.id);
+  if (!s || !it) return;
+  $('#tForm').hidden = false; $('#tTocB').hidden = false;
+  const parts = tutParts(it.id), k = clamp(s.k || 0, 0, Math.max(0, parts.length - 1));
+  $('#tScope').textContent = `${tutNm(it)} · ${parts.length > 1 ? `${k + 1}/${parts.length}. rész` : '1 rész'}${s.done.length ? ` · ${s.done.length} kész` : ''}`;
+  $('#tTocB').classList.toggle('on', TUT.toc);
+  const side = $('#tSide');
+  side.hidden = !TUT.toc;
+  if (TUT.toc) side.innerHTML = `<div class="tPh">Tartalom${it.type === 'folder' ? ` <button class="ghost small" data-tord="${it.id}">Sorrend…</button>` : ''}</div>` + parts.map((p, i) => `<button class="tPart ${i === k ? 'cur' : ''} ${s.done.includes(i) ? 'done' : ''}" data-tp="${i}"><span class="tPn">${s.done.includes(i) ? '✓' : i + 1}</span><span><b>${esc(p.t)}</b>${it.type === 'folder' && p.t !== p.dn ? `<span class="muted small">${esc(p.dn)}</span>` : ''}</span></button>`).join('');
+  const lab = id => { if (id[0] === 'C') { const a = s.att[+id.slice(1) - 1]; return a ? 'Csatolt: ' + a.n : id; } const p = parts[+id.slice(1) - 1]; return p ? (p.t !== p.dn && it.type === 'folder' ? p.dn + ' › ' + p.t : p.t) : id; };
+  const msgs = s.m.map(m => {
+    if (m.r === 'u') return `<div class="msg user">${esc(m.t)}</div>`;
+    const src = arr(m.c).length ? `<div class="tSrcs"><span class="muted small">Források:</span>${arr(m.c).map(c => `<button class="tSrc" data-cite="${c.id}" data-q="${esc(c.q)}"><b>${c.id[0] === 'R' ? c.id.slice(1) : c.id}</b> ${esc(lab(c.id))}${c.q ? `<i>„${esc(c.q)}”</i>` : ''}</button>`).join('')}</div>` : '';
+    return `<div class="msg assistant milly ${m.r === 'e' ? 'error' : ''}">${m.s != null ? `<span class="sc">${m.s}%</span>` : ''}${tutCiteHtml(m.t, arr(m.c))}${src}</div>`;
+  }).join('');
+  $('#tLog').innerHTML = msgs + (TUT.busy ? '' : `<div class="mChips">${tutChips(s, parts).map(([l, v, p]) => `<button data-tc="${v}" class="${p ? 'primary' : ''}">${esc(l)}</button>`).join('')}</div>`) + (TUT.busy ? '<div class="msg assistant milly" id="tLive"><span class="msDots"><i></i><i></i><i></i></span></div>' : '');
+  $('#tAttRow').innerHTML = s.att.length ? '<span class="muted small">Csatolva:</span>' + s.att.map((a, i) => `<span class="kk">C${i + 1} ${esc(a.n)}</span>`).join('') : '';
+  requestAnimationFrame(() => { const l = $('#tLog'); l.scrollTop = l.scrollHeight; });
+}
+function tutChips(s, parts) {
+  const k = s.k || 0, last = k >= parts.length - 1;
+  if (s.fey != null) return [['Befejezem a magyarázást', 'fx']];
+  if (s.m.length === 1) return [['Kezdjük!', 'ex', 1], ['Tartalom', 'toc']];
+  return [['Magyarázd el', 'ex'], ['Kérdezz ki belőle', 'qz'], ['Elmagyarázom Millynek', 'fy'], last ? ['Összefoglalás az egészről', 'sum', 1] : ['Következő rész ›', 'nx', 1]];
+}
+function tutLocal(t, extra) { TUT.ses.m.push({r: 'l', t, ...(extra || {})}); tutSave(); tutRender(); }
+function tutGoPart(i) { const s = TUT.ses; s.k = i; s.fey = null; tutChip('ex'); }
+function tutChip(v) {
+  const s = TUT.ses; if (!s || TUT.busy) return;
+  const parts = tutParts(TUT.id), k = clamp(s.k || 0, 0, parts.length - 1), p = parts[k], R = `[R${k + 1}]`;
+  if (v === 'toc') { TUT.toc = true; return tutRender(); }
+  if (v === 'ex') return tutSend(`Magyarázd el: ${p.t}`, `Magyarázd el egyszerűen, lépésenként a(z) ${R} részt, egy hétköznapi példával. Ha hosszú, a legfontosabbal kezdd. A végén kérdezd meg, érthető volt-e.`);
+  if (v === 'qz') return tutSend('Kérdezz ki ebből a részből!', `Kérdezz ki a(z) ${R} részből: egyszerre csak EGY kérdést tegyél fel, és ne add meg a választ. Ha válaszolok, értékeld röviden a forrás alapján (mi jó, mi hiányzik), aztán jöhet a következő kérdés. 3 kérdés után foglald össze, mi ment jól, és javasold a következő részt.`);
+  if (v === 'fy') { s.fey = k; return tutLocal(`Most te jössz! Magyarázd el nekem a(z) „${p.t}” részt a saját szavaiddal, mintha 12 éves lennék. Írhatod, vagy mondhatod is a mikrofonnal.`); }
+  if (v === 'fx') { s.fey = null; return tutLocal('Rendben! Mehetünk tovább, amikor szeretnéd.'); }
+  if (v === 'nx') { if (!s.done.includes(k)) s.done.push(k); s.k = Math.min(parts.length - 1, k + 1); return tutChip('ex'); }
+  if (v === 'sum') { if (!s.done.includes(k)) s.done.push(k); return tutSend('Foglald össze az egészet!', 'Foglald össze röviden az egész anyag legfontosabb pontjait sorrendben, felsorolásban, minden ponthoz forrással. A végén mondd, hogy a próbadolgozattal vagy a kikérdezéssel ellenőrizhetem magam.'); }
+}
+async function tutSend(text, instr) {
+  const s = TUT.ses; if (!s || TUT.busy) return;
+  if (!localStorage.getItem(API_KEY)) { tutClose(); return needKey(); }
+  const parts = tutParts(TUT.id);
+  let fey = null;
+  if (!instr && s.fey != null) { fey = s.fey; instr = `Ez az én Feynman-magyarázatom a(z) [R${fey + 1}] részről. Most egy kíváncsi 12 éves diák vagy: értékeld a magyarázatomat KIZÁRÓLAG a forráshoz képest. Mondd meg röviden, mi volt jó, és kérdezz rá gyerekként 1–2 dologra, ami hiányzik vagy pontatlan, vagy egy szakszóra, amit nem magyaráztam el (a választ ne mondd meg). Ha teljes és érthető, dicsérj meg. A @@FORRÁSOK sor előtt külön sorba írd: @@PONT: 0-100 (mennyire teljes és érthető a magyarázatom a forráshoz képest).`; }
+  s.m.push({r: 'u', t: text, ...(instr ? {i: instr} : {})});
+  TUT.busy = true; tutSave(); tutRender();
+  const api = [];
+  s.m.filter(m => m.r === 'u' || m.r === 'a').slice(-24).forEach(m => {
+    const role = m.r === 'u' ? 'user' : 'assistant', c = m.r === 'u' ? m.t + (m.i ? `\n\n[Utasítás Millynek: ${m.i}]` : '') : m.t;
+    const l = api[api.length - 1];
+    if (l && l.role === role) l.content += '\n\n' + c; else api.push({role, content: c});
+  });
+  while (api.length && api[0].role !== 'user') api.shift();
+  try {
+    const raw = await claude({system: tutSys(s, parts, text), messages: api, maxTokens: 1500, onText: t => { const e = $('#tLive'); if (e) { e.textContent = t.split(/@@/)[0]; const l = $('#tLog'); l.scrollTop = l.scrollHeight; } }});
+    const r = tutParse(raw);
+    s.m.push({r: 'a', t: r.t || '(üres válasz)', c: r.c, ...(fey != null && r.s != null ? {s: r.s} : {})});
+    TUT.busy = false;
+    if (fey != null && r.s != null && r.s >= 85) {
+      s.fey = null; if (!s.done.includes(fey)) s.done.push(fey);
+      const p = parts[fey], n = p && byId(p.d);
+      if (n) { n.feyn = {text, score: r.s, at: Date.now()}; n.gs = n.gs || {}; const pv = n.gs.g24 || null; n.gs.g24 = {last: r.s, best: Math.max(r.s, pv ? pv.best : 0), at: Date.now()}; n.mod = Date.now(); markItem(n.id); }
+      sfx('win');
+      s.m.push({r: 'l', t: `Most már értem! (${r.s}%) Ezt a részt késznek jelöltem. Jöhet a következő?`});
+    } else if (fey != null) sfx('tick');
+  } catch (e) { TUT.busy = false; s.m.push({r: 'e', t: 'Hoppá, most nem értem el a gondolkodó részemet: ' + e.message}); }
+  tutSave(); if (TUT.ses === s) tutRender();
+}
+/* forrás megnyitása: a dokumentumban kijelöli az idézetet; a csatolt anyagot megmutatja */
+function tutOpenSrc(id, q) {
+  const s = TUT.ses; if (!s) return;
+  if (id[0] === 'C') { const a = s.att[+id.slice(1) - 1]; if (!a) return; return millySay(`${a.n}\n\n${a.x.slice(0, 2500)}${a.x.length > 2500 ? '…' : ''}`, {buttons: [['Bezárás', 'x', 1]]}).then(millyHide); }
+  const p = tutParts(TUT.id)[+id.slice(1) - 1]; if (!p) return;
+  tutClose(); tutBack(true);
+  openItem(p.d);
+  selQuote(q, p.t);
+}
+function selQuote(q, title) {
+  setTimeout(() => {
+    const ta = $('#noteText'), txt = ta.value, f = fold(txt);
+    let at = -1, len = 0;
+    const tries = [q, (q || '').split(/\s+/).slice(0, 8).join(' '), (q || '').split(/\s+/).slice(0, 4).join(' '), title].filter(x => x && x.trim().length > 3);
+    for (const t of tries) { const i = txt.indexOf(t); if (i >= 0) { at = i; len = t.length; break; } const j = f.indexOf(fold(t)); if (j >= 0) { at = j; len = t.length; break; } }
+    if (at < 0) return toast('A pontos idézetet nem találtam, de ez a forrás dokumentuma');
+    ta.focus(); ta.setSelectionRange(at, at + len);
+    const lh = parseFloat(getComputedStyle(ta).lineHeight) || 30, line = txt.slice(0, at).split('\n').length;
+    const r = ta.getBoundingClientRect(); window.scrollTo({top: window.scrollY + r.top + (line - 3) * lh - 120, behavior: 'smooth'});
+    const sc = ta.closest('#noteView, .view'); if (sc && sc.scrollHeight > sc.clientHeight) sc.scrollTo({top: (line - 3) * lh, behavior: 'smooth'});
+    if (coarse) ta.blur();
+  }, 350);
+}
+/* --- képek, PDF és szöveg beolvasása (Milly olvassa ki, Haiku) --- */
+const fileB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => no(new Error('A fájlt nem tudtam beolvasni')); r.readAsDataURL(f); });
+async function imgB64(f) {
+  try {
+    const bm = await createImageBitmap(f), m = 1600, sc = Math.min(1, m / Math.max(bm.width, bm.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bm.width * sc); c.height = Math.round(bm.height * sc);
+    c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', .85).split(',')[1];
+  } catch (e) { throw new Error('A képet nem tudtam megnyitni'); }
+}
+async function aiRead(f, prompt) {
+  if (/^text\/|\.(txt|md)$/i.test(f.type || f.name)) return await f.text();
+  const pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+  const block = pdf ? {type: 'document', source: {type: 'base64', media_type: 'application/pdf', data: await fileB64(f)}} : {type: 'image', source: {type: 'base64', media_type: 'image/jpeg', data: await imgB64(f)}};
+  return claude({system: 'Pontos szövegfelismerő vagy. Csak a kért kimenetet adod vissza, semmi mást.', messages: [{role: 'user', content: [block, {type: 'text', text: prompt}]}], maxTokens: 4096});
+}
+const OCR_ATT = 'Írd ki szó szerint a szöveget, ami ezen van (ne javíts, ne foglalj össze). Ha ábra, táblázat vagy kép is van rajta, azt röviden, tárgyilagosan írd le szögletes zárójelben.';
+async function tutAttach(fs) {
+  const s = TUT.ses; if (!s || TUT.busy) return;
+  if (!localStorage.getItem(API_KEY)) { tutClose(); return needKey(); }
+  TUT.busy = true; tutRender();
+  const got = [];
+  for (const f of fs.slice(0, 8)) {
+    const lv = $("#tLive"); if (lv) lv.textContent = `Átnézem: ${f.name}…`;
+    try {
+      const x = String(await aiRead(f, OCR_ATT)).trim().slice(0, 20000);
+      if (x) { s.att.push({n: f.name.replace(/\.[^.]+$/, '') || 'Kép', x}); got.push(`C${s.att.length}`); }
+    } catch (e) { s.m.push({r: 'e', t: `${f.name}: ${e.message}`}); }
+  }
+  TUT.busy = false;
+  if (got.length) s.m.push({r: 'l', t: `Átnéztem: ${got.join(', ')}. Mostantól ebből is dolgozom, és erre is forrásként hivatkozom. Kérdezz róla bármit, vagy kérd, hogy magyarázzam el.`});
+  tutSave(); tutRender();
+}
+/* ===== Tananyag: sorrend a mappán belül (mint egy könyv tartalomjegyzéke) ===== */
+function tocEdit(f) {
+  if (!f || f.type !== 'folder') return;
+  let ids = kids(f.id).map(i => i.id);
+  const d = document.createElement('dialog'); d.className = 'tocDlg';
+  const draw = () => {
+    d.innerHTML = `<h3>Tananyag sorrendje</h3><p class="muted small">Mint egy könyv tartalomjegyzéke: ebben a sorrendben tanulsz Millyvel, és így látszik a mappában is. Amit később hozzáadsz, a végére kerül.</p><ol class="tocL">${ids.map((id, i) => { const it = byId(id); return `<li><span class="tocN">${i + 1}.</span><span class="tocT">${it.type === 'folder' ? '📁 ' : ''}${esc(it.name)}</span><button class="ghost small" data-up="${i}" ${i ? '' : 'disabled'} aria-label="Feljebb">▲</button><button class="ghost small" data-dn="${i}" ${i < ids.length - 1 ? '' : 'disabled'} aria-label="Lejjebb">▼</button></li>`; }).join('')}</ol><div class="row">${arr(f.toc).length ? '<button class="ghost" data-k="num">Számozás szerint</button>' : ''}<span style="flex:1"></span><button class="ghost" data-k="x">Mégse</button><button class="primary" data-k="ok">Mentés</button></div>`;
+  };
+  draw();
+  d.onclick = e => {
+    const u = e.target.closest('[data-up]'), w = e.target.closest('[data-dn]'), k = e.target.closest('[data-k]');
+    if (u) { const i = +u.dataset.up; [ids[i - 1], ids[i]] = [ids[i], ids[i - 1]]; return draw(); }
+    if (w) { const i = +w.dataset.dn; [ids[i + 1], ids[i]] = [ids[i], ids[i + 1]]; return draw(); }
+    if (!k) return;
+    if (k.dataset.k === 'ok') { f.toc = ids; f.mod = Date.now(); markItem(f.id); persist(); toast('A sorrend elmentve'); }
+    if (k.dataset.k === 'num') { delete f.toc; f.toc = null; f.mod = Date.now(); markItem(f.id); persist(); toast('Számozás szerinti sorrend'); }
+    d.close(); d.remove(); render(); if (TUT.ses) tutRender();
+  };
+  d.oncancel = () => d.remove();
+  document.body.append(d); d.showModal();
+}
+/* ===== Tananyag beolvasása: könyvfotók (Milly olvassa ki) vagy bemásolt szöveg → fejezetenként jegyzet, sorrendben ===== */
+const OCR_PAGE = 'Ez egy tankönyv vagy jegyzet lefényképezett oldala. Írd ki a teljes szövegét szó szerint, ahogy az oldalon van (ne javíts, ne foglalj össze, ne egészíts ki). A fejezetcímek elé tedd: "# ", az alfejezetcímek elé: "## ". Élőfejet és oldalszámot hagyd ki. Ha az oldal tartalomjegyzék, az első sor legyen pontosan: @@TARTALOM, utána soronként egy fejezetcím a könyv sorrendjében, oldalszám nélkül (alfejezet elé "## "). Az olvashatatlan részhez írd: [olvashatatlan]. Csak a szöveget add vissza.';
+const HEAD_NUM = /^\s*(?:(?:\d{1,3}|[IVXLC]{1,6})\.\s*(?:tétel|fejezet|§)?[:.]?|§\s*\d+\.?|\d{1,3}\.\s*§|\d{1,3}\))\s+\S.{0,100}$/;
+function impSplit(text) {
+  const L = String(text).replace(/\r/g, '').split('\n');
+  const h1 = L.some(l => /^#\s+\S/.test(l)), h2 = L.some(l => /^##\s+\S/.test(l));
+  const numH = !h1 && !h2 && L.filter(l => HEAD_NUM.test(l) && !/[,;]$/.test(l.trim())).length >= 2;
+  const isH = l => h1 ? (/^#\s+(.+)/.exec(l) || [])[1] : h2 ? (/^##\s+(.+)/.exec(l) || [])[1] : numH && HEAD_NUM.test(l) && !/[,;]$/.test(l.trim()) ? l.trim() : null;
+  const out = [];
+  let cur = {t: '', ls: []};
+  L.forEach(l => { const h = isH(l); if (h) { if (cur.ls.join('').trim() || cur.t) out.push(cur); cur = {t: h.trim(), ls: []}; } else cur.ls.push(l); });
+  if (cur.ls.join('').trim() || cur.t) out.push(cur);
+  return out.map((c, i) => ({t: c.t || (i ? `${i + 1}. rész` : 'Bevezetés'), x: c.ls.join('\n').replace(/^\n+|\s+$/g, '').replace(/\n{3,}/g, '\n\n')})).filter(c => c.x || c.t);
+}
+function impOrder(chs, toc) {
+  if (!toc.length) return chs;
+  const n = t => fold(t).replace(/^[\divxlc]+[.)]\s*/, '').replace(/[^a-z0-9áéíóöőúüű ]/g, '').trim();
+  const ix = c => { const a = n(c.t); if (!a) return 1e9; const i = toc.findIndex(t => { const b = n(t); return b && (a === b || a.startsWith(b) || b.startsWith(a) || (a.length > 12 && b.includes(a.slice(0, 12)))); }); return i < 0 ? 1e9 : i; };
+  return chs.map((c, i) => ({c, i, k: ix(c)})).sort((a, b) => (a.k - b.k) || (a.i - b.i)).map(x => x.c);
+}
+function impOpen() {
+  const cur = ui.view === 'files' && ui.cur ? byId(ui.cur) : null;
+  const d = document.createElement('dialog'); d.className = 'impDlg';
+  d.innerHTML = `<h3>Tananyag beolvasása</h3><p class="muted small">Fényképezd le a könyv oldalait (a tartalomjegyzéket is, ha van), vagy másold be a szöveget (online könyv, kidolgozott tételsor). Milly fejezetenként jegyzetet készít, a könyv sorrendjében. A fényképről olvasott jegyzetek „Átnézendő” jelölést kapnak.</p>
+  <div class="impPick"><button class="primary" data-k="foto">📷 Fotók a könyvből</button><button data-k="text">📋 Szöveg beillesztése</button></div>
+  <div class="impFoto" hidden><div class="muted small" id="impFn"></div><button class="ghost small" data-k="more">+ Még oldalak</button></div>
+  <textarea class="impTxt" rows="9" placeholder="Ide másold be a tananyagot. A fejezetcímeket a # jelből vagy a számozásból (1., I., 1. §, 1. tétel) ismerem fel." hidden></textarea>
+  <label class="impLab">Hova kerüljön?<select class="impWhere"><option value="new">Új tananyag (új mappa)</option>${cur ? `<option value="cur">Ebbe a mappába: ${esc(cur.name)}</option>` : ''}</select></label>
+  <label class="impLab impNmL">A tananyag neve<input class="impNm" type="text" value="${esc(cur ? '' : '')}" placeholder="Pl. Büntetőjog – Általános rész"></label>
+  <div class="impProg muted small"></div>
+  <div class="row"><span style="flex:1"></span><button class="ghost" data-k="x">Mégse</button><button class="primary" data-k="go" disabled>Beolvasás</button></div>
+  <input type="file" class="impFile" accept="image/*,application/pdf" multiple hidden>`;
+  document.body.append(d); d.showModal();
+  let files = [], kind = null, busy = false;
+  const q = s => d.querySelector(s), upd = () => {
+    q('.impFoto').hidden = kind !== 'foto'; q('.impTxt').hidden = kind !== 'text';
+    q('#impFn').textContent = files.length ? `${files.length} oldal kiválasztva` : '';
+    q('.impNmL').hidden = q('.impWhere').value === 'cur';
+    q('[data-k="go"]').disabled = busy || !(kind === 'foto' ? files.length : kind === 'text' ? q('.impTxt').value.trim().length > 20 : false);
+  };
+  q('.impWhere').onchange = upd; q('.impTxt').oninput = upd;
+  q('.impFile').onchange = e => { files.push(...e.target.files); e.target.value = ''; upd(); };
+  d.oncancel = e => { if (busy) e.preventDefault(); else d.remove(); };
+  d.onclick = async e => {
+    const b = e.target.closest('[data-k]'); if (!b || busy) return;
+    const k = b.dataset.k;
+    if (k === 'x') { d.close(); return d.remove(); }
+    if (k === 'foto' || k === 'more') { kind = 'foto'; q('.impPick').hidden = true; upd(); return q('.impFile').click(); }
+    if (k === 'text') { kind = 'text'; q('.impPick').hidden = true; upd(); return q('.impTxt').focus(); }
+    if (k !== 'go') return;
+    if (kind === 'foto' && !localStorage.getItem(API_KEY)) { d.close(); d.remove(); return needKey(); }
+    busy = true; upd();
+    let text = '', toc = [], fails = 0;
+    if (kind === 'text') text = q('.impTxt').value;
+    else {
+      for (let i = 0; i < files.length; i++) {
+        q('.impProg').textContent = `Olvasom: ${i + 1}/${files.length}. oldal…`;
+        try {
+          const t = String(await aiRead(files[i], OCR_PAGE)).trim();
+          if (/^@@TARTALOM/.test(t)) toc.push(...t.replace(/^@@TARTALOM\s*/, '').split('\n').map(x => x.trim()).filter(x => x && !/^##\s/.test(x)).map(x => x.replace(/^#\s*/, '').replace(/[.\s…]*\d+\s*$/, '').trim()));
+          else text += (text ? '\n' : '') + t;
+        } catch (er) { fails++; q('.impProg').textContent = `${i + 1}. oldal: ${er.message}`; }
+      }
+    }
+    let chs = impSplit(text);
+    if (!chs.length) { busy = false; upd(); q('.impProg').textContent = fails ? 'Egy oldalt sem sikerült kiolvasni.' : 'Nem találtam szöveget.'; return; }
+    chs = impOrder(chs, toc);
+    let f;
+    if (q('.impWhere').value === 'cur' && cur) f = cur;
+    else { f = makeFolder(q('.impNm').value.trim() || (toc[0] ? 'Tananyag' : chs[0].t.slice(0, 60)) || 'Új tananyag', ui.view === 'files' ? ui.cur : null); db.items.push(f); }
+    const order = arr(f.toc).length ? arr(f.toc).slice() : kids(f.id).map(i => i.id);
+    const fe = inhExam(f.id);
+    chs.forEach(c => {
+      const n = makeNote(c.t.slice(0, 120), f.id, 'tanulas');
+      n.text = c.x; n.rev = kind === 'foto' ? 'foto' : 'szoveg';
+      if (fe) n.exam = {...fe, set: Date.now()};
+      db.items.push(n); markItem(n.id); order.push(n.id);
+    });
+    f.toc = order; f.mod = Date.now(); markItem(f.id); persist();
+    d.close(); d.remove(); goFolder(f.id);
+    const r = await millySay(`Kész! ${chs.length} fejezetet készítettem${toc.length ? ', a tartalomjegyzék sorrendjében' : ''}.${kind === 'foto' ? ' Mivel fényképről olvastam, mindegyik „Átnézendő”: nézd át, javítsd, ha valamit rosszul olvastam, aztán nyomd meg az „Átnéztem” gombot.' : ''}${fails ? ` ${fails} oldalt nem tudtam kiolvasni.` : ''}\n\nKezdjünk el tanulni belőle?`, {mood: 'happy', buttons: [['Tanulj Millyvel', 'go', 1], ['Később', 'x']]});
+    millyHide();
+    if (r && r.value === 'go') tutOpen(f.id, 'new');
+  };
+}
+
 /* ===== Próbadolgozat ===== */
 function testSource(n) {
   const top = topDoc(n) || n, f = top.parentId && byId(top.parentId);
@@ -5102,6 +5559,9 @@ $('#bar').onclick = async e => {
     return openItem(n.id);
   }
   if (act === 'fexam') { const f = byId(ui.sel) && byId(ui.sel).type === 'folder' ? byId(ui.sel) : byId(ui.cur); return f && f.type === 'folder' ? folderExam(f) : null; }
+  if (act === 'tutor') return ui.cur && tutStart(ui.cur);
+  if (act === 'order') return ui.cur && tocEdit(byId(ui.cur));
+  if (act === 'import') return impOpen();
   const it = byId(ui.sel);
   if (!it) return;
   if (act === 'open') return openItem(it.id);
@@ -5573,12 +6033,14 @@ function itemItems(id) {
   const its = [{l: 'Megnyitás', ic: n.type === 'folder' ? 'i-folderF' : 'i-doc', run: () => n.type === 'folder' ? goFolder(id) : openItem(id)}];
   if (n.type === 'note') {
     if (learnable(n)) its.push({l: n.ladder.done ? 'Tanulási útvonal' : 'Tanulás', ic: 'i-path', run: () => openPath(id)});
-    its.push({l: 'Milly', ic: 'i-spark', run: () => { openItem(id); openMilly(); }});
+    its.push({l: 'Tanulj Millyvel', ic: 'i-spark', run: () => tutStart(id)});
+    its.push({l: 'Milly kikérdez', ic: 'i-spark', run: () => { openItem(id); openMilly(); }});
   }
   if (n.type === 'folder') {
     its.push({l: n.exam && n.exam.ts > Date.now() ? 'Vizsga módosítása…' : 'Vizsga a mappára…', ic: 'i-cal', run: () => folderExam(n)});
     if (n.exam && n.exam.ts > Date.now()) its.push({l: 'Vizsgaterv', ic: 'i-target', run: () => openPlan(n.exam.date)});
     its.push({l: 'Prioritás…', ic: 'i-flame', run: () => folderPrio(n)});
+    its.push({l: 'Tanulj Millyvel', ic: 'i-spark', run: () => tutStart(id)}, {l: 'Tananyag sorrend…', ic: 'i-path', run: () => tocEdit(n)});
   }
   if (!n.blk) {
     its.push('-', {l: 'Átnevezés', ic: 'i-edit', run: () => fileAct('rename', id)}, {l: 'Áthelyezés', ic: 'i-folderF', run: () => fileAct('move', id)});
@@ -5623,7 +6085,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.12.08 14:46';
+const APP_V = '2026.12.22 09:44';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
@@ -5830,6 +6292,11 @@ function blkClicks(e) {
 }
 $('#blkStrip').addEventListener('click', blkClicks);
 $('#dbMilly').onclick = () => { if (chatOpen) closeMilly(); else openMilly(); };
+$('#tutNew').onclick = () => tutPick();
+$('#impHome').onclick = () => impOpen();
+$('#tutRecent').onclick = e => { const b = e.target.closest('[data-hses]'); if (b) { const [id, sid] = b.dataset.hses.split('|'); tutOpen(id, sid); } };
+$('#dbTut').onclick = () => ui.noteId && tutStart(ui.noteId);
+$('#revOk').onclick = () => { const n = byId(ui.noteId), t = n && (topDoc(n) || n); if (!t) return; delete t.rev; t.rev = null; t.mod = Date.now(); markItem(t.id); persist(); renderNote(); toast('Átnézettnek jelölve'); };
 $('#dbExam').onclick = () => { const n = byId(ui.noteId), d = n && (n.exam ? n : n.blk && byId(n.blk)); if (d && d.exam && d.exam.ts > Date.now()) openPlan(d.exam.date); else $('#nExam').click(); };
 $('#dbLearn').onclick = () => $('#nLearn').click();
 $('#dbPractice').onclick = () => { const n = byId(ui.noteId); if (!n) return; if (!learnDone(n)) return toast('Előbb fejezd be a tanulást'); migrateCards(n); const q = buildQueue(Date.now(), n.id); if (q.length) startReview(n.id); else startReview(n.id, 'all'); };
