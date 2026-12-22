@@ -54,6 +54,7 @@ footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
 <ol>
   <li><a href="#gyorsstart">Gyorsstart</a></li>
   <li><a href="#modszer">Mire épül a módszer?</a></li>
+  <li><a href="#megertes">Megértés út könyvfejezethez</a></li>
   <li><a href="#letra">A tanulási létra</a></li>
   <li><a href="#extra">Milly-próbák (extra)</a></li>
   <li><a href="#ismetles">Ismétlés és kártyák</a></li>
@@ -68,8 +69,8 @@ footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
 <h2 id="gyorsstart">1. Gyorsstart</h2>
 <ol class="steps">
   <li><b>Hozz létre egy jegyzetet</b> (Jegyzetek / Mappák → Új jegyzet), és írd vagy másold bele, amit meg akarsz tanulni.</li>
-  <li><b>Kapcsold Tanulás módba</b> a „Dokumentum beállításai” alatt. Ha hosszú a szöveg, jelölj ki egy részt, és a <b>Tanulóblokk</b> gombbal oszd kisebb darabokra: mindegyik külön utat kap.</li>
-  <li><b>Kezdd el a létrát</b> a „Tanulás kezdése” gombbal. Szintről szintre haladsz, amíg vakon is tudod.</li>
+  <li><b>Nyomd meg a „Tanulás Millyvel” gombot.</b> Első alkalommal megkérdezi, mi a célod: <b>Meg akarom érteni</b> (könyvfejezethez) vagy <b>Szó szerint kell tudnom</b> (tételhez, vershez, a tanulási létrán). Utána ez a gomb mindig a következő lépést indítja.</li>
+  <li><b>Hosszú, szó szerint tanulandó szövegnél</b> jelölj ki egy részt, és a <b>Tanulóblokk</b> gombbal oszd kisebb darabokra: mindegyik külön létrát kap.</li>
   <li><b>Gyere vissza másnap.</b> A főoldal „Mai teendők” listája megmondja, mit kell ismételni és mit tanulni.</li>
   <li><b>Állíts be vizsgát</b> egy dokumentumra vagy egy egész mappára, és az app napokra bontva megtervezi a tanulást.</li>
 </ol>
@@ -115,7 +116,31 @@ footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
 </table>
 <div class="card warn"><b>Őszintén:</b> a kutatások (pl. Dunlosky és munkatársai, 2013) szerint a <b>gyakorló tesztelés</b> és az <b>elosztott ismétlés</b> a leghatékonyabb módszerek; az újraolvasás és a kiemelés önmagában gyenge. Ezért az Értő olvasás csak a belépő a létrán: arra jó, hogy ráérezz az anyagra. Az igazi tanulás a felidézős szinteken és az ismétlésben történik. A „tanulási stílusok” (vizuális, auditív…) elméletét viszont a kutatások nem igazolták, ezért nem építünk rá.</div>
 
-<h2 id="letra">3. A tanulási létra</h2>
+<h2 id="megertes">3. Megértés út könyvfejezethez</h2>
+<p>Akkor való, ha nem szóról szóra kell tudnod az anyagot, hanem érteni és alkalmazni. Az app szakaszokra bontja a fejezetet, bármikor abbahagyhatod, ott folytatod, ahol tartottál. A mesterséges intelligenciához a Beállításokban megadott API-kulcs kell.</p>
+<h3>Szakaszonként</h3>
+<ol class="steps">
+  <li><b>Olvasás.</b> Csak az aktuális szakasz van előtted.</li>
+  <li><b>Mire emlékszel?</b> A szöveg eltűnik, te leírod vagy lediktálod, mi maradt meg.</li>
+  <li><b>Ellenőrzés.</b> Milly megmutatja, mi volt meg, mi maradt ki és mi volt téves. 50% alatt újra kell olvasnod, a kimaradt részek kiemelve. A második próba után továbbmehetsz, a kimaradt pontok kérdésként visszajönnek.</li>
+  <li><b>Kérdések.</b> Igaz vagy hamis, feleletválasztós, párosítás, hová tartozik, sorba rakás, kifejtős és eset. A „Nem tudom” megmutatja a választ. Amit elrontasz, a kör végén visszajön, amíg egyszer nem sikerül.</li>
+</ol>
+<h3>A fejezet végén</h3>
+<ul>
+  <li><b>Fogalmak szó szerint:</b> felismerés, kiegészítés, beírás. Nincsenek életek: hibánál csak az az egy fogalom lép vissza. Kezdés előtt átnézheted és törölheted, ami nem kell.</li>
+  <li><b>Évszámok:</b> párosítás, időrend, beírás. Ha nincs évszám a fejezetben, ez a lépés kimarad.</li>
+  <li><b>Vázlatépítő:</b> a pontokat a megfelelő cím alá teszed. A kész vázlat megmarad.</li>
+  <li><b>Dolgozat:</b> az egész fejezetből vagy mappából, a kiválasztott feladattípusokkal, új kérdésekkel. 80%-tól kész a fejezet.</li>
+</ul>
+<h3>Forrás és felülbírálás</h3>
+<p>Minden feladat mellett ott a <b>Forrás</b> gomb: megmutatja a jegyzeted teljes bekezdését, kiemelve azt a mondatot, amelyből a feladat készült. Tanulás közben, válasz előtt megnyitva segítségnek számít, ezért a kérdés még visszajön. Dolgozatnál a beadás után nyílik meg. Bármelyik javítást felülbírálhatod a <b>Szerintem jó</b> és a <b>Szerintem nem jó</b> gombbal, a pontszám, a jegy és az ismétlés ehhez igazodik.</p>
+<p>A megválaszolt kérdések, fogalmak és évszámok maguktól bekerülnek az Ismétlésbe. A <b>Kérdések és kimaradt mondatok</b> alatt javíthatod, törölheted őket, és látod, mely mondatokból nincs még kérdés.</p>
+<div class="grid">
+  <figure><img src="guide/ert.webp" alt="Megértés út áttekintése" loading="lazy"><figcaption>A fejezet lépései</figcaption></figure>
+  <figure><img src="guide/forras.webp" alt="Forrás ablak" loading="lazy"><figcaption>Forrás: a teljes bekezdés, kiemelt mondattal</figcaption></figure>
+</div>
+
+<h2 id="letra">4. A tanulási létra</h2>
 <p>Minden tanulóblokk (vagy Tanulás módú dokumentum) végigmegy ezen az úton. Egy szintet akkor teljesítesz, ha végigérsz rajta, és marad életed. A teljesített szintek bármikor újrajátszhatók gyakorlásként, ami nem változtat a haladáson.</p>
 <div class="ladder"><span>1. Értő olvasás</span><i>→</i><span>2. Sorbarendezés</span><i>→</i><span>3. Kitöltés</span><i>→</i><span>4. Szóválasztás</span><i>→</i><span>5. Gépelés</span><i>→</i><span>Ismétlés</span></div>
 
@@ -156,21 +181,20 @@ footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
 </table>
 <p>Ha elfogy minden életed, egy szintet visszaesel. Ez nem büntetés: azt jelenti, hogy az előző szinten még kell egy kis gyakorlás.</p>
 
-<h2 id="extra">4. Milly-próbák (extra)</h2>
+<h2 id="extra">5. Milly-próbák (extra)</h2>
 <p>A létra alján, bármikor elérhetők, és nem számítanak bele a haladásba.</p>
 <ul>
   <li><b>Felidézés (szó / kifejezés / mondat):</b> a szöveg rejtve van. Mondd el fejben a kiemelt részt, aztán fedd fel, és nézd meg, jól tudtad-e.</li>
   <li><b>Tanulj Millyvel:</b> Milly sorban végigvezet az anyagon: elmagyarázza a részeket, válaszol a kérdéseidre, kikérdez, és a végén te magyarázod el neki (Feynman-technika). Részletesen lásd a Milly fejezetben.</li>
-  <li><b>Próbadolgozat:</b> Milly dolgozatot ír a blokkból, a dokumentumból vagy az egész mappából. Választhatsz vegyes tesztet vagy <b>csak kifejtős kérdéseket forrásmegjelöléssel</b>. A zárt kérdéseket az app javítja, a kifejtőseket Milly, pontszámmal és visszajelzéssel. Minden kérdésnél ott a forrás: egy idézet a jegyzetedből, amire koppintva megnyílik a jegyzet az idézett résznél. A rossz válaszokból egy gombnyomással kártyák lesznek.</li>
+  <li><b>Próbadolgozat:</b> blokkból, dokumentumból vagy az egész mappából, választható feladattípusokkal. A kifejtős válaszokat Milly javítja a forrásbekezdés alapján, te felülbírálhatod. A feladatok maguktól bekerülnek az Ismétlésbe. Részletesen lásd a <a href="#megertes">Megértés útnál</a>.</li>
 </ul>
 <div class="grid">
   <figure><img src="guide/feyn.webp" alt="Tanítsd meg Millyt" loading="lazy"><figcaption>Feynman-magyarázat Millynek</figcaption></figure>
-  <figure><img src="guide/test.webp" alt="Próbadolgozat" loading="lazy"><figcaption>Próbadolgozat eredménye</figcaption></figure>
   <figure><img src="guide/tap.webp" alt="Felidézés" loading="lazy"><figcaption>Felidézés</figcaption></figure>
 </div>
 <p>Jegyskála a próbadolgozatnál: 0–49% elégtelen, 50–62% elégséges, 63–75% közepes, 76–87% jó, 88–100% jeles.</p>
 
-<h2 id="ismetles">5. Ismétlés és kártyák</h2>
+<h2 id="ismetles">6. Ismétlés és kártyák</h2>
 <p>Az <b>Ismétlés</b> fülön jönnek vissza a megtanult szövegek és a kártyák a felejtési görbe szerint. A megtanult szöveget vakon kell begépelned (vagy elmondanod), segítség nélkül. Ha nem megy, az anyag visszakerül a Gépelés szintre.</p>
 <h3>Kártyák írása a jegyzetben</h3>
 <table>
@@ -184,7 +208,7 @@ footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
 </table>
 <p>A <b>makacs kártyák</b> azok, amiket sokszor elrontottál; a főoldalon külön gyakorolhatod őket. A <b>Hibatérkép</b> megmutatja, mely szavakat tévesztetted a legtöbbször.</p>
 
-<h2 id="jegyzetek">6. Jegyzetek, mappák, blokkok</h2>
+<h2 id="jegyzetek">7. Jegyzetek, mappák, blokkok</h2>
 <ul>
   <li><b>Módok:</b> <i>Jegyzet</i> (csak jegyzet), <i>Tanulás</i> (a teljes szöveg tanulásba kerül), <i>Kártya</i> (cím = kérdés, tartalom = válasz).</li>
   <li><b>Tanulóblokk:</b> jelölj ki egy részt, és nyomd meg a Tanulóblokk gombot (vagy írd <code>{{ }}</code> közé több sorban). Minden blokk külön létrát kap, a sorrendjük a létrehozás sorrendje.</li>
@@ -195,20 +219,20 @@ footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
 </ul>
 <div class="grid"><figure><img src="guide/tree.webp" alt="Mappafa" loading="lazy"><figcaption>Mappafa telefonon</figcaption></figure></div>
 
-<h2 id="vizsga">7. Vizsgák és vizsgaterv</h2>
+<h2 id="vizsga">8. Vizsgák és vizsgaterv</h2>
 <p>Vizsgadátumot adhatsz <b>egy dokumentumnak</b> (a dokumentum vizsga-chipjén) vagy <b>egy egész mappának</b> (a mappában a „Vizsga a mappára” gomb). Mappánál minden benne lévő dokumentum megkapja a dátumot, az almappákban lévők és a később létrehozottak is (kivéve a Kikapcsoltakat).</p>
 <p>A <b>vizsgaterv</b> a főoldalon („Teljes terv”) és a dokumentum vizsga-chipjére koppintva nyílik meg. Napokra bontva mutatja, mit kell megtanulni és ismételni, a vizsga előtti tartaléknapokon pedig teljes ismétlést és Milly-felmondást javasol. <b>A terv minden nap a mai naptól számolódik újra:</b> ha kihagysz egy napot, a hátralévő anyag szétoszlik a maradék napokra.</p>
 <p>Ha a Beállításokban az „Automatikus napi adag” be van kapcsolva, a napi cél, az új kártyák száma és az ismétlési időkeret is a vizsgáidhoz igazodik.</p>
 
-<h2 id="milly">8. Milly, a tanulótárs</h2>
+<h2 id="milly">9. Milly, a tanulótárs</h2>
 <p>Milly a MemoMill kabalája és mesterséges intelligenciás tanulótársa. Csak a megnyitott dokumentumból vagy blokkból kérdez.</p>
 <ul>
-  <li><b>Kikérdezés:</b> kérdéseket tesz fel, és értékeli a válaszaidat.</li>
+  <li><b>Kikérdezés</b> (a tanulási létra tetején): kérdéseket tesz fel, és értékeli a válaszaidat.</li>
   <li><b>Felmondás:</b> felmondod neki a szöveget (szó szerint vagy a saját szavaiddal), ő megmutatja, mi maradt ki. 85% felett az anyagot megtanultnak fogadja el.</li>
   <li><b>Próbadolgozat</b>: lásd a Milly-próbáknál.</li>
 </ul>
 <h3>Tanulj Millyvel (tanító beszélgetés)</h3>
-<p>Elindíthatod egy blokkra, egy dokumentumra vagy egy egész mappára: a kezdőlapon („Új beszélgetés”), a mappában a „Tanulj Millyvel” gombbal, a dokumentum tetején, vagy a tanulási létrán.</p>
+<p>Elindíthatod egy blokkra, egy dokumentumra vagy egy egész mappára: a kezdőlapon („Új beszélgetés”), a mappában a „Tanulás Millyvel” gomb alatt, a megértés út áttekintőjén, vagy a tanulási létrán.</p>
 <ul>
   <li><b>Csak az anyagból dolgozik.</b> Milly kizárólag a kiválasztott anyagból válaszol. Ha valami nincs benne, megmondja.</li>
   <li><b>Mindig megjelöli a forrást.</b> A válaszban a kis számokra vagy a „Források” alatti idézetre koppintva megnyílik a jegyzet, kijelölve az idézett résszel. A „Vissza Millyhez” gombbal folytathatod.</li>
@@ -231,7 +255,7 @@ footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
 <p><b>Tananyag beolvasása:</b> fényképezd le a könyv oldalait (a tartalomjegyzéket is), vagy másold be a szöveget (online könyv, kidolgozott tételsor). Milly fejezetenként jegyzetet készít a könyv sorrendjében. A fényképről olvasott jegyzetek „Átnézendő” jelölést kapnak: nézd át őket, aztán nyomd meg az „Átnéztem” gombot.</p>
 <div class="card tip">Milly funkcióihoz egy Anthropic API-kulcs kell (Beállítások → AI). Egy kikérdezés vagy dolgozat költsége néhány forint.</div>
 
-<h2 id="beallitasok">9. Beállítások</h2>
+<h2 id="beallitasok">10. Beállítások</h2>
 <ul>
   <li><b>Megjelenés:</b> 7 téma (Fehér, Fekete, Aurora, Malomvíz, Grafit és lime, Éjkék és korall, Erdő és arany), üveghatás, Milly-animáció.</li>
   <li><b>Napi adag:</b> automatikus (a vizsgák alapján) vagy kézi napi cél, új kártya/nap, ismétlési időkeret.</li>
@@ -240,7 +264,7 @@ footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
   <li><b>Súgó:</b> „Bemutató Millyvel” (újra lejátssza a bevezetőt) és ez az útmutató.</li>
 </ul>
 
-<h2 id="billentyuk">10. Billentyűparancsok (gépen)</h2>
+<h2 id="billentyuk">11. Billentyűparancsok (gépen)</h2>
 <table>
   <tr><th>Billentyű</th><th>Művelet</th></tr>
   <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Keresés és parancsok</td></tr>
@@ -254,7 +278,7 @@ footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
   <tr><td><kbd>Esc</kbd></td><td>Bezárás</td></tr>
 </table>
 
-<h2 id="gyik">11. GYIK és hibaelhárítás</h2>
+<h2 id="gyik">12. GYIK és hibaelhárítás</h2>
 <h3>Nem látom a legújabb változásokat.</h3>
 <p>A webes verzió 10 percenként ellenőrzi, van-e újabb; ilyenkor megjelenik a „Frissítés” sáv. A Beállítások tetején látod a verziószámot. Androidon töltsd le és telepítsd az új APK-t.</p>
 <h3>Nem működik a hangos olvasás vagy a beszéd.</h3>
