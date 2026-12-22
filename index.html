@@ -1269,6 +1269,25 @@ body.attOpen,body.camOpen{overflow:hidden}
 .rvFix{display:block;position:absolute;right:12px;bottom:max(12px,env(safe-area-inset-bottom));border-radius:999px;padding:10px 16px;background:var(--menu,#141a3a);box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:2}
 .rvBar{gap:6px;padding-left:6px;padding-right:8px}#rvNm{display:none}
 #revBan{flex-wrap:wrap}}
+
+/* Körbevágó képernyő, élő lapkeret */
+#cam .camQ{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cam .camQ polygon{fill:rgba(34,211,238,.18);stroke:#22d3ee;stroke-width:3;stroke-linejoin:round;transition:opacity .2s;opacity:0}
+#scan{position:fixed;inset:0;z-index:110;background:#05070f;color:#fff;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
+#scan button{color:#fff}#scan button:disabled{opacity:.35}
+#scan .scTop{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+#scan .scMsg{flex:1;font-size:14px;line-height:1.35;text-align:center}
+#scan .scNav{white-space:nowrap;font-size:14px}#scan .scNav button{padding:6px 11px}
+#scan .scStage{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}
+#scan .scPic{position:relative}#scan .scPic img{width:100%;height:100%;display:block;pointer-events:none}
+#scan .scPic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#scan .scPic path{fill:rgba(0,0,0,.6)}#scan .scPic polygon{fill:none;stroke:#22d3ee;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#scan .scPic i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(34,211,238,.35);border:3px solid #fff;box-shadow:0 0 0 2px #0891b2;box-sizing:border-box;cursor:grab}
+#scan .scLoupe{position:absolute;top:8px;left:8px;border-radius:50%;border:3px solid #fff;pointer-events:none}#scan .scLoupe.rt{left:auto;right:8px}#scan .scLoupe[hidden]{display:none}
+#scan .scBar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#scan .scBar .on{border-color:#22d3ee;background:rgba(34,211,238,.18)}
+#scan.busy .scBar,#scan.busy .scTop button{opacity:.4;pointer-events:none}
+@media (max-width:760px){#scan .scBar .primary{flex-basis:100%;order:9;padding:14px}#scan .scBar button{font-size:14px;padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -4640,8 +4659,8 @@ function tutEl() {
   $('#tIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !coarse) { e.preventDefault(); $('#tForm').requestSubmit(); } });
   $('#tMic').onclick = () => dictate($('#tMic'), t => { const ta = $('#tIn'); ta.value = (ta.value ? ta.value.replace(/\s*$/, ' ') : '') + t; tutGrow(); ta.focus(); });
   $('#tClip').onclick = () => { if (TUT.ses) $('#tFile').click(); };
-  $('#tCam').onclick = async () => { if (!TUT.ses) return; const fs = await camOpen(); if (fs.length) tutAttach(fs); };
-  $('#tFile').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) tutAttach(fs); };
+  $('#tCam').onclick = async () => { if (!TUT.ses) return; const c = await camOpen(), fs = c.length && await scanOpen(c); if (fs) tutAttach(fs); };
+  $('#tFile').onchange = async e => { const c = [...e.target.files]; e.target.value = ''; const fs = c.length && await scanOpen(c); if (fs) tutAttach(fs); };
   el.addEventListener('click', e => {
     const ch = e.target.closest('[data-tc]'); if (ch) return tutChip(ch.dataset.tc);
     const ci = e.target.closest('[data-cite]'); if (ci) return tutOpenSrc(ci.dataset.cite, ci.dataset.q || '');
@@ -4892,13 +4911,13 @@ function impOpen() {
     q('[data-k="go"]').disabled = busy || !(kind === 'foto' ? files.length : kind === 'text' ? q('.impTxt').value.trim().length > 20 : false);
   };
   q('.impWhere').onchange = upd; q('.impTxt').oninput = upd;
-  q('.impFile').onchange = e => { files.push(...e.target.files); e.target.value = ''; upd(); };
+  q('.impFile').onchange = async e => { const c = [...e.target.files]; e.target.value = ''; if (!c.length) return; d.close(); const fs = await scanOpen(c); d.showModal(); files.push(...(fs || [])); upd(); };
   d.oncancel = e => { if (busy) e.preventDefault(); else d.remove(); };
   d.onclick = async e => {
     const b = e.target.closest('[data-k]'); if (!b || busy) return;
     const k = b.dataset.k;
     if (k === 'x') { d.close(); return d.remove(); }
-    if (k === 'cam') { kind = 'foto'; q('.impPick').hidden = true; d.close(); const fs = await camOpen(); d.showModal(); files.push(...fs); return upd(); }
+    if (k === 'cam') { kind = 'foto'; q('.impPick').hidden = true; d.close(); const c = await camOpen(), fs = c.length && await scanOpen(c); d.showModal(); files.push(...(fs || [])); return upd(); }
     if (k === 'foto' || k === 'more') { kind = 'foto'; q('.impPick').hidden = true; upd(); return q('.impFile').click(); }
     if (k === 'text') { kind = 'text'; q('.impPick').hidden = true; upd(); return q('.impTxt').focus(); }
     if (k !== 'go') return;
@@ -4944,6 +4963,252 @@ function impOpen() {
   };
 }
 
+/* ===== Lapszkennelés: a fehér lap megkeresése a fotón, kivágása egyenesre, háttér-kiegyenlítés és kontraszt =====
+   A négyszög sarkai 0–1 közötti koordináták, sorrend: bal felső, jobb felső, jobb alsó, bal alsó. */
+const FULLQ = () => [[0, 0], [1, 0], [1, 1], [0, 1]];
+const qArea = q => Math.abs(q.reduce((s, p, i) => { const n = q[(i + 1) % q.length]; return s + p[0] * n[1] - n[0] * p[1]; }, 0)) / 2;
+function qHull(P) {
+  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = L => { const h = []; L.forEach(p => { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); }); h.pop(); return h; };
+  return half(P).concat(half(P.slice().reverse()));
+}
+const lineX = (a, b, c, d) => { const x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = d[0] - c[0], y2 = d[1] - c[1], k = x1 * y2 - y1 * x2; if (Math.abs(k) < 1e-6) return null; const t = ((c[0] - a[0]) * y2 - (c[1] - a[1]) * x2) / k; return [a[0] + t * x1, a[1] + t * y1]; };
+/* a burok legkisebb területnövekedéssel járó éleit hagyja el, míg négyszög marad */
+function hullQuad(h) {
+  h = h.slice();
+  while (h.length > 4) {
+    let bi = -1, bA = 1e18, bp = null;
+    for (let i = 0; i < h.length; i++) {
+      const n = h.length, a = h[(i + n - 1) % n], b = h[i], c = h[(i + 1) % n], d = h[(i + 2) % n], x = lineX(a, b, d, c); if (!x) continue;
+      if ((x[0] - b[0]) * (b[0] - a[0]) + (x[1] - b[1]) * (b[1] - a[1]) < 0) continue;
+      const A = qArea([b, x, c]); if (A < bA) { bA = A; bi = i; bp = x; }
+    }
+    if (bi < 0) return null;
+    const j = (bi + 1) % h.length; h[bi] = bp; h.splice(j, 1);
+  }
+  return h.length === 4 ? h : null;
+}
+function qOrder(q) { const c = [0, 1].map(k => q.reduce((s, p) => s + p[k], 0) / 4); q = q.slice().sort((a, b) => Math.atan2(a[1] - c[1], a[0] - c[0]) - Math.atan2(b[1] - c[1], b[0] - c[0])); let k = 0; q.forEach((p, i) => { if (p[0] + p[1] < q[k][0] + q[k][1]) k = i; }); return [0, 1, 2, 3].map(i => q[(k + i) % 4]); }
+/* src: kép, videó vagy vászon → {q, ok} */
+function pageFind(src, sw, sh, size = 300, step = 9) {
+  const k = size / Math.max(sw, sh), w = Math.max(8, Math.round(sw * k)), h = Math.max(8, Math.round(sh * k)), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', {willReadFrequently: true}); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, w, h);
+  const D = g.getImageData(0, 0, w, h).data, N = w * h; let L = new Float32Array(N);
+  for (let i = 0; i < N; i++) { const r = D[i * 4], G = D[i * 4 + 1], b = D[i * 4 + 2], mx = Math.max(r, G, b), mn = Math.min(r, G, b); L[i] = .3 * r + .59 * G + .11 * b - .45 * (mx - mn); }
+  /* zárás: a sötét betűk eltűnnek a lapról */
+  const pass = (A, f) => { const o = new Float32Array(N), t = new Float32Array(N); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; t[i] = f(A[i], x ? A[i - 1] : A[i], x < w - 1 ? A[i + 1] : A[i]); } for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; o[i] = f(t[i], y ? t[i - w] : t[i], y < h - 1 ? t[i + w] : t[i]); } return o; };
+  for (let r = 0; r < 3; r++) L = pass(L, Math.max); for (let r = 0; r < 3; r++) L = pass(L, Math.min);
+  /* oldalról jövő fény: a fényesség egyenletes lejtését kivonjuk, és azon is keresünk (világos asztalon ez dönt) */
+  { /* ha a kép széle körben ugyanolyan világos, mint a lap, nincs mit levágni (képernyőkép, kész szkennelés) */
+    const hi = Float32Array.from(L).sort()[Math.floor(N * .9)]; let n = 0, k = 0;
+    for (let i = 0; i < N; i++) { const x = i % w, y = Math.floor(i / w); if (x > 1 && y > 1 && x < w - 2 && y < h - 2) continue; k++; if (L[i] > hi * .9) n++; }
+    if (n > k * .93) return {q: FULLQ(), ok: false};
+  }
+  const maps = [L];
+  if (size > 200) {
+    let a = 0, b = 0, m = 0, xx = 0, yy = 0; const G = L.map(v => Math.log(Math.max(8, v)));
+    for (let i = 0; i < N; i++) { const x = i % w / w - .5, y = Math.floor(i / w) / h - .5; m += G[i]; a += G[i] * x; b += G[i] * y; xx += x * x; yy += y * y; }
+    a /= xx; b /= yy; m /= N; if (Math.abs(a) + Math.abs(b) > .08) maps.push(G.map((v, i) => Math.exp(v - a * (i % w / w - .5) - b * (Math.floor(i / w) / h - .5))));
+  }
+  const at = (x, y) => L[clamp(Math.round(y), 0, h - 1) * w + clamp(Math.round(x), 0, w - 1)], lab = new Int32Array(N), st = new Int32Array(N);
+  let best = null, bs = 0;
+  for (L of maps) {
+  const S = Float32Array.from(L).sort(), lo = S[Math.floor(N * .05)], hi = S[Math.floor(N * .97)];
+  if (hi - lo < 18) continue;
+  for (let th = lo + (hi - lo) * .2; th < hi - 4; th += Math.max(4, (hi - lo) / step * .8)) {
+    lab.fill(0); let id = 0, bi = 0, bn = 0;
+    for (let i = 0; i < N; i++) {
+      if (lab[i] || L[i] < th) continue;
+      let sp = 0, n = 0; st[sp++] = i; lab[i] = ++id;
+      while (sp) { const j = st[--sp], x = j % w; n++; if (x && !lab[j - 1] && L[j - 1] >= th) { lab[j - 1] = id; st[sp++] = j - 1; } if (x < w - 1 && !lab[j + 1] && L[j + 1] >= th) { lab[j + 1] = id; st[sp++] = j + 1; } if (j >= w && !lab[j - w] && L[j - w] >= th) { lab[j - w] = id; st[sp++] = j - w; } if (j < N - w && !lab[j + w] && L[j + w] >= th) { lab[j + w] = id; st[sp++] = j + w; } }
+      if (n > bn) { bn = n; bi = id; }
+    }
+    if (bn < N * .12) continue;
+    /* a folt széle soronként és oszloponként */
+    const E = [];
+    for (let y = 0; y < h; y++) { let a = -1, b = -1; for (let x = 0; x < w; x++) if (lab[y * w + x] === bi) { if (a < 0) a = x; b = x; } if (a >= 0) E.push([a, y], [b + 1, y], [a, y + 1], [b + 1, y + 1]); }
+    let q = hullQuad(qHull(E.slice())); if (!q) continue;
+    for (let x = 0; x < w; x++) { let a = -1, b = -1; for (let y = 0; y < h; y++) if (lab[y * w + x] === bi) { if (a < 0) a = y; b = y; } if (a >= 0) E.push([x + .5, a], [x + .5, b + 1]); }
+    /* oldalanként egyenest illesztünk a közeli szélpontokra (kiugró pontok nélkül) */
+    const ln = q.map((a, i) => {
+      const b = q[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
+      let P = E.map(p => [(p[0] - a[0]) * ux + (p[1] - a[1]) * uy, -(p[0] - a[0]) * uy + (p[1] - a[1]) * ux]).filter(p => p[0] > len * .06 && p[0] < len * .94 && Math.abs(p[1]) < size * .035), m = 0, z = 0;
+      for (let r = 0; r < 3 && P.length > 12; r++) {
+        const n = P.length, mx = P.reduce((s, p) => s + p[0], 0) / n, my = P.reduce((s, p) => s + p[1], 0) / n; let xy = 0, xx = 0; P.forEach(p => { xy += (p[0] - mx) * (p[1] - my); xx += (p[0] - mx) ** 2; });
+        m = xx ? xy / xx : 0; z = my - m * mx; const R = P.map(p => Math.abs(p[1] - m * p[0] - z)).sort((x, y) => x - y), lim = Math.max(1, R[Math.floor(n * .7)]); P = P.filter(p => Math.abs(p[1] - m * p[0] - z) <= lim);
+      }
+      const at2 = t => [a[0] + ux * t - uy * (m * t + z), a[1] + uy * t + ux * (m * t + z)]; return [at2(0), at2(len)];
+    });
+    const f = ln.map((l, i) => { const p = ln[(i + 3) % 4]; return lineX(p[0], p[1], l[0], l[1]); });
+    if (f.every(p => p && p[0] > -w * .12 && p[0] < w * 1.12 && p[1] > -h * .12 && p[1] < h * 1.12)) q = f;
+    q = q.map(p => [clamp(p[0], 0, w), clamp(p[1], 0, h)]);
+    const A = qArea(q); if (A < N * .14) continue;
+    const okA = q.every((p, i) => { const a = q[(i + 3) % 4], b = q[(i + 1) % 4], v = [a[0] - p[0], a[1] - p[1]], u = [b[0] - p[0], b[1] - p[1]], cs = (v[0] * u[0] + v[1] * u[1]) / ((Math.hypot(...v) * Math.hypot(...u)) || 1); return Math.abs(cs) < .64; }); if (!okA) continue;
+    /* mennyire éles a lap széle: belül világosabb, mint kívül */
+    const cx = q.reduce((s, p) => s + p[0], 0) / 4, cy = q.reduce((s, p) => s + p[1], 0) / 4; let good = 0, tot = 0;
+    q.forEach((a, i) => { const b = q[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; let nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len; if ((cx - a[0]) * nx + (cy - a[1]) * ny < 0) { nx = -nx; ny = -ny; }
+      for (let t = .06; t < .95; t += .04) { const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, ox = x - nx * 4, oy = y - ny * 4; tot++; if (ox < 1 || oy < 1 || ox > w - 2 || oy > h - 2) good += .55; else good += clamp((at(x + nx * 4, y + ny * 4) - at(ox, oy)) / 28, 0, 1); } });
+    const s = Math.min(1, bn / A) ** 2 * (good / tot) ** 1.5 * (A / N) ** .35;
+    if (s > bs) { bs = s; best = q; }
+  }
+  }
+  if (!best || bs < .16) return {q: FULLQ(), ok: false};
+  return {q: qOrder(best).map(p => [p[0] / w, p[1] / h]), ok: true};
+}
+/* --- merre áll a szöveg? (feljavított, kivágott lapon) --- */
+function inkMap(cv, size) {
+  const k = Math.min(1, size / Math.max(cv.width, cv.height)), w = Math.max(8, Math.round(cv.width * k)), h = Math.max(8, Math.round(cv.height * k)), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', {willReadFrequently: true}); g.imageSmoothingQuality = 'high'; g.drawImage(cv, 0, 0, w, h); const D = g.getImageData(0, 0, w, h).data, I = new Uint8Array(w * h), mx = Math.round(w * .025), my = Math.round(h * .025);
+  for (let y = my; y < h - my; y++) for (let x = mx; x < w - mx; x++) { const i = (y * w + x) * 4; if (D[i] + D[i + 1] + D[i + 2] < 480) I[y * w + x] = 1; }
+  return {I, w, h};
+}
+/* → {rot: ennyit kell még fordítani (0/90/180/270), sure} — a sorok irányából, majd abból, hogy a betűszárak és ékezetek felül vannak */
+function pageOrient(cv) {
+  const K = inkMap(cv, 1300); let {I, w, h} = K, bx = [0, 0, w, h];
+  { /* csak a szöveges részen mérünk: egy félig üres lapon a szövegtömb széle félrevinne */
+    const px = new Int32Array(w), py = new Int32Array(h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (I[y * w + x]) { px[x]++; py[y]++; }
+    const lim = a => { let i = 0, j = a.length - 1; while (i < j && a[i] < 3) i++; while (j > i && a[j] < 3) j--; return [i, j + 1]; }, [x0, x1] = lim(px), [y0, y1] = lim(py), W = x1 - x0, H = y1 - y0;
+    if (W < 30 || H < 30) return {rot: 0, sure: false, n: 0, bx: [0, 0, 1, 1]};
+    const J = new Uint8Array(W * H); for (let y = 0; y < H; y++) J.set(I.subarray((y + y0) * w + x0, (y + y0) * w + x1), y * W); bx = [x0 / w, y0 / h, x1 / w, y1 / h]; I = J; w = W; h = H;
+  }
+  const prof = (v, a, b) => { const n = v ? w : h, r = new Float32Array(n); for (let i = 0; i < n; i++) { let t = 0; for (let j = a; j < b; j++) t += v ? I[j * w + i] : I[i * w + j]; r[i] = t; } return r; };
+  const strips = v => { const m = v ? h : w, st = Math.min(m, Math.max(170, Math.round(m / 7))), o = []; for (let a = 0; a + st <= m; a += st) o.push(prof(v, a, a + st)); return o; };
+  const rough = L => { let d = 0, e = 0; L.forEach(r => { for (let i = 2; i < r.length; i++) { d += (r[i] - r[i - 2]) ** 2; e += r[i] ** 2; } }); return e ? d / e : 0; };
+  const H = strips(false), V = strips(true), rh = rough(H), rv = rough(V); if (!rh && !rv) return {rot: 0, sure: false, n: 0, bx};
+  const vert = rv > rh, L = vert ? V : H; let up = 0, dn = 0, n = 0;
+  L.forEach(r => {
+    let a = -1;
+    for (let i = 0; i <= r.length; i++) {
+      const on = i < r.length && r[i] > 0; if (on && a < 0) a = i; if (on || a < 0) continue;
+      const b = i, len = b - a, m = Math.max(...r.slice(a, b)); const s = a; a = -1; if (len < 7 || len > 60 || m < 8) continue;
+      let x = s, y = b - 1; while (r[x] < m * .5) x++; while (r[y] < m * .5) y--; if (y - x < 2) continue;
+      for (let j = s; j < x; j++) up += r[j]; for (let j = y + 1; j < b; j++) dn += r[j]; n++;
+    }
+  });
+  const q = up / (dn || 1), flip = q < 1; /* függőleges soroknál az „eleje” a bal oldal: ott van a betűk teteje → jobbra 90° */
+  return {rot: vert ? (flip ? 270 : 90) : flip ? 180 : 0, sure: n >= 6 && (q > 1.25 || q < .8) && Math.max(rh, rv) > Math.min(rh, rv) * 1.3, q, n, bx};
+}
+/* finom dőlés fokban */
+function pageSkew(cv) {
+  const {I, w, h} = inkMap(cv, 700), X = [], Y = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (I[y * w + x]) { X.push(x - w / 2); Y.push(y); }
+  if (X.length < 400) return 0;
+  const sc = d => { const t = Math.tan(d * Math.PI / 180), B = new Float32Array(h + 2 * w); for (let i = 0; i < X.length; i++) B[Math.round(Y[i] - X[i] * t) + w]++; let s = 0; for (let i = 1; i < B.length; i++) s += (B[i] - B[i - 1]) ** 2; return s; };
+  const z = sc(0); let b = 0, bs = z; for (let d = -12; d <= 12; d++) { const s = sc(d); if (s > bs) { bs = s; b = d; } } const c = b; for (let d = c - .8; d <= c + .8; d += .2) { const s = sc(d); if (s > bs) { bs = s; b = d; } }
+  return bs > z * 1.12 && Math.abs(b) >= .3 ? b : 0;
+}
+const rotCv = (cv, deg) => { const sw = deg % 180 === 90, o = document.createElement('canvas'); o.width = sw ? cv.height : cv.width; o.height = sw ? cv.width : cv.height; const g = o.getContext('2d', {willReadFrequently: true}); g.fillStyle = '#fff'; g.fillRect(0, 0, o.width, o.height); g.imageSmoothingQuality = 'high'; g.translate(o.width / 2, o.height / 2); g.rotate(deg * Math.PI / 180); g.drawImage(cv, -cv.width / 2, -cv.height / 2); return o; };
+/* a lap állása; ha a betűformákból nem egyértelmű, a szövegfelismerő dönt: melyik állásban olvasható */
+async function pageTurn(cv, q) {
+  const c = await pageCut(cv, q, true, 1400, true), o = pageOrient(c); if (o.sure) return o.rot; if (o.bx[2] === 1 && !o.n) return 0;
+  try {
+    const w = await Promise.race([tessGet(), new Promise((_, no) => setTimeout(() => no(new Error('lassú')), 12000))]); let best = 0, bs = 30; const ink = document.createElement('canvas'), [a0, b0, a1, b1] = o.bx, m = 24; ink.width = (a1 - a0) * c.width + 2 * m; ink.height = (b1 - b0) * c.height + 2 * m; { const g = ink.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, ink.width, ink.height); g.drawImage(c, m - a0 * c.width, m - b0 * c.height); }
+    for (const r of [o.rot, (o.rot + 180) % 360, (o.rot + 90) % 360, (o.rot + 270) % 360]) { const t = rotCv(ink, r), x = document.createElement('canvas'); x.width = t.width; x.height = Math.min(t.height, 420); x.getContext('2d').drawImage(t, 0, -Math.round((t.height - x.height) / 2)); const d = (await (RV.job = w.recognize(x))).data, W = d.words.filter(v => v.text.length > 2), s = W.length > 2 ? W.reduce((a, v) => a + v.confidence, 0) / W.length : 0; if (s > bs) { bs = s; best = r; } if (s > 80) break; }
+    return best;
+  } catch (e) { return 0; }
+}
+/* a négyszög kiegyenesítése és feljavítása → JPEG (raw: vászon) */
+function pageCut(cv, q, enh, max = 1800, raw = false) {
+  const W = cv.width, H = cv.height, P = q.map(p => [p[0] * W, p[1] * H]), ds = (a, b) => Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1]);
+  let w = Math.max(ds(0, 1), ds(3, 2)), h = Math.max(ds(0, 3), ds(1, 2)); const k = Math.min(1, max / Math.max(w, h)); w = Math.max(16, Math.round(w * k)); h = Math.max(16, Math.round(h * k));
+  let o = document.createElement('canvas'); o.width = w; o.height = h; const g = o.getContext('2d', {willReadFrequently: true});
+  /* előbb a kivágás méretéhez kicsinyítünk, hogy a betűk ne töredezzenek */
+  const x0 = Math.max(0, Math.floor(Math.min(...P.map(p => p[0])))), y0 = Math.max(0, Math.floor(Math.min(...P.map(p => p[1])))), x1 = Math.min(W, Math.ceil(Math.max(...P.map(p => p[0])))), y1 = Math.min(H, Math.ceil(Math.max(...P.map(p => p[1])))), z = Math.min(1, k * 1.25);
+  const s = document.createElement('canvas'); s.width = Math.max(2, Math.round((x1 - x0) * z)); s.height = Math.max(2, Math.round((y1 - y0) * z)); const sg = s.getContext('2d', {willReadFrequently: true}); sg.imageSmoothingQuality = 'high'; sg.drawImage(cv, x0, y0, x1 - x0, y1 - y0, 0, 0, s.width, s.height);
+  const kx = s.width / (x1 - x0), ky = s.height / (y1 - y0), [a, b, c, d] = P.map(p => [(p[0] - x0) * kx, (p[1] - y0) * ky]);
+  const dx1 = b[0] - c[0], dx2 = d[0] - c[0], sx = a[0] - b[0] + c[0] - d[0], dy1 = b[1] - c[1], dy2 = d[1] - c[1], sy = a[1] - b[1] + c[1] - d[1], dt = dx1 * dy2 - dx2 * dy1 || 1e-9;
+  const G = (sx * dy2 - dx2 * sy) / dt, I = (dx1 * sy - sx * dy1) / dt, A = b[0] - a[0] + G * b[0], B = d[0] - a[0] + I * d[0], C = b[1] - a[1] + G * b[1], E = d[1] - a[1] + I * d[1];
+  const S = sg.getImageData(0, 0, s.width, s.height).data, sw = s.width, sh = s.height, im = g.createImageData(w, h), O = im.data;
+  for (let y = 0, j = 0; y < h; y++) { const v = (y + .5) / h; for (let x = 0; x < w; x++, j += 4) {
+    const u = (x + .5) / w, t = G * u + I * v + 1, X = clamp((A * u + B * v + a[0]) / t - .5, 0, sw - 1.001), Y = clamp((C * u + E * v + a[1]) / t - .5, 0, sh - 1.001), xi = X | 0, yi = Y | 0, fx = X - xi, fy = Y - yi, i = (yi * sw + xi) * 4, i2 = i + sw * 4;
+    for (let m = 0; m < 3; m++) O[j + m] = (S[i + m] * (1 - fx) + S[i + 4 + m] * fx) * (1 - fy) + (S[i2 + m] * (1 - fx) + S[i2 + 4 + m] * fx) * fy;
+    O[j + 3] = 255;
+  } }
+  g.putImageData(im, 0, 0);
+  if (enh) {
+    /* a papír helyi színe (árnyék, sárga fény): kicsiben, világosra tágítva és elmosva; ezzel osztunk, aztán a szürkét feketébe, a papírt fehérbe húzzuk */
+    const bw = Math.max(4, Math.round(w / 14)), bh = Math.max(4, Math.round(h / 14)), bc = document.createElement('canvas'); bc.width = bw; bc.height = bh; const bg = bc.getContext('2d', {willReadFrequently: true}); bg.imageSmoothingQuality = 'high'; bg.drawImage(o, 0, 0, bw, bh);
+    const bi = bg.getImageData(0, 0, bw, bh); let M = [0, 1, 2].map(m => Float32Array.from({length: bw * bh}, (_, i) => bi.data[i * 4 + m]));
+    const box = (F, r, fn) => { const run = (F, dx) => { const R = new Float32Array(bw * bh); for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { let v = fn === 'max' ? 0 : 0, n = 0; for (let t = -r; t <= r; t++) { const X = dx ? x + t : x, Y = dx ? y : y + t; if (X < 0 || Y < 0 || X >= bw || Y >= bh) continue; const q = F[Y * bw + X]; if (fn === 'max') v = Math.max(v, q); else { v += q; n++; } } R[y * bw + x] = fn === 'max' ? v : v / n; } return R; }; return run(run(F, 1), 0); };
+    M = M.map(F => box(box(box(F, 3, 'max'), 3), 2));
+    M.forEach(F => { const top = Float32Array.from(F).sort()[Math.floor(F.length * .9)]; for (let i = 0; i < F.length; i++) F[i] = Math.max(F[i], top * .38); });
+    for (let i = 0; i < bw * bh; i++) for (let m = 0; m < 3; m++) bi.data[i * 4 + m] = M[m][i];
+    for (let i = 0; i < bw * bh; i++) bi.data[i * 4 + 3] = 255;
+    bg.putImageData(bi, 0, 0);
+    const big = document.createElement('canvas'); big.width = w; big.height = h; const gg = big.getContext('2d', {willReadFrequently: true}); gg.imageSmoothingQuality = 'high'; gg.drawImage(bc, 0, 0, w, h);
+    const Q = gg.getImageData(0, 0, w, h).data, LUT = Uint8ClampedArray.from({length: 512}, (_, i) => { const t = clamp((i / 256 - .3) / .6, 0, 1); return 255 * t ** 1.1; });
+    for (let i = 0; i < O.length; i += 4) for (let m = 0; m < 3; m++) O[i + m] = LUT[Math.min(511, O[i + m] * 256 / (Q[i + m] || 1) | 0)];
+    g.putImageData(im, 0, 0);
+  }
+  if (raw) return o;
+  const sk = pageSkew(enh ? o : pageCut(cv, q, true, 700, true)); if (sk) o = rotCv(o, -sk);
+  return new Promise(ok => o.toBlob(ok, 'image/jpeg', .8));
+}
+async function scanSrc(f, rot = 0, max = 3400) {
+  let bm; try { bm = await createImageBitmap(f); } catch (e) { throw new Error('A képet nem tudtam megnyitni'); }
+  const k = Math.min(1, max / Math.max(bm.width, bm.height)), sw = rot % 180 !== 0, w = Math.round(bm.width * k), h = Math.round(bm.height * k), c = document.createElement('canvas');
+  c.width = sw ? h : w; c.height = sw ? w : h; const g = c.getContext('2d', {willReadFrequently: true}); g.imageSmoothingQuality = 'high'; g.translate(c.width / 2, c.height / 2); g.rotate(rot * Math.PI / 180); g.drawImage(bm, -w / 2, -h / 2, w, h); bm.close && bm.close();
+  return c;
+}
+/* Körbevágó képernyő: a fájlok közül a képeket ellenőrizhetőn körbevágja; PDF és szöveg érintetlen. null = mégse */
+function scanOpen(files) {
+  const isI = f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name || '');
+  const P = files.filter(isI).map(f => ({f, rot: 0, q: null, ok: true, u: null})); if (!P.length) return Promise.resolve(files);
+  return new Promise(done => {
+    const el = document.createElement('div'); el.id = 'scan'; let cur = 0, enh = lsGet('memo-enh', '1') === '1', busy = false, closed = false, run = 0;
+    el.innerHTML = `<div class="scTop"><button class="ghost" data-sc="x">✕ Mégse</button><span class="scMsg"></span><span class="scNav"></span></div><div class="scStage"><div class="scPic"><img alt=""><svg preserveAspectRatio="none" viewBox="0 0 1 1"><path fill-rule="evenodd"/><polygon/></svg>${[0, 1, 2, 3].map(i => `<i data-h="${i}"></i>`).join('')}</div><canvas class="scLoupe" width="120" height="120" hidden></canvas></div><div class="scBar"><button data-sc="rot">↻ Forgatás</button><button data-sc="full">Egész kép</button><button data-sc="enh"></button><button class="primary" data-sc="ok"></button></div>`;
+    document.body.append(el); document.body.classList.add('camOpen');
+    const pic = el.querySelector('.scPic'), im = pic.querySelector('img'), msg = t => { el.querySelector('.scMsg').textContent = t; };
+    const close = r => { if (closed) return; closed = true; removeEventListener('resize', fit); el.remove(); tessFree(); if (!$('#cam')) document.body.classList.remove('camOpen'); P.forEach(p => p.u && URL.revokeObjectURL(p.u)); done(r); };
+    const cancel = async () => { if (busy) return; if (P.length > 1) { const r = await millySay(`Eldobod mind a ${P.length} fotót?`, {buttons: [['Folytatom', 'n', 1], ['Eldobom', 'y']]}); millyHide(); if (!r || r.value !== 'y') return; } close(null); };
+    el.scanClose = cancel;
+    /* egy lap előkészítése: megjelenítő kép és a lap széle */
+    const turn = (p, n) => { for (let i = 0; i < n; i += 90) { p.rot = (p.rot + 90) % 360; p.q = qOrder(p.q.map(([x, y]) => [1 - y, x])); } };
+    const prep = async p => {
+      if (p.u) return; let c = await scanSrc(p.f, p.rot, 1400);
+      if (!p.q) { const r = pageFind(c, c.width, c.height); p.q = r.q; p.ok = r.ok; const t = await pageTurn(c, p.q); if (t) { turn(p, t); c = rotCv(c, t); } }
+      p.w = c.width; p.h = c.height; p.c = c; const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85)); p.u = URL.createObjectURL(b);
+    };
+    const drop = p => { if (p.u) URL.revokeObjectURL(p.u); p.u = p.c = null; };
+    const fit = () => { const p = P[cur], s = el.querySelector('.scStage'); if (!p.w) return; const k = Math.min((s.clientWidth - 44) / p.w, (s.clientHeight - 44) / p.h); pic.style.width = p.w * k + 'px'; pic.style.height = p.h * k + 'px'; };
+    const quad = () => { const p = P[cur], s = p.q.map(a => a.join(',')); el.querySelector('polygon').setAttribute('points', s.join(' ')); el.querySelector('path').setAttribute('d', `M0,0H1V1H0Z M${s.join('L')}Z`); el.querySelectorAll('[data-h]').forEach((h, i) => { h.style.left = p.q[i][0] * 100 + '%'; h.style.top = p.q[i][1] * 100 + '%'; }); };
+    const bar = () => {
+      el.querySelector('.scNav').innerHTML = P.length > 1 ? `<button data-sc="pv" ${cur ? '' : 'disabled'} aria-label="Előző">‹</button> ${cur + 1}/${P.length} <button data-sc="nx" ${cur < P.length - 1 ? '' : 'disabled'} aria-label="Következő">›</button>` : '';
+      const e = el.querySelector('[data-sc="enh"]'); e.textContent = enh ? '✓ Kontraszt' : 'Kontraszt'; e.classList.toggle('on', enh); el.querySelector('[data-sc="ok"]').textContent = P.length > 1 ? `Beolvasás (${P.length})` : 'Beolvasás';
+    };
+    const draw = async () => {
+      const p = P[cur], me = ++run; P.forEach((x, i) => { if (Math.abs(i - cur) > 2) drop(x); }); bar(); pic.style.visibility = p.u ? '' : 'hidden'; if (!p.u) msg('Keresem a lapot…');
+      try { await prep(p); } catch (e) { if (me === run) msg(e.message); p.bad = true; return; }
+      if (closed || me !== run) return; im.src = p.u; pic.style.visibility = ''; fit(); quad();
+      msg(p.ok ? 'Megvan a lap. Ha kell, igazíts rajta.' : 'Nem látok lapszélt, az egész képet használom. Ha kell, húzd a sarkokat.');
+    };
+    let drag = -1; const loupe = el.querySelector('.scLoupe');
+    pic.addEventListener('pointerdown', e => { const p = P[cur]; if (busy || !p.q) return; const r = pic.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let b = 60; drag = -1; p.q.forEach((a, i) => { const d = Math.hypot(a[0] * r.width - x, a[1] * r.height - y); if (d < b) { b = d; drag = i; } }); if (drag >= 0) { pic.setPointerCapture(e.pointerId); e.preventDefault(); } });
+    pic.addEventListener('pointermove', e => {
+      if (drag < 0) return; const p = P[cur], r = pic.getBoundingClientRect(), a = [clamp((e.clientX - r.left) / r.width, 0, 1), clamp((e.clientY - r.top) / r.height, 0, 1)]; p.q[drag] = a; p.ok = true; quad();
+      loupe.hidden = false; loupe.classList.toggle('rt', a[0] < .5); const g = loupe.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 120, 120); g.drawImage(p.c, a[0] * p.w - 40, a[1] * p.h - 40, 80, 80, 0, 0, 120, 120); g.strokeStyle = '#22d3ee'; g.lineWidth = 2; g.beginPath(); g.moveTo(60, 40); g.lineTo(60, 80); g.moveTo(40, 60); g.lineTo(80, 60); g.stroke();
+    });
+    ['pointerup', 'pointercancel'].forEach(k => pic.addEventListener(k, () => { if (drag >= 0) { drag = -1; loupe.hidden = true; P[cur].q = qOrder(P[cur].q); quad(); } }));
+    el.addEventListener('click', async e => {
+      const b = e.target.closest('[data-sc]'); if (!b || busy) return; const k = b.dataset.sc, p = P[cur];
+      if (k === 'x') return cancel();
+      if (k === 'pv' || k === 'nx') { cur = clamp(cur + (k === 'nx' ? 1 : -1), 0, P.length - 1); return draw(); }
+      if (k === 'full') { p.q = FULLQ(); p.ok = true; return quad(); }
+      if (k === 'enh') { enh = !enh; lsSet('memo-enh', enh ? '1' : '0'); return bar(); }
+      if (k === 'rot') { if (!p.q || !p.u) return; turn(p, 90); drop(p); return draw(); }
+      if (k === 'ok') {
+        busy = true; el.classList.add('busy'); const out = new Map();
+        for (let i = 0; i < P.length; i++) {
+          const x = P[i]; msg(P.length > 1 ? `Kivágom a lapokat… ${i + 1}/${P.length}` : 'Kivágom a lapot…'); await new Promise(r => setTimeout(r, 20));
+          try { await prep(x); drop(x); const c = await scanSrc(x.f, x.rot), bl = await pageCut(c, x.q, enh); out.set(x.f, new File([bl], (x.f.name || 'Fotó').replace(/\.[^.]+$/, '') + '.jpg', {type: 'image/jpeg'})); }
+          catch (er) { out.set(x.f, x.f); }
+        }
+        close(files.map(f => out.get(f) || f));
+      }
+    });
+    addEventListener('resize', fit); draw();
+  });
+}
+
 /* ===== Mellékletek: kép és PDF a jegyzetben; Milly kiolvassa a szövegét a jegyzetbe (Átnézendő) =====
    A kiolvasott szöveg a jegyzettel szinkronizálódik. A kép tömörítve a felhőbe is felkerül (users/<uid>/memoblobs),
    a PDF eredetije csak azon az eszközön marad, ahol feltöltötték (IndexedDB). */
@@ -4977,7 +5242,7 @@ async function blGet(id) {
   if (!dbMod || !rtdb || !authUid) return null;
   try { const s = await dbMod.get(dbMod.ref(rtdb, 'users/' + authUid + '/memoblobs/' + id)); if (!s.exists()) return null; const v = s.val(), b = b64Blob(v.d, v.t || 'image/jpeg'); blPut(id, b); return b; } catch (e) { return null; }
 }
-async function imgBlob(f, max = 1600, q = .85) {
+async function imgBlob(f, max = 1800, q = .85) {
   const bm = await createImageBitmap(f), sc = Math.min(1, max / Math.max(bm.width, bm.height));
   const c = document.createElement('canvas'); c.width = Math.round(bm.width * sc); c.height = Math.round(bm.height * sc);
   c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
@@ -5038,7 +5303,7 @@ async function attAdd(n, files) {
     const f = files[k], pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '');
     const img = !pdf && (/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name || ''));
     if (!pdf && !img) { toast(`${f.name}: csak kép vagy PDF lehet`); continue; }
-    const id = uid(), cnt = attsOf(n).length + 1, nm = (f.name && !/^(image|photo|img|p)\.\w+$/i.test(f.name) ? f.name.replace(/\.[^.]+$/, '') : (pdf ? 'PDF ' : 'Fotó ') + cnt).slice(0, 60);
+    const id = uid(), cnt = attsOf(n).length + 1, nm = (f.name && !/^((image|photo|img|p)|Fotó \d+)\.\w+$/i.test(f.name) ? f.name.replace(/\.[^.]+$/, '') : (pdf ? 'PDF ' : 'Fotó ') + cnt).slice(0, 60);
     st(`Milly olvassa: ${nm}${files.length > 1 ? ` (${k + 1}/${files.length})` : ''}…`);
     try {
       let text = '', pages = 0, blob;
@@ -5099,7 +5364,7 @@ async function attView(n, id) {
     const b = e.target.closest('[data-av]'); if (!b) return;
     if (b.dataset.av === 'x') { v.hidden = true; document.body.classList.remove('attOpen'); return; }
     if (b.dataset.av === 'zoom') return v.classList.toggle('zoom');
-    if (b.dataset.av === 'cmp') { v.hidden = true; await rvOpen(t.id); return; }
+    if (b.dataset.av === 'cmp') { v.hidden = true; await rvOpen(t.id, a.id); return; }
     if (b.dataset.av === 'rot') {
       const c = byId(t.id) || t, x = attsOf(c).find(y => y.id === id); if (!x) return;
       a.rot = x.rot = ((x.rot || 0) + 90) % 360; c.mod = Date.now(); markItem(c.id); persist();
@@ -5170,7 +5435,7 @@ function camOpen() {
     try { C = await camBest(); }
     catch (e) { const no = e.name === 'NotAllowedError'; toast(no ? 'A kamerát nem engedélyezted. A telefon beállításaiban engedélyezheted.' : 'A kamera nem indult el'); return done(no ? [] : await camPick(true)); }
     const el = document.createElement('div'); el.id = 'cam';
-    el.innerHTML = `<video playsinline autoplay muted></video><i class="camRing" hidden></i><div class="camTop"><button class="ghost" data-c="x">✕ Mégse</button><span class="camHint">Koppints a szövegre az élesítéshez</span></div><div class="camFlash"></div><div class="camOpt"><button data-c="sw" hidden>Másik kamera</button><button data-c="own"${coarse ? '' : ' hidden'}>Telefon kamerája</button></div><div class="camBar"><div class="camThumbs"></div><button class="camShot" data-c="shot" aria-label="Fotó"></button><button class="primary" data-c="ok" disabled>Kész</button></div>`;
+    el.innerHTML = `<video playsinline autoplay muted></video><svg class="camQ"><polygon/></svg><i class="camRing" hidden></i><div class="camTop"><button class="ghost" data-c="x">✕ Mégse</button><span class="camHint">Koppints a szövegre az élesítéshez</span></div><div class="camFlash"></div><div class="camOpt"><button data-c="sw" hidden>Másik kamera</button><button data-c="own"${coarse ? '' : ' hidden'}>Telefon kamerája</button></div><div class="camBar"><div class="camThumbs"></div><button class="camShot" data-c="shot" aria-label="Fotó"></button><button class="primary" data-c="ok" disabled>Kész</button></div>`;
     document.body.append(el); document.body.classList.add('camOpen');
     const vid = el.querySelector('video'), shots = [];
     let busy = false, closed = false, fT = 0;
@@ -5228,6 +5493,18 @@ function camOpen() {
       } finally { busy = false; if (!closed) draw(); }
     };
     attach(); draw();
+    /* a megtalált lap kerete az élőképen */
+    const live = () => {
+      if (closed) return;
+      const pg = el.querySelector('.camQ polygon'), W = vid.videoWidth, H = vid.videoHeight;
+      if (!busy && C.stream && W && !document.hidden) {
+        let r = {ok: false}; try { r = pageFind(vid, W, H, 180, 7); } catch (e) {}
+        if (r.ok) { const b = vid.getBoundingClientRect(), k = Math.max(b.width / W, b.height / H), ox = (b.width - W * k) / 2, oy = (b.height - H * k) / 2; pg.setAttribute('points', r.q.map(p => `${p[0] * W * k + ox},${p[1] * H * k + oy}`).join(' ')); }
+        pg.style.opacity = r.ok ? 1 : 0; el.querySelector('.camHint').textContent = r.ok ? 'Megvan a lap, fotózhatod' : 'Célozd meg az egész lapot. Koppintásra élesít.';
+      }
+      setTimeout(live, 280);
+    };
+    live();
   });
 }
 /* ===== Átnézés: a kép és a szöveg egymás mellett, kiemelve, honnan olvasta Milly =====
@@ -5244,6 +5521,7 @@ function tessGet() {
   TESS.catch(() => { TESS = null; });
   return TESS;
 }
+function tessFree() { if (TESS) { const T = TESS; TESS = null; /* a futó felismerést megvárjuk, aztán felszabadul a memória */ T.then(async w => { try { await RV.job; } catch (e) {} w.terminate(); }).catch(() => {}); } }
 const rvKey = w => w.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const RV_RE = /[\p{L}\p{N}]+/gu;
 /* felismert szó → betű/szám darabok, arányos hellyel (a „1.§” és „ember,” is illeszkedjen) */
@@ -5283,16 +5561,28 @@ function rvAlign(text, pages) {
   pages.forEach((p, pi) => { (p.lines || []).forEach((l, li) => l.forEach(w => O.push({...w, p: pi, l: li}))); O.push({k: '\u0000', p: -1}); });
   O.forEach((o, j) => { if (o.p < 0) return; const a = ix.get(o.k); if (a) a.push(j); else ix.set(o.k, [j]); });
   const M = new Array(T.length).fill(-1), eq = (i, j) => T[i] && O[j] && T[i].k === O[j].k;
-  T.forEach((w, i) => {
-    const c = ix.get(w.k); if (!c) return;
-    let best = -1, bs = 0;
-    c.forEach(j => {
+  /* ritka, hosszú szó többet ér: az „a”, „az”, „és” egyezése önmagában nem bizonyít semmit */
+  const wt = T.map(t => { const n = (ix.get(t.k) || []).length; return Math.min(1, t.k.length / 6) * (n > 6 ? .4 : 1); });
+  const find = (i, only) => {
+    let best = -1, bs = 0; const pv = i ? M[i - 1] : -1;
+    for (const j of ix.get(T[i].k) || []) {
+      if (only != null && O[j].p !== only) continue;
       let s = 0;
-      for (let d = 1; d <= 6; d++) { if (eq(i + d, j + d) || eq(i + d, j + d + 1) || eq(i + d, j + d - 1)) s++; if (eq(i - d, j - d) || eq(i - d, j - d - 1) || eq(i - d, j - d + 1)) s++; }
-      if (i && M[i - 1] === j - 1 && j) s += .6;
+      for (let d = 1; d <= 6; d++) { if (eq(i + d, j + d) || eq(i + d, j + d + 1) || eq(i + d, j + d - 1)) s += wt[i + d]; if (eq(i - d, j - d) || eq(i - d, j - d - 1) || eq(i - d, j - d + 1)) s += wt[i - d]; }
+      if (pv >= 0) s += pv === j - 1 ? .5 : O[pv].p === O[j].p ? .1 : 0;
       if (s > bs) { bs = s; best = j; }
-    });
-    if (bs >= 2 || (best >= 0 && bs >= 1 && w.k.length > 5 && c.length === 1)) M[i] = best;
+    }
+    return [best, bs + wt[i] * .5];
+  };
+  T.forEach((w, i) => { const [j, s] = find(i); if (s >= 1.7) M[i] = j; });
+  /* egy szakasz egy oldalról jön: a környezetétől eltérő oldalra mutató szó tévedés */
+  const M0 = M.slice();
+  T.forEach((_, i) => {
+    const v = new Map(); let all = 0;
+    for (let d = -14; d <= 14; d++) if (M0[i + d] >= 0) { const p = O[M0[i + d]].p; v.set(p, (v.get(p) || 0) + wt[i + d]); all += wt[i + d]; }
+    let dom = -1, dv = 0; v.forEach((x, p) => { if (x > dv) { dv = x; dom = p; } });
+    if (dom < 0 || dv < all * .6 || (M[i] >= 0 && O[M[i]].p === dom)) return;
+    const [j, s] = find(i, dom); M[i] = s >= .9 ? j : -1;
   });
   /* rések: két biztos szó között ami nem egyezik, azt vagy másképp olvasta a két felismerő, vagy elválasztás */
   const D = [], real = [];
@@ -5330,7 +5620,7 @@ function rvEl() {
   });
   ta.addEventListener('input', () => {
     const nt = $('#noteText'); nt.value = ta.value; nt.dispatchEvent(new Event('input'));
-    rvPaint(); clearTimeout(RV.t); RV.t = setTimeout(() => { rvMatch(); rvGo(ta.selectionStart); }, 350);
+    rvPaint(); clearTimeout(RV.t); RV.t = setTimeout(() => { rvMatch(); rvGo(ta.selectionStart); }, 500);
   });
   ['click', 'keyup'].forEach(k => ta.addEventListener(k, () => rvGo(ta.selectionStart)));
   return el;
@@ -5341,16 +5631,21 @@ function rvPoint(e) {
   if (!r || !bk.contains(r.startContainer)) return -1;
   const q = document.createRange(); q.setStart(bk, 0); q.setEnd(r.startContainer, r.startOffset); return q.toString().length;
 }
-async function rvOpen(nid) {
+async function rvOpen(nid, attId) {
   const n = byId(nid), t = n && (topDoc(n) || n); if (!t) return;
   if (!attsOf(t).length) return openItem(t.id);
   if (ui.view !== 'note' || ui.noteId !== t.id) openItem(t.id);
   const el = rvEl(), run = ++RV.run;
-  Object.assign(RV, {id: t.id, pages: [], cur: 0, zoom: coarse ? 1.7 : 1, edit: !coarse, done: false, T: [], O: [], M: [], D: [], at: -1, pos: 0});
+  Object.assign(RV, {id: t.id, pages: [], cur: 0, zoom: coarse ? 1.7 : 1, edit: !coarse, done: false, want: false, auto: true, T: [], O: [], M: [], D: [], at: -1, pos: 0});
   el.hidden = false; document.body.classList.add('attOpen');
   $('#rvNm').textContent = t.name || 'Névtelen'; $('#rvOk').hidden = !t.rev; $('#rvPic').innerHTML = ''; $('#rvPic')._k = '';
   $('#noteText').onfocus(); $('#rvTa').value = $('#noteText').value; rvEdit(RV.edit); $('#rvTx').scrollTop = 0;
   rvMatch(); rvHint('Megkeresem a sorokat a képen…');
+  /* ott folytatjuk, ahol tartunk: a megnyitott kép, a legutóbbi hely, vagy az első még át nem nézett oldal */
+  let sv = null; try { sv = JSON.parse(lsGet('memo-rv-' + t.id, 'null')); } catch (e) {}
+  const L = attsOf(t), fresh = L.find(a => !a.ok), svA = sv && L.find(a => a.id === sv.a);
+  const st = attId ? {a: attId, n: 1} : svA && (!svA.ok || !fresh) ? sv : {a: (fresh || L[0]).id, n: 1};
+  RV.start = st; RV.pos = st === sv ? Math.min(sv.pos || 0, $('#rvTa').value.length) : -1;
   await rvLoad(run);
 }
 async function rvLoad(run) {
@@ -5364,23 +5659,36 @@ async function rvLoad(run) {
     catch (e) { pages.push({a, n: 1, gone: 1}); }
   }
   if (off()) return;
-  RV.pages = pages; RV.cur = Math.max(0, prev ? pages.findIndex(p => p.a.id === prev.a.id && p.n === prev.n) : 0); rvShow();
-  /* a nyitott oldallal kezdjük, aztán sorban a többi */
-  const order = pages.map((_, i) => i); order.unshift(...order.splice(RV.cur, 1));
-  let fail = '', k = 0;
-  for (const i of order) {
-    const p = pages[i]; k++;
-    if (p.gone) continue;
-    if (!p.pdf || k > 1) rvHint(`Megkeresem a sorokat a képen… ${pages.length > 1 ? `(${k}/${pages.length})` : ''}`);
+  const was = prev ? {a: prev.a.id, n: prev.n} : RV.start;
+  RV.pages = pages; RV.cur = Math.max(0, pages.findIndex(p => p.a.id === was.a && p.n === was.n)); rvShow();
+  /* mindig a nyitott oldalhoz legközelebbi készül el; a háttérmunka sosem lapoz el a felhasználó alól */
+  let fail = '', left = pages.filter(p => !p.gone);
+  while (left.length) {
+    const p = left.reduce((b, x) => Math.abs(pages.indexOf(x) - RV.cur) < Math.abs(pages.indexOf(b) - RV.cur) ? x : b); left = left.filter(x => x !== p);
+    if (RV.at < 0 || RV.M[RV.at] < 0) rvHint(`Megkeresem a sorokat a képen… ${pages.length > 1 ? `(${pages.length - left.length}/${pages.length})` : ''}`);
     try { await rvLines(p); } catch (e) { fail = e.message || 'hiba'; if (!p.pdf) break; }
     if (off()) return;
-    rvMatch(); if (!RV.pos && i === order[0]) { const f = RV.M.findIndex(m => m >= 0 && RV.O[m].p === i); if (f >= 0) RV.pos = RV.T[f].s; }
-    if (RV.at < 0 || RV.M[RV.at] < 0) rvGo(RV.pos);
+    rvMatch();
+    const o = RV.at >= 0 && RV.O[RV.M[RV.at]];
+    /* amíg nem kész minden oldal, a párosítás pontosodhat: lapozás után a lap marad, szövegre kattintás után a sor */
+    if (RV.auto) { if (!(o && o.p === RV.cur) && pages[RV.cur].lines) rvPageText(); else rvMark(); }
+    else if (o && o.p !== RV.cur || RV.want) rvGo(RV.pos);
+    else rvMark();
   }
   RV.done = true;
   if (fail) rvHint('A kiemelést most nem tudtam betölteni (az első alkalommal internet kell hozzá). A képet és a szöveget így is össze tudod vetni.');
-  else rvGo(RV.pos);
+  else rvInfo();
 }
+/* a nyitott oldalhoz a szövegben is odaáll */
+function rvPageText() {
+  const keep = RV.pos >= 0 && RV.T.findIndex(t => t.e >= RV.pos), here = i => i >= 0 && RV.M[i] >= 0 && RV.O[RV.M[i]].p === RV.cur;
+  let f = here(keep) ? keep : -1;
+  /* a lap első olyan szava, ami után is ez a lap következik */
+  if (f < 0) f = RV.T.findIndex((_, i) => here(i) && [1, 2, 3, 4].filter(d => here(i + d)).length >= 2);
+  if (f < 0) f = RV.T.findIndex((_, i) => here(i));
+  if (f >= 0) { rvTextTo(f === keep ? RV.pos : RV.T[f].s, true); RV.auto = true; } else { RV.auto = true; RV.at = -1; rvPaint(); rvMark(); rvInfo(); }
+}
+function rvSave() { const p = RV.pages[RV.cur]; if (p && RV.id) lsSet('memo-rv-' + RV.id, JSON.stringify({a: p.a.id, n: p.n, pos: Math.max(0, RV.pos)})); }
 async function rvLines(p) {
   const rot = p.a.rot || 0, key = `pos1:${p.a.id}:${p.n}:${rot}`, c = await blLocal(key);
   if (c && c.lines) { Object.assign(p, c); return; }
@@ -5440,11 +5748,19 @@ function rvGo(pos, fromText) {
   RV.pos = pos; let at = -1;
   for (let i = 0; i < RV.T.length; i++) { if (RV.T[i].s > pos) { if (at < 0 || RV.T[at].e < pos && RV.T[i].s - pos < pos - RV.T[at].e) at = i; break; } at = i; }
   RV.at = at; rvPaint();
-  const o = at >= 0 ? RV.O[RV.M[at]] : null, d = RV.D.find(x => pos >= x.s && pos <= x.e);
-  if (d) rvHint(d.alt ? `Ezt nézd meg! A képen talán ez áll: „${d.alt}”` : d.miss ? `Ezt nézd meg! Előtte talán kimaradt: „${d.miss}”` : 'Ezt nézd meg! A képen talán nincs itt ez a szó.', true);
-  else if (o) rvHint(RV.D.length ? 'A pirossal aláhúzott részeket nézd meg jobban.' : RV.done ? 'Koppints egy sorra, és megmutatom a képen.' : $('#rvHint').textContent);
-  else if (RV.done) rvHint(RV.O.length > RV.pages.length ? 'Ezt a részt nem találom a képen. Koppints egy másik sorra.' : 'Ezen a képen nem találtam olvasható sorokat. Ha oldalt áll, fordítsd el a ↻ gombbal.');
+  const o = at >= 0 ? RV.O[RV.M[at]] : null;
+  RV.want = !o && !RV.done; RV.auto = false;
+  rvInfo();
   if (o && o.p !== RV.cur) { RV.cur = o.p; rvShow(); } else rvMark(true);
+  rvSave();
+}
+function rvInfo() {
+  const o = RV.at >= 0 ? RV.O[RV.M[RV.at]] : null, d = RV.D.find(x => RV.pos >= x.s && RV.pos <= x.e), p = RV.pages[RV.cur];
+  if (d) rvHint(d.alt ? `Ezt nézd meg! A képen talán ez áll: „${d.alt}”` : d.miss ? `Ezt nézd meg! Előtte talán kimaradt: „${d.miss}”` : 'Ezt nézd meg! A képen talán nincs itt ez a szó.', true);
+  else if (o) rvHint(RV.D.length ? 'A pirossal aláhúzott részeket nézd meg jobban.' : 'Koppints egy sorra, és megmutatom a képen.');
+  else if (!RV.done && !(p && p.lines)) rvHint('Megkeresem a sorokat a képen…');
+  else if (p && p.lines && !p.lines.length) rvHint('Ezen a képen nem találtam olvasható sorokat. Ha oldalt áll, fordítsd el a ↻ gombbal.');
+  else rvHint('Ezt a részt nem találom a képen. Koppints egy másik sorra.');
 }
 function rvMark(scroll) {
   const mk = $('#rvMk'); if (!mk) return;
@@ -5458,8 +5774,8 @@ function rvMark(scroll) {
   const m = 50, inn = y > pane.scrollTop + m && y < pane.scrollTop + pane.clientHeight - m && x > pane.scrollLeft + m && x < pane.scrollLeft + pane.clientWidth - m;
   if (!inn) pane.scrollTo({left: x - pane.clientWidth / 2, top: y - pane.clientHeight / 2, behavior: 'smooth'});
 }
-function rvTextTo(pos) { /* a szövegben odagörget */
-  const ta = $('#rvTa'); if (RV.edit) { ta.focus({preventScroll: true}); ta.setSelectionRange(pos, pos); }
+function rvTextTo(pos, auto) { /* a szövegben odagörget */
+  const ta = $('#rvTa'); if (RV.edit && !(auto && coarse)) { ta.focus({preventScroll: true}); ta.setSelectionRange(pos, pos); }
   rvGo(pos);
   const s = $('#rvBack .on') || $('#rvBack .hl'), pane = $('#rvTx');
   if (s) { const r = s.getBoundingClientRect(), q = pane.getBoundingClientRect(); if (r.top < q.top + 30 || r.bottom > q.bottom - 60) pane.scrollBy({top: r.top - q.top - q.height / 2, behavior: 'smooth'}); }
@@ -5471,17 +5787,17 @@ function rvPicTap(e) {
   if (best >= 0) rvTextTo(RV.T[best].s); else if (RV.done) rvHint('Ehhez a részhez nem találok szöveget a jegyzetben.');
 }
 function rvEdit(on) { RV.edit = on; $('#rv').classList.toggle('ed', on); $('#rvTa').readOnly = !on; $('#rvFix').textContent = on ? 'Kész a javítás' : '✎ Javítás'; }
-function rvClose() { RV.run++; clearTimeout(RV.t); $('#noteText').onblur(); $('#rv').hidden = true; RV.pages = []; document.body.classList.remove('attOpen'); if (TESS) { const T = TESS; TESS = null; /* a futó felismerést megvárjuk, aztán felszabadul a memória */ T.then(async w => { try { await RV.job; } catch (e) {} w.terminate(); }).catch(() => {}); } if (ui.view === 'note') renderNote(); }
+function rvClose() { RV.run++; clearTimeout(RV.t); $('#noteText').onblur(); $('#rv').hidden = true; RV.pages = []; document.body.classList.remove('attOpen'); tessFree(); if (ui.view === 'note') renderNote(); }
 function rvAct(k) {
   if (k === 'x') return rvClose();
-  if (k === 'ok') { rvClose(); return $('#revOk').click(); }
+  if (k === 'ok') { rvSave(); rvClose(); return $('#revOk').click(); }
   if (k === 'edit') { rvEdit(!RV.edit); if (RV.edit) { const ta = $('#rvTa'); ta.focus({preventScroll: true}); ta.setSelectionRange(RV.pos, RV.pos); } else $('#rvTa').blur(); return; }
   if (k === 'next') { const d = RV.D.find(x => x.s > RV.pos) || RV.D[0]; return d && rvTextTo(d.s); }
-  if (k === 'pv' || k === 'nx') { RV.cur = clamp(RV.cur + (k === 'nx' ? 1 : -1), 0, RV.pages.length - 1); $('#rvPane').scrollTop = 0; return rvShow(); }
+  if (k === 'pv' || k === 'nx') { RV.cur = clamp(RV.cur + (k === 'nx' ? 1 : -1), 0, RV.pages.length - 1); $('#rvPane').scrollTop = 0; RV.want = false; RV.pos = -1; RV.at = -1; rvShow(); rvPageText(); return rvSave(); }
   if (k === 'zoom') { RV.zoom = RV.zoom >= 2.6 ? 1 : RV.zoom < 1.7 ? 1.7 : 2.6; $('#rvPic').style.width = RV.zoom * 100 + '%'; return rvMark(true); }
   if (k === 'rot') {
     const p = RV.pages[RV.cur], t = byId(RV.id), a = p && attsOf(t).find(x => x.id === p.a.id); if (!a) return;
-    a.rot = ((a.rot || 0) + 90) % 360; t.mod = Date.now(); markItem(t.id); persist(); RV.done = false; rvLoad(++RV.run);
+    a.rot = ((a.rot || 0) + 90) % 360; t.mod = Date.now(); markItem(t.id); persist(); RV.done = false; RV.want = false; RV.auto = true; RV.pos = -1; RV.at = -1; rvLoad(++RV.run);
   }
 }
 /* ===== A tanulási létra csak átnézett jegyzeten indul ===== */
@@ -6728,7 +7044,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.12.22 10:29';
+const APP_V = '2026.12.22 11:10';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
@@ -6755,6 +7071,7 @@ window.memoMillBack = () => {
   /* a legfelső ablak záródik be: kamera, Milly buborékja, képnéző, tananyag-ablakok, tanító chat */
   const cam = $('#cam'); if (cam) { cam.camClose(); return true; }
   if ($('#mStage') && !$('#mStage').hidden) { if (MS.res) msDone(null); else millyHide(); return true; }
+  const scn = $('#scan'); if (scn) { scn.scanClose(); return true; }
   if ($('#rv') && !$('#rv').hidden) { rvClose(); return true; }
   const av = $('#attView'); if (av && !av.hidden) { av.querySelector('[data-av="x"]').click(); return true; }
   const xd = document.querySelector('dialog.impDlg[open],dialog.tocDlg[open]'); if (xd) { const x = xd.querySelector('[data-k="x"]'); if (x) x.click(); return true; }
@@ -6950,11 +7267,11 @@ $('#attStrip').onclick = async e => {
   const n = byId(ui.noteId); if (!n) return;
   const a = e.target.closest('[data-att]'); if (a) return attView(n, a.dataset.att);
   if (e.target.closest('#attPick')) return $('#attFile').click();
-  if (e.target.closest('#attCam')) { const fs = await camOpen(); if (fs.length) attAdd(n, fs); }
+  if (e.target.closest('#attCam')) { const c = await camOpen(), fs = c.length && await scanOpen(c); if (fs) attAdd(n, fs); }
 };
-$('#attFile').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; const n = byId(ui.noteId); if (n && fs.length) attAdd(n, fs); };
+$('#attFile').onchange = async e => { const c = [...e.target.files]; e.target.value = ''; const n = byId(ui.noteId), fs = n && c.length && await scanOpen(c); if (fs) attAdd(n, fs); };
 $('#revGo').onclick = () => ui.noteId && rvOpen(ui.noteId);
-$('#revOk').onclick = () => { const n = byId(ui.noteId), t = n && (topDoc(n) || n); if (!t) return; delete t.rev; t.rev = null; t.mod = Date.now(); markItem(t.id); persist(); renderNote(); toast('Átnézettnek jelölve'); };
+$('#revOk').onclick = () => { const n = byId(ui.noteId), t = n && (topDoc(n) || n); if (!t) return; delete t.rev; t.rev = null; attsOf(t).forEach(a => { a.ok = 1; }); t.mod = Date.now(); markItem(t.id); persist(); renderNote(); toast('Átnézettnek jelölve'); };
 $('#dbExam').onclick = () => { const n = byId(ui.noteId), d = n && (n.exam ? n : n.blk && byId(n.blk)); if (d && d.exam && d.exam.ts > Date.now()) openPlan(d.exam.date); else $('#nExam').click(); };
 $('#dbLearn').onclick = () => $('#nLearn').click();
 $('#dbPractice').onclick = () => { const n = byId(ui.noteId); if (!n) return; if (!learnDone(n)) return toast('Előbb fejezd be a tanulást'); migrateCards(n); const q = buildQueue(Date.now(), n.id); if (q.length) startReview(n.id); else startReview(n.id, 'all'); };
