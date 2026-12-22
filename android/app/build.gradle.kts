@@ -52,6 +52,7 @@ android {
 
 dependencies {
     implementation("androidx.webkit:webkit:1.11.0")
+    implementation("androidx.core:core:1.9.0")
 }
 
 /* A webes app (index.html) bemásolása az APK-ba */

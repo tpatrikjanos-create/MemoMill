@@ -1216,6 +1216,13 @@ body.attOpen,body.camOpen{overflow:hidden}
 #cam .camTop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px;padding-top:max(12px,env(safe-area-inset-top));background:linear-gradient(rgba(0,0,0,.6),transparent)}
 #cam .camTop button{color:#fff;border-color:rgba(255,255,255,.4)}
 #cam .camHint{font-size:13px;opacity:.85}
+#cam .camOpt{position:absolute;left:0;right:0;bottom:calc(112px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#cam .camOpt button{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;font-size:14px}
+#cam .camOpt button[hidden],#cam .camRing[hidden]{display:none}
+#cam .camRing{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border:2px solid #fde047;border-radius:50%;pointer-events:none;animation:camRg 1.1s ease forwards}
+@keyframes camRg{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1);opacity:1}75%{opacity:1}100%{opacity:0}}
+#cam .camShot:disabled{opacity:.5}
+@media (max-width:760px){#attView .avBar{gap:6px;flex-wrap:wrap}#attView .avBar b{max-width:34vw}}
 #cam .camBar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75))}
 #cam .camThumbs{flex:1;display:flex;gap:6px;overflow-x:auto;min-width:0}
 #cam .camThumbs button{flex:none;width:48px;height:62px;border-radius:8px;border:2px solid #fff;background:#333 center/cover;padding:0;position:relative}
@@ -4942,8 +4949,8 @@ function pdfLib() {
   return PDFJS;
 }
 async function pdfOpen(blob) { const lib = await pdfLib(); return lib.getDocument({data: new Uint8Array(await blob.arrayBuffer())}).promise; }
-async function pdfPageImg(pdf, i, w = 1500) {
-  const p = await pdf.getPage(i), v0 = p.getViewport({scale: 1}), v = p.getViewport({scale: Math.min(3, w / v0.width)});
+async function pdfPageImg(pdf, i, w = 1500, rot = 0) {
+  const p = await pdf.getPage(i), rotation = (p.rotate + rot) % 360, v0 = p.getViewport({scale: 1, rotation}), v = p.getViewport({scale: Math.min(3, w / v0.width), rotation});
   const c = document.createElement('canvas'); c.width = v.width; c.height = v.height;
   await p.render({canvasContext: c.getContext('2d'), viewport: v}).promise;
   return c;
@@ -5008,10 +5015,22 @@ async function attAdd(n, files) {
   if (added) toast(`${added} melléklet beolvasva. Nézd át a szöveget, aztán nyomd meg az „Átnéztem” gombot.`);
 }
 const attURL = new Map();
+/* az elforgatás csak egy szám a jegyzetben (a.rot): az eredeti kép nem romlik, és minden eszközre átmegy */
+async function attImg(a) {
+  const rot = a.rot || 0, key = a.id + ':' + rot;
+  if (attURL.has(key)) return attURL.get(key);
+  let b = await blGet(a.id); if (!b) return null;
+  if (rot) {
+    const bm = await createImageBitmap(b), sw = rot % 180 !== 0, c = document.createElement('canvas');
+    c.width = sw ? bm.height : bm.width; c.height = sw ? bm.width : bm.height;
+    const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(rot * Math.PI / 180); x.drawImage(bm, -bm.width / 2, -bm.height / 2);
+    b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92));
+  }
+  const u = URL.createObjectURL(b); attURL.set(key, u); return u;
+}
 async function attThumb(a, el) {
   if (a.k !== 'img') return;
-  let u = attURL.get(a.id);
-  if (!u) { const b = await blGet(a.id); if (!b) { el.classList.add('miss'); return; } u = URL.createObjectURL(b); attURL.set(a.id, u); }
+  const u = await attImg(a); if (!u) { el.classList.add('miss'); return; }
   el.style.backgroundImage = `url("${u}")`;
 }
 function renderAtt(n) {
@@ -5028,11 +5047,17 @@ async function attView(n, id) {
   let v = $('#attView');
   if (!v) { v = document.createElement('div'); v.id = 'attView'; document.body.append(v); }
   v.hidden = false; document.body.classList.add('attOpen');
-  v.innerHTML = `<div class="avBar"><button class="ghost" data-av="x">‹ Vissza</button><b>${esc(a.nm)}</b><span style="flex:1"></span><button class="ghost small" data-av="zoom">Nagyítás</button><button class="ghost small danger" data-av="del">Törlés</button></div><div class="avBody"><p class="muted" style="padding:20px">Betöltés…</p></div>`;
+  v.innerHTML = `<div class="avBar"><button class="ghost" data-av="x">‹ Vissza</button><b>${esc(a.nm)}</b><span style="flex:1"></span><button class="ghost small" data-av="rot" title="Elforgatás jobbra">↻ Forgatás</button><button class="ghost small" data-av="zoom">Nagyítás</button><button class="ghost small danger" data-av="del">Törlés</button></div><div class="avBody"><p class="muted" style="padding:20px">Betöltés…</p></div>`;
   v.onclick = async e => {
     const b = e.target.closest('[data-av]'); if (!b) return;
     if (b.dataset.av === 'x') { v.hidden = true; document.body.classList.remove('attOpen'); return; }
     if (b.dataset.av === 'zoom') return v.classList.toggle('zoom');
+    if (b.dataset.av === 'rot') {
+      const c = byId(t.id) || t, x = attsOf(c).find(y => y.id === id); if (!x) return;
+      a.rot = x.rot = ((x.rot || 0) + 90) % 360; c.mod = Date.now(); markItem(c.id); persist();
+      const im = v.querySelector('.avBody img'); if (im) { im.dataset.d = (+im.dataset.d || 0) + 90; im.style.transition = 'transform .2s'; im.style.transform = `rotate(${im.dataset.d}deg) scale(${im.dataset.d % 180 ? Math.min(1, im.width / im.height, im.height / im.width) : 1})`; }
+      show1(); return renderAtt(byId(ui.noteId) || c);
+    }
     if (b.dataset.av === 'del') {
       const r = await millySay('Törlöd ezt a mellékletet? A jegyzetbe kiolvasott szöveg megmarad.', {buttons: [['Törlés', 'y', 1], ['Mégse', 'x']]}); millyHide();
       if (!r || r.value !== 'y') return;
@@ -5041,46 +5066,119 @@ async function attView(n, id) {
       v.hidden = true; document.body.classList.remove('attOpen'); renderNote();
     }
   };
-  const body = v.querySelector('.avBody'), blob = await blGet(a.id);
-  if (!blob) { body.innerHTML = `<p class="muted" style="padding:20px">${a.k === 'pdf' ? 'Az eredeti PDF azon az eszközön van, ahol feltöltötted. A kiolvasott szövege itt is megvan a jegyzetben.' : 'A képet most nem tudtam letölteni. Ellenőrizd az internetet, és hogy be vagy-e jelentkezve.'}</p>`; return; }
-  if (a.k === 'img') { const u = attURL.get(a.id) || URL.createObjectURL(blob); attURL.set(a.id, u); body.innerHTML = `<img src="${u}" alt="">`; return; }
-  try {
-    const pdf = await pdfOpen(blob); body.innerHTML = '';
-    for (let i = 1; i <= pdf.numPages && !v.hidden; i++) { const c = await pdfPageImg(pdf, i, Math.min(1600, innerWidth * (devicePixelRatio || 1))); c.className = 'avPg'; body.append(c); }
-  } catch (e) { body.innerHTML = `<p class="muted" style="padding:20px">A PDF-et most nem tudom megjeleníteni (${esc(e.message)}). A szövege megvan a jegyzetben.</p>`; }
+  const body = v.querySelector('.avBody');
+  let run = 0;
+  const show1 = async () => {
+    const me = ++run, off = () => me !== run || v.hidden || !body.isConnected, blob = await blGet(a.id);
+    if (off()) return;
+    if (!blob) { body.innerHTML = `<p class="muted" style="padding:20px">${a.k === 'pdf' ? 'Az eredeti PDF azon az eszközön van, ahol feltöltötted. A kiolvasott szövege itt is megvan a jegyzetben.' : 'A képet most nem tudtam letölteni. Ellenőrizd az internetet, és hogy be vagy-e jelentkezve.'}</p>`; return; }
+    if (a.k === 'img') { const u = await attImg(a); if (!off()) body.innerHTML = `<img src="${u}" alt="">`; return; }
+    try {
+      const pdf = await pdfOpen(blob); if (off()) return; body.innerHTML = '';
+      for (let i = 1; i <= pdf.numPages; i++) { const c = await pdfPageImg(pdf, i, Math.min(1600, innerWidth * (devicePixelRatio || 1)), a.rot || 0); if (off()) return; c.className = 'avPg'; body.append(c); }
+    } catch (e) { if (!off()) body.innerHTML = `<p class="muted" style="padding:20px">A PDF-et most nem tudom megjeleníteni (${esc(e.message)}). A szövege megvan a jegyzetben.</p>`; }
+  };
+  show1();
 }
-/* ===== Kamera az appon belül: több oldal egymás után ===== */
+/* ===== Kamera az appon belül: több oldal egymás után =====
+   Több hátlapi kamera esetén azt választjuk, amelyik tud automatikusan élesíteni (a fő kamera, nem a nagylátószögű). */
+const CAM_KEY = 'memo-cam';
+function camPick(multi) { /* a telefon saját kameraappja vagy fájlválasztó */
+  return new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.capture = 'environment'; i.multiple = !!multi; i.onchange = () => ok([...i.files]); i.oncancel = () => ok([]); i.click(); });
+}
+const camCaps = tr => { try { return tr.getCapabilities ? tr.getCapabilities() : {}; } catch (e) { return {}; } };
+const camAF = tr => (camCaps(tr).focusMode || []).includes('continuous');
+const camGet = id => navigator.mediaDevices.getUserMedia({video: {...(id ? {deviceId: {exact: id}} : {facingMode: {ideal: 'environment'}}), width: {ideal: 2560}, height: {ideal: 1920}}, audio: false});
+const camStop = s => s && s.getTracks().forEach(t => t.stop());
+async function camBacks() {
+  const all = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+  const back = all.filter(d => /back|rear|environment|hátsó|hátlap/i.test(d.label));
+  const num = d => +((d.label.match(/camera2?\s*(\d+)/i) || [])[1] || 99);
+  return (back.length ? back : all).sort((a, b) => num(a) - num(b)); /* Androidon a 0-s a fő kamera */
+}
+/* → {stream, list, ix}: a legutóbb kézzel választott, különben az első automata élességű hátlapi kamera */
+async function camBest() {
+  let stream = await camGet(); /* az első hívás kéri az engedélyt, a kameranevek csak utána látszanak */
+  let list = []; try { list = await camBacks(); } catch (e) {}
+  const idOf = s => (s.getVideoTracks()[0].getSettings() || {}).deviceId;
+  const at = () => Math.max(0, list.findIndex(d => d.deviceId === idOf(stream)));
+  if (list.length < 2) return {stream, list, ix: 0};
+  const sv = lsGet(CAM_KEY, ''), saved = list.find(d => d.deviceId === sv);
+  const order = saved ? [saved] : list, first = order[0].deviceId;
+  for (const d of order) {
+    if (idOf(stream) !== d.deviceId) { camStop(stream); try { stream = await camGet(d.deviceId); } catch (e) { stream = null; } }
+    if (stream && (saved || camAF(stream.getVideoTracks()[0]))) return {stream, list, ix: at()};
+    if (!stream) stream = await camGet();
+  }
+  /* egyik sem jelzi az automata élességet: a fő kamera marad */
+  if (idOf(stream) !== first) { camStop(stream); try { stream = await camGet(first); } catch (e) { stream = await camGet(); } }
+  return {stream, list, ix: at()};
+}
 function camOpen() {
   return new Promise(async done => {
-    const fallback = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.capture = 'environment'; i.multiple = true; i.onchange = () => done([...i.files]); i.click(); };
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fallback();
-    let stream;
-    try { stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1440}}, audio: false}); }
-    catch (e) { toast(e.name === 'NotAllowedError' ? 'A kamerát nem engedélyezted. A beállításokban engedélyezheted.' : 'A kamera nem indult el'); return e.name === 'NotAllowedError' ? done([]) : fallback(); }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return done(await camPick(true));
+    let C;
+    try { C = await camBest(); }
+    catch (e) { const no = e.name === 'NotAllowedError'; toast(no ? 'A kamerát nem engedélyezted. A telefon beállításaiban engedélyezheted.' : 'A kamera nem indult el'); return done(no ? [] : await camPick(true)); }
     const el = document.createElement('div'); el.id = 'cam';
-    el.innerHTML = `<video playsinline autoplay muted></video><div class="camTop"><button class="ghost" data-c="x">✕ Mégse</button><span class="camHint">Tartsd egyenesen az oldalt, jó fényben</span></div><div class="camFlash"></div><div class="camBar"><div class="camThumbs"></div><button class="camShot" data-c="shot" aria-label="Fotó"></button><button class="primary" data-c="ok" disabled>Kész</button></div>`;
+    el.innerHTML = `<video playsinline autoplay muted></video><i class="camRing" hidden></i><div class="camTop"><button class="ghost" data-c="x">✕ Mégse</button><span class="camHint">Koppints a szövegre az élesítéshez</span></div><div class="camFlash"></div><div class="camOpt"><button data-c="sw" hidden>Másik kamera</button><button data-c="own"${coarse ? '' : ' hidden'}>Telefon kamerája</button></div><div class="camBar"><div class="camThumbs"></div><button class="camShot" data-c="shot" aria-label="Fotó"></button><button class="primary" data-c="ok" disabled>Kész</button></div>`;
     document.body.append(el); document.body.classList.add('camOpen');
-    const vid = el.querySelector('video'); vid.srcObject = stream;
-    const shots = [];
-    const close = r => { stream.getTracks().forEach(t => t.stop()); el.remove(); document.body.classList.remove('camOpen'); done(r); };
-    el.onclick = e => {
-      const b = e.target.closest('[data-c]'); if (!b) return;
-      if (b.dataset.c === 'x') return close([]);
-      if (b.dataset.c === 'ok') return close(shots.map((s, i) => new File([s], `Fotó ${i + 1}.jpg`, {type: 'image/jpeg'})));
-      if (b.dataset.c === 'del') { shots.splice(+b.dataset.i, 1); return draw(); }
-      if (b.dataset.c === 'shot') {
-        if (!vid.videoWidth) return;
-        const c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight;
-        c.getContext('2d').drawImage(vid, 0, 0);
-        c.toBlob(bl => { shots.push(bl); draw(); }, 'image/jpeg', .9);
-        const fl = el.querySelector('.camFlash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
-        sfx && sfx('tick');
+    const vid = el.querySelector('video'), shots = [];
+    let busy = false, closed = false, fT = 0;
+    const track = () => C.stream && C.stream.getVideoTracks()[0];
+    const cont = () => { const t = track(); if (t && camAF(t)) t.applyConstraints({advanced: [{focusMode: 'continuous'}]}).catch(() => {}); };
+    const attach = () => { vid.srcObject = C.stream; cont(); const b = el.querySelector('[data-c="sw"]'); b.hidden = C.list.length < 2; b.textContent = `Másik kamera (${C.ix + 1}/${C.list.length})`; };
+    const restart = async id => { camStop(C.stream); C.stream = null; try { C.stream = await camGet(id); } catch (e) { try { C.stream = await camGet(); } catch (er) { toast('A kamera nem indult újra'); } } if (closed) return camStop(C.stream); if (C.stream) attach(); };
+    const curId = () => (C.list[C.ix] || {}).deviceId;
+    const close = r => { if (closed) return; closed = true; clearTimeout(fT); camStop(C.stream); el.remove(); document.body.classList.remove('camOpen'); done(r); };
+    el.camClose = () => close([]);
+    /* koppintásra élesítés az adott pontra */
+    const focusAt = e => {
+      const r = vid.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, ring = el.querySelector('.camRing');
+      ring.style.left = x + 'px'; ring.style.top = y + 'px'; ring.hidden = false; ring.style.animation = 'none'; void ring.offsetWidth; ring.style.animation = '';
+      const t = track(); if (!t || !vid.videoWidth) return;
+      const k = camCaps(t), fm = k.focusMode || [];
+      if (!fm.includes('single-shot')) return cont();
+      const sc = Math.max(r.width / vid.videoWidth, r.height / vid.videoHeight); /* object-fit: cover */
+      const px = clamp((x + (vid.videoWidth * sc - r.width) / 2) / (vid.videoWidth * sc), 0, 1), py = clamp((y + (vid.videoHeight * sc - r.height) / 2) / (vid.videoHeight * sc), 0, 1);
+      t.applyConstraints({advanced: [{focusMode: 'single-shot', pointsOfInterest: [{x: px, y: py}]}]}).catch(() => t.applyConstraints({advanced: [{focusMode: 'single-shot'}]}).catch(() => {}));
+      clearTimeout(fT); fT = setTimeout(cont, 4000);
+    };
+    /* teljes felbontású fotó; ha az eszköz nem tudja, az élőkép kockája */
+    const grab = async () => {
+      if (window.ImageCapture) {
+        try { const b = await Promise.race([new ImageCapture(track()).takePhoto(), new Promise((_, no) => setTimeout(() => no(new Error('lassú')), 5000))]); if (b && b.size > 20000) { (await createImageBitmap(b)).close(); return b; } } catch (e) {}
       }
+      if (!vid.videoWidth) return null;
+      const c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight;
+      c.getContext('2d').drawImage(vid, 0, 0);
+      return new Promise(ok => c.toBlob(ok, 'image/jpeg', .92));
     };
     const draw = () => {
-      el.querySelector('.camThumbs').innerHTML = shots.map((s, i) => `<button data-c="del" data-i="${i}" title="Törlés" style="background-image:url(${URL.createObjectURL(s)})"><i>✕</i></button>`).join('');
-      const ok = el.querySelector('[data-c="ok"]'); ok.disabled = !shots.length; ok.textContent = shots.length ? `Kész (${shots.length})` : 'Kész';
+      el.querySelector('.camThumbs').innerHTML = shots.map((s, i) => `<button data-c="del" data-i="${i}" title="Törlés" style="background-image:url(${s.u})"><i>✕</i></button>`).join('');
+      const ok = el.querySelector('[data-c="ok"]'); ok.disabled = busy || !shots.length; ok.textContent = shots.length ? `Kész (${shots.length})` : 'Kész';
+      el.querySelector('.camShot').disabled = busy;
     };
+    const add = b => shots.push({b, u: URL.createObjectURL(b)});
+    el.onclick = async e => {
+      const b = e.target.closest('[data-c]');
+      if (!b) { if (e.target === vid) focusAt(e); return; }
+      const k = b.dataset.c;
+      if (k === 'x') return close([]);
+      if (busy) return;
+      if (k === 'ok') return close(shots.map((s, i) => new File([s.b], `Fotó ${i + 1}.jpg`, {type: s.b.type || 'image/jpeg'})));
+      if (k === 'del') { shots.splice(+b.dataset.i, 1); return draw(); }
+      busy = true; draw();
+      try {
+        if (k === 'sw') { C.ix = (C.ix + 1) % C.list.length; lsSet(CAM_KEY, curId()); await restart(curId()); }
+        if (k === 'own') { const p = camPick(false); camStop(C.stream); C.stream = null; (await p).forEach(add); await restart(curId()); }
+        if (k === 'shot' && track()) {
+          const fl = el.querySelector('.camFlash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); sfx('tick');
+          const s = await grab(); if (s) add(s); else toast('Ez a fotó nem sikerült, próbáld újra');
+        }
+      } finally { busy = false; if (!closed) draw(); }
+    };
+    attach(); draw();
   });
 }
 /* ===== A tanulási létra csak átnézett jegyzeten indul ===== */
@@ -6327,7 +6425,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.12.22 10:00';
+const APP_V = '2026.12.22 10:19';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
@@ -6351,6 +6449,12 @@ window.memoMillOpenReview = () => { if (ls) closeLearn(); startReview(null); };
 /* Android Vissza gomb: true, ha az app kezelte */
 window.memoMillBack = () => {
   if (!$('#cmdk').hidden) { ckClose(); return true; }
+  /* a legfelső ablak záródik be: kamera, Milly buborékja, képnéző, tananyag-ablakok, tanító chat */
+  const cam = $('#cam'); if (cam) { cam.camClose(); return true; }
+  if ($('#mStage') && !$('#mStage').hidden) { if (MS.res) msDone(null); else millyHide(); return true; }
+  const av = $('#attView'); if (av && !av.hidden) { av.querySelector('[data-av="x"]').click(); return true; }
+  const xd = document.querySelector('dialog.impDlg[open],dialog.tocDlg[open]'); if (xd) { const x = xd.querySelector('[data-k="x"]'); if (x) x.click(); return true; }
+  if ($('#tut') && !$('#tut').hidden) { tutClose(); return true; }
   const d = $('#dlg');
   if (d.open) { d.dispatchEvent(new Event('cancel', {cancelable: true})); return true; }
   if (ls) { closeLearn(); return true; }

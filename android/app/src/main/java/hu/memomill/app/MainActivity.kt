@@ -28,6 +28,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
+import androidx.core.content.FileProvider
 import androidx.webkit.WebViewAssetLoader
 import java.io.File
 
@@ -38,6 +39,7 @@ class MainActivity : Activity() {
     private var tts: TextToSpeech? = null
     private var ttsReady = false
     private var camReq: PermissionRequest? = null
+    private var photoUri: Uri? = null
 
     companion object {
         const val BASE = "https://appassets.androidplatform.net/assets/www/index.html"
@@ -45,6 +47,7 @@ class MainActivity : Activity() {
         const val DICTATE = 42
         const val MIC = 43
         const val CAM = 44
+        const val PHOTO = 45
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -93,6 +96,7 @@ class MainActivity : Activity() {
             override fun onShowFileChooser(view: WebView, cb: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
                 fileCb?.onReceiveValue(null)
                 fileCb = cb
+                if (params.isCaptureEnabled && takePhoto()) return true
                 return try {
                     @Suppress("DEPRECATION")
                     startActivityForResult(params.createIntent(), PICK)
@@ -116,12 +120,33 @@ class MainActivity : Activity() {
         }
     }
 
+    /* „Telefon kamerája”: a gyári kameraapp készíti a képet, az app saját gyorsítótárába */
+    private fun takePhoto(): Boolean = try {
+        val dir = File(cacheDir, "photos").apply { mkdirs() }
+        dir.listFiles()?.forEach { if (System.currentTimeMillis() - it.lastModified() > 86_400_000L) it.delete() }
+        val u = FileProvider.getUriForFile(this, "$packageName.photos", File(dir, "foto_${System.currentTimeMillis()}.jpg"))
+        val i = Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, u)
+            .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        i.clipData = android.content.ClipData.newRawUri("", u)
+        @Suppress("DEPRECATION")
+        startActivityForResult(i, PHOTO)
+        photoUri = u
+        true
+    } catch (_: Exception) {
+        false
+    }
+
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == PICK) {
             fileCb?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultCode, data))
+            fileCb = null
+        }
+        if (requestCode == PHOTO) {
+            val u = photoUri; photoUri = null
+            fileCb?.onReceiveValue(if (resultCode == RESULT_OK && u != null) arrayOf(u) else null)
             fileCb = null
         }
         if (requestCode == DICTATE) {
