@@ -1192,6 +1192,40 @@ body.tutOpen{overflow:hidden}
 .impPick{display:flex;flex-direction:column;gap:8px;margin:12px 0}.impPick[hidden]{display:none}.impPick button{padding:14px;font-size:16px}
 .impDlg textarea{width:100%}.impFoto{display:flex;align-items:center;gap:10px;margin:10px 0}.impFoto[hidden],.impLab[hidden],.impTxt[hidden]{display:none}
 .impProg{min-height:18px;margin-top:6px}
+
+/* Mellékletek, nézegető, kamera */
+#attStrip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#attStrip[hidden]{display:none}
+.attT{width:76px;height:76px;padding:0;border-radius:12px;background:var(--panel2) center/cover no-repeat;border:1px solid var(--line2);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;flex:none}
+.attT .attNm{font-size:10px;line-height:1.2;padding:3px 5px;background:rgba(0,0,0,.55);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.attT.pdf{background:linear-gradient(160deg,rgba(244,63,94,.25),rgba(244,63,94,.08))}
+.attT .attPdf{flex:1;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fb7185}
+.attT.miss{background-image:none!important}
+.attAdd{height:40px;border-radius:12px;padding:0 12px;font-size:14px}
+#attSt{flex-basis:100%}#attSt:empty{display:none}
+#attView[hidden]{display:none}
+#attView{position:fixed;inset:0;z-index:105;background:var(--bg);display:flex;flex-direction:column}
+#attView .avBar{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+#attView .avBar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#attView .avBody{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;-webkit-overflow-scrolling:touch}
+#attView .avBody img,#attView .avPg{max-width:100%;height:auto;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.3);background:#fff}
+#attView.zoom .avBody{align-items:flex-start}#attView.zoom .avBody img,#attView.zoom .avPg{max-width:none;width:220%}
+body.attOpen,body.camOpen{overflow:hidden}
+#cam{position:fixed;inset:0;z-index:200;background:#000;color:#fff}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam .camTop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px;padding-top:max(12px,env(safe-area-inset-top));background:linear-gradient(rgba(0,0,0,.6),transparent)}
+#cam .camTop button{color:#fff;border-color:rgba(255,255,255,.4)}
+#cam .camHint{font-size:13px;opacity:.85}
+#cam .camBar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75))}
+#cam .camThumbs{flex:1;display:flex;gap:6px;overflow-x:auto;min-width:0}
+#cam .camThumbs button{flex:none;width:48px;height:62px;border-radius:8px;border:2px solid #fff;background:#333 center/cover;padding:0;position:relative}
+#cam .camThumbs i{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#e11d48;font-style:normal;font-size:11px;display:grid;place-items:center}
+#cam .camShot{flex:none;width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.45);background-clip:padding-box;padding:0}
+#cam .camShot:active{transform:scale(.92)}
+#cam .camBar .primary{flex:none;min-width:96px}
+#cam .camFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#cam .camFlash.go{animation:camFl .35s ease}
+@keyframes camFl{0%{opacity:.8}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -1366,6 +1400,7 @@ body.tutOpen{overflow:hidden}
           <button class="tex" id="dbMilly">Kikérdezés</button>
           <button class="primary" id="dbLearn"><svg class="ico"><use href="#i-play"/></svg> Tanulás folytatása</button>
         </div>
+        <div id="attStrip" hidden></div><input type="file" id="attFile" accept="image/*,application/pdf" multiple hidden>
         <div id="revBan" hidden><span><b>Átnézendő.</b> <span id="revTx"></span></span><button class="primary small" id="revOk">Átnéztem</button></div>
         <div id="blkStrip" class="card" hidden></div>
         <details id="noteMore"><summary><svg class="ico"><use href="#i-more"/></svg>Dokumentum beállításai és műveletek<svg class="ico chev"><use href="#i-chev"/></svg></summary>
@@ -2250,6 +2285,7 @@ async function onAuth(user) {
     } catch (e) {}
     localStorage.setItem(mig, '1');
   }
+  setTimeout(blFlush, 3000);
   unsub = d.onValue(d.ref(rtdb, base()), snap => {
     applyingRemote = true;
     const changed = mergeRemote(snap.val(), firstSnap);
@@ -2849,7 +2885,7 @@ function renderNote() {
   $('#nPrio').value = n.prio;
   renderMode(n);
   renderDocBar(n);
-  { const t = topDoc(n) || n; $('#revBan').hidden = !t.rev; $('#revTx').textContent = t.rev === 'foto' ? 'Milly fényképről olvasta ki, lehetnek benne olvasási hibák. Vesd össze a könyvvel.' : 'Bemásolt szövegből készült, nézd át a tagolást.'; }
+  { const t = topDoc(n) || n; $('#revBan').hidden = !t.rev; $('#revTx').textContent = t.rev === 'foto' ? `Milly képről olvasta ki, lehetnek benne olvasási hibák. Vesd össze az eredetivel${attsOf(t).length ? ' (a mellékletre koppintva megnyílik)' : ''}. Amíg nem nézted át, a tanulási létra nem indul.` : 'Bemásolt szövegből készült, nézd át a tagolást. Amíg nem nézted át, a tanulási létra nem indul.'; renderAtt(n); }
   requestAnimationFrame(edSync);
   $('#chatPanel').hidden = !chatOpen; document.body.classList.toggle('mOpen', chatOpen);
   if (chatOpen) renderChat();
@@ -3267,6 +3303,7 @@ function shakeEl(el, msg) { if (el) { el.classList.remove('shake'); void el.offs
 function startLearn(noteId, step, mode = 'learn') {
   const n = byId(noteId);
   if (!n) return;
+  if (mode !== 'rev' && LV[step] && LV[step].g !== 'feyn' && (topDoc(n) || n).rev) { revGate(n); return; }
   if (mode !== 'rev') { if (!LV[step]) return; if (LV[step].g !== 'type') return startGame(n, step, mode); }
   const lvl = mode === 'rev' ? NL : step;
   step = mode === 'rev' ? 7 : LV[step].d === 1 ? 6 : 7;
@@ -4547,7 +4584,7 @@ function tutEl() {
   el.innerHTML = `<div class="tHead"><button class="ghost tBk" id="tX" aria-label="Bezárás">‹</button><span class="mAv"></span><div class="tTt"><b>Tanulj Millyvel</b><div class="muted small" id="tScope"></div></div><button class="ghost small" id="tTocB">Tartalom</button><button class="ghost small" id="tPickB">Másik anyag</button></div>
   <div id="tMain"><div id="tLog"></div><div id="tSide" hidden></div></div>
   <div id="tAttRow"></div>
-  <form id="tForm"><button type="button" class="ghost tClip" id="tClip" title="Kép vagy dokumentum csatolása">📎</button><textarea id="tIn" rows="1" placeholder="Kérdezz Millytől…" autocomplete="off"></textarea><button type="button" class="mic" id="tMic" title="Diktálás"><svg class="ico"><use href="#i-mic"/></svg></button><button class="primary" type="submit">Küldés</button></form>
+  <form id="tForm"><button type="button" class="ghost tClip" id="tClip" title="Kép vagy dokumentum csatolása">📎</button><button type="button" class="ghost tClip" id="tCam" title="Fotózás">📷</button><textarea id="tIn" rows="1" placeholder="Kérdezz Millytől…" autocomplete="off"></textarea><button type="button" class="mic" id="tMic" title="Diktálás"><svg class="ico"><use href="#i-mic"/></svg></button><button class="primary" type="submit">Küldés</button></form>
   <input type="file" id="tFile" multiple accept="image/*,application/pdf,.txt,.md,text/plain" hidden>`;
   document.body.append(el);
   const av = el.querySelector('.mAv'), svg = document.querySelector('#milly .mLogo svg');
@@ -4560,6 +4597,7 @@ function tutEl() {
   $('#tIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !coarse) { e.preventDefault(); $('#tForm').requestSubmit(); } });
   $('#tMic').onclick = () => dictate($('#tMic'), t => { const ta = $('#tIn'); ta.value = (ta.value ? ta.value.replace(/\s*$/, ' ') : '') + t; tutGrow(); ta.focus(); });
   $('#tClip').onclick = () => { if (TUT.ses) $('#tFile').click(); };
+  $('#tCam').onclick = async () => { if (!TUT.ses) return; const fs = await camOpen(); if (fs.length) tutAttach(fs); };
   $('#tFile').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) tutAttach(fs); };
   el.addEventListener('click', e => {
     const ch = e.target.closest('[data-tc]'); if (ch) return tutChip(ch.dataset.tc);
@@ -4789,8 +4827,8 @@ function impOpen() {
   const cur = ui.view === 'files' && ui.cur ? byId(ui.cur) : null;
   const d = document.createElement('dialog'); d.className = 'impDlg';
   d.innerHTML = `<h3>Tananyag beolvasása</h3><p class="muted small">Fényképezd le a könyv oldalait (a tartalomjegyzéket is, ha van), vagy másold be a szöveget (online könyv, kidolgozott tételsor). Milly fejezetenként jegyzetet készít, a könyv sorrendjében. A fényképről olvasott jegyzetek „Átnézendő” jelölést kapnak.</p>
-  <div class="impPick"><button class="primary" data-k="foto">📷 Fotók a könyvből</button><button data-k="text">📋 Szöveg beillesztése</button></div>
-  <div class="impFoto" hidden><div class="muted small" id="impFn"></div><button class="ghost small" data-k="more">+ Még oldalak</button></div>
+  <div class="impPick"><button class="primary" data-k="cam">📷 Fotózás most</button><button data-k="foto">🖼️ Fotók kiválasztása</button><button data-k="text">📋 Szöveg beillesztése</button></div>
+  <div class="impFoto" hidden><div class="muted small" id="impFn"></div><button class="ghost small" data-k="cam">+ Fotózás</button><button class="ghost small" data-k="more">+ Képek</button></div>
   <textarea class="impTxt" rows="9" placeholder="Ide másold be a tananyagot. A fejezetcímeket a # jelből vagy a számozásból (1., I., 1. §, 1. tétel) ismerem fel." hidden></textarea>
   <label class="impLab">Hova kerüljön?<select class="impWhere"><option value="new">Új tananyag (új mappa)</option>${cur ? `<option value="cur">Ebbe a mappába: ${esc(cur.name)}</option>` : ''}</select></label>
   <label class="impLab impNmL">A tananyag neve<input class="impNm" type="text" value="${esc(cur ? '' : '')}" placeholder="Pl. Büntetőjog – Általános rész"></label>
@@ -4812,6 +4850,7 @@ function impOpen() {
     const b = e.target.closest('[data-k]'); if (!b || busy) return;
     const k = b.dataset.k;
     if (k === 'x') { d.close(); return d.remove(); }
+    if (k === 'cam') { kind = 'foto'; q('.impPick').hidden = true; d.close(); const fs = await camOpen(); d.showModal(); files.push(...fs); return upd(); }
     if (k === 'foto' || k === 'more') { kind = 'foto'; q('.impPick').hidden = true; upd(); return q('.impFile').click(); }
     if (k === 'text') { kind = 'text'; q('.impPick').hidden = true; upd(); return q('.impTxt').focus(); }
     if (k !== 'go') return;
@@ -4849,6 +4888,209 @@ function impOpen() {
     millyHide();
     if (r && r.value === 'go') tutOpen(f.id, 'new');
   };
+}
+
+/* ===== Mellékletek: kép és PDF a jegyzetben; Milly kiolvassa a szövegét a jegyzetbe (Átnézendő) =====
+   A kiolvasott szöveg a jegyzettel szinkronizálódik. A kép tömörítve a felhőbe is felkerül (users/<uid>/memoblobs),
+   a PDF eredetije csak azon az eszközön marad, ahol feltöltötték (IndexedDB). */
+const BLB = {db: null};
+function blDb() {
+  if (BLB.db) return BLB.db;
+  BLB.db = new Promise((ok, no) => { try { const r = indexedDB.open('memomill-blobs', 1); r.onupgradeneeded = () => r.result.createObjectStore('b'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } });
+  return BLB.db;
+}
+async function blPut(id, blob) { try { const d = await blDb(); await new Promise((ok, no) => { const t = d.transaction('b', 'readwrite'); t.objectStore('b').put(blob, id); t.oncomplete = ok; t.onerror = () => no(t.error); }); } catch (e) {} }
+async function blLocal(id) { try { const d = await blDb(); return await new Promise(ok => { const q = d.transaction('b').objectStore('b').get(id); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); } catch (e) { return null; } }
+const b64Blob = (b64, type) => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Blob([u], {type}); };
+const blobB64 = b => fileB64(b);
+const BLUP = 'memo-blup';
+async function blUpload(id) {
+  const pend = new Set(JSON.parse(localStorage.getItem(BLUP) || '[]')); pend.add(id);
+  localStorage.setItem(BLUP, JSON.stringify([...pend]));
+  return blFlush();
+}
+async function blFlush() {
+  if (!dbMod || !rtdb || !authUid) return;
+  const pend = JSON.parse(localStorage.getItem(BLUP) || '[]'), left = [];
+  for (const id of pend) {
+    try { const b = await blLocal(id); if (b) await dbMod.set(dbMod.ref(rtdb, 'users/' + authUid + '/memoblobs/' + id), {t: b.type, d: await blobB64(b)}); }
+    catch (e) { left.push(id); }
+  }
+  localStorage.setItem(BLUP, JSON.stringify(left));
+}
+async function blGet(id) {
+  const l = await blLocal(id); if (l) return l;
+  if (!dbMod || !rtdb || !authUid) return null;
+  try { const s = await dbMod.get(dbMod.ref(rtdb, 'users/' + authUid + '/memoblobs/' + id)); if (!s.exists()) return null; const v = s.val(), b = b64Blob(v.d, v.t || 'image/jpeg'); blPut(id, b); return b; } catch (e) { return null; }
+}
+async function imgBlob(f, max = 1600, q = .85) {
+  const bm = await createImageBitmap(f), sc = Math.min(1, max / Math.max(bm.width, bm.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bm.width * sc); c.height = Math.round(bm.height * sc);
+  c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+  return await new Promise(ok => c.toBlob(ok, 'image/jpeg', q));
+}
+/* pdf.js igény szerint: szövegréteg oldalanként; ahol nincs szöveg (szkennelt oldal), azt képként Milly olvassa ki */
+let PDFJS = null;
+function pdfLib() {
+  if (PDFJS) return PDFJS;
+  PDFJS = new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => { try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(window.pdfjsLib); } catch (e) { no(e); } };
+    s.onerror = () => { PDFJS = null; no(new Error('A PDF-olvasó nem töltődött be (nincs internet?)')); };
+    document.head.append(s);
+  });
+  return PDFJS;
+}
+async function pdfOpen(blob) { const lib = await pdfLib(); return lib.getDocument({data: new Uint8Array(await blob.arrayBuffer())}).promise; }
+async function pdfPageImg(pdf, i, w = 1500) {
+  const p = await pdf.getPage(i), v0 = p.getViewport({scale: 1}), v = p.getViewport({scale: Math.min(3, w / v0.width)});
+  const c = document.createElement('canvas'); c.width = v.width; c.height = v.height;
+  await p.render({canvasContext: c.getContext('2d'), viewport: v}).promise;
+  return c;
+}
+async function readPdf(blob, prog) {
+  try {
+    const pdf = await pdfOpen(blob), out = [];
+    for (let i = 1; i <= pdf.numPages; i++) {
+      prog && prog(`${i}/${pdf.numPages}. oldal`);
+      const tc = await (await pdf.getPage(i)).getTextContent();
+      let t = ''; tc.items.forEach(it => { t += it.str + (it.hasEOL ? '\n' : ' '); });
+      t = t.replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ').trim();
+      if (t.replace(/\s/g, '').length < 40) {
+        const c = await pdfPageImg(pdf, i), b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85));
+        t = String(await aiRead(new File([b], 'p.jpg', {type: 'image/jpeg'}), OCR_ATT)).trim();
+      }
+      out.push(t);
+    }
+    return {text: out.filter(Boolean).join('\n\n'), pages: pdf.numPages};
+  } catch (e) {
+    /* tartalék: az egész PDF-et Milly olvassa ki */
+    prog && prog('Milly olvassa');
+    const t = await claude({system: 'Pontos szövegfelismerő vagy. Csak a kért kimenetet adod vissza, semmi mást.', maxTokens: 16000, messages: [{role: 'user', content: [{type: 'document', source: {type: 'base64', media_type: 'application/pdf', data: await fileB64(blob)}}, {type: 'text', text: OCR_ATT}]}]});
+    return {text: String(t).trim(), pages: 0};
+  }
+}
+const attsOf = n => arr(n && n.att);
+let attBusy = false;
+async function attAdd(n, files) {
+  if (!n || !files.length) return;
+  n = topDoc(n) || n;
+  if (attBusy) return toast('Még az előzőt olvasom, egy pillanat');
+  if (!localStorage.getItem(API_KEY)) return needKey();
+  attBusy = true;
+  const st = m => { const e = $('#attSt'); if (e) e.textContent = m; };
+  let added = 0;
+  for (let k = 0; k < files.length; k++) {
+    const f = files[k], pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '');
+    const img = !pdf && (/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name || ''));
+    if (!pdf && !img) { toast(`${f.name}: csak kép vagy PDF lehet`); continue; }
+    const id = uid(), cnt = attsOf(n).length + 1, nm = (f.name && !/^(image|photo|img|p)\.\w+$/i.test(f.name) ? f.name.replace(/\.[^.]+$/, '') : (pdf ? 'PDF ' : 'Fotó ') + cnt).slice(0, 60);
+    st(`Milly olvassa: ${nm}${files.length > 1 ? ` (${k + 1}/${files.length})` : ''}…`);
+    try {
+      let text = '', pages = 0, blob;
+      if (img) {
+        blob = await imgBlob(f); await blPut(id, blob); blUpload(id);
+        text = String(await aiRead(new File([blob], 'kep.jpg', {type: 'image/jpeg'}), OCR_ATT)).trim();
+      } else {
+        blob = f; await blPut(id, blob);
+        const r = await readPdf(blob, p => st(`Milly olvassa: ${nm} · ${p}…`)); text = r.text; pages = r.pages;
+      }
+      const a = {id, nm, k: pdf ? 'pdf' : 'img', at: Date.now(), ...(pdf ? {dev: DEVICE, pg: pages} : {})};
+      const cur = byId(n.id) || n;
+      cur.att = [...attsOf(cur), a];
+      if (text) cur.text = (cur.text.trim() ? cur.text.replace(/\s*$/, '\n\n') : '') + text;
+      cur.rev = 'foto'; cur.mod = Date.now(); markItem(cur.id); syncBlocks && syncBlocks(cur); persist();
+      added++;
+    } catch (e) { toast(`${f.name || 'Fájl'}: ${e.message}`); }
+  }
+  attBusy = false; st('');
+  if (ui.noteId && (topDoc(byId(ui.noteId)) || {}).id === n.id) renderNote();
+  if (added) toast(`${added} melléklet beolvasva. Nézd át a szöveget, aztán nyomd meg az „Átnéztem” gombot.`);
+}
+const attURL = new Map();
+async function attThumb(a, el) {
+  if (a.k !== 'img') return;
+  let u = attURL.get(a.id);
+  if (!u) { const b = await blGet(a.id); if (!b) { el.classList.add('miss'); return; } u = URL.createObjectURL(b); attURL.set(a.id, u); }
+  el.style.backgroundImage = `url("${u}")`;
+}
+function renderAtt(n) {
+  const t = topDoc(n) || n, box = $('#attStrip'); if (!box) return;
+  const L = attsOf(t);
+  box.hidden = !!n.blk;
+  box.innerHTML = L.map(a => `<button class="attT ${a.k}" data-att="${a.id}" title="${esc(a.nm)}">${a.k === 'pdf' ? `<span class="attPdf">PDF</span><span class="attNm">${esc(a.nm)}${a.pg ? ` · ${a.pg} o.` : ''}</span>` : `<span class="attNm">${esc(a.nm)}</span>`}</button>`).join('')
+    + `<button class="attAdd" id="attPick" title="Kép vagy PDF hozzáadása">📎 Melléklet</button><button class="attAdd" id="attCam" title="Fotózás a kamerával">📷 Kamera</button><span class="muted small" id="attSt">${attBusy ? 'Milly olvassa…' : ''}</span>`;
+  box.querySelectorAll('.attT.img').forEach(el => { const a = L.find(x => x.id === el.dataset.att); if (a) attThumb(a, el); });
+}
+/* nézegető: kép nagyban, PDF oldalanként; ha az eredeti nincs ezen az eszközön, megmondja */
+async function attView(n, id) {
+  const t = topDoc(n) || n, L = attsOf(t), a = L.find(x => x.id === id); if (!a) return;
+  let v = $('#attView');
+  if (!v) { v = document.createElement('div'); v.id = 'attView'; document.body.append(v); }
+  v.hidden = false; document.body.classList.add('attOpen');
+  v.innerHTML = `<div class="avBar"><button class="ghost" data-av="x">‹ Vissza</button><b>${esc(a.nm)}</b><span style="flex:1"></span><button class="ghost small" data-av="zoom">Nagyítás</button><button class="ghost small danger" data-av="del">Törlés</button></div><div class="avBody"><p class="muted" style="padding:20px">Betöltés…</p></div>`;
+  v.onclick = async e => {
+    const b = e.target.closest('[data-av]'); if (!b) return;
+    if (b.dataset.av === 'x') { v.hidden = true; document.body.classList.remove('attOpen'); return; }
+    if (b.dataset.av === 'zoom') return v.classList.toggle('zoom');
+    if (b.dataset.av === 'del') {
+      const r = await millySay('Törlöd ezt a mellékletet? A jegyzetbe kiolvasott szöveg megmarad.', {buttons: [['Törlés', 'y', 1], ['Mégse', 'x']]}); millyHide();
+      if (!r || r.value !== 'y') return;
+      t.att = attsOf(t).filter(x => x.id !== id); t.mod = Date.now(); markItem(t.id); persist();
+      try { if (dbMod && rtdb && authUid) dbMod.set(dbMod.ref(rtdb, 'users/' + authUid + '/memoblobs/' + id), null); } catch (er) {}
+      v.hidden = true; document.body.classList.remove('attOpen'); renderNote();
+    }
+  };
+  const body = v.querySelector('.avBody'), blob = await blGet(a.id);
+  if (!blob) { body.innerHTML = `<p class="muted" style="padding:20px">${a.k === 'pdf' ? 'Az eredeti PDF azon az eszközön van, ahol feltöltötted. A kiolvasott szövege itt is megvan a jegyzetben.' : 'A képet most nem tudtam letölteni. Ellenőrizd az internetet, és hogy be vagy-e jelentkezve.'}</p>`; return; }
+  if (a.k === 'img') { const u = attURL.get(a.id) || URL.createObjectURL(blob); attURL.set(a.id, u); body.innerHTML = `<img src="${u}" alt="">`; return; }
+  try {
+    const pdf = await pdfOpen(blob); body.innerHTML = '';
+    for (let i = 1; i <= pdf.numPages && !v.hidden; i++) { const c = await pdfPageImg(pdf, i, Math.min(1600, innerWidth * (devicePixelRatio || 1))); c.className = 'avPg'; body.append(c); }
+  } catch (e) { body.innerHTML = `<p class="muted" style="padding:20px">A PDF-et most nem tudom megjeleníteni (${esc(e.message)}). A szövege megvan a jegyzetben.</p>`; }
+}
+/* ===== Kamera az appon belül: több oldal egymás után ===== */
+function camOpen() {
+  return new Promise(async done => {
+    const fallback = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.capture = 'environment'; i.multiple = true; i.onchange = () => done([...i.files]); i.click(); };
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fallback();
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1440}}, audio: false}); }
+    catch (e) { toast(e.name === 'NotAllowedError' ? 'A kamerát nem engedélyezted. A beállításokban engedélyezheted.' : 'A kamera nem indult el'); return e.name === 'NotAllowedError' ? done([]) : fallback(); }
+    const el = document.createElement('div'); el.id = 'cam';
+    el.innerHTML = `<video playsinline autoplay muted></video><div class="camTop"><button class="ghost" data-c="x">✕ Mégse</button><span class="camHint">Tartsd egyenesen az oldalt, jó fényben</span></div><div class="camFlash"></div><div class="camBar"><div class="camThumbs"></div><button class="camShot" data-c="shot" aria-label="Fotó"></button><button class="primary" data-c="ok" disabled>Kész</button></div>`;
+    document.body.append(el); document.body.classList.add('camOpen');
+    const vid = el.querySelector('video'); vid.srcObject = stream;
+    const shots = [];
+    const close = r => { stream.getTracks().forEach(t => t.stop()); el.remove(); document.body.classList.remove('camOpen'); done(r); };
+    el.onclick = e => {
+      const b = e.target.closest('[data-c]'); if (!b) return;
+      if (b.dataset.c === 'x') return close([]);
+      if (b.dataset.c === 'ok') return close(shots.map((s, i) => new File([s], `Fotó ${i + 1}.jpg`, {type: 'image/jpeg'})));
+      if (b.dataset.c === 'del') { shots.splice(+b.dataset.i, 1); return draw(); }
+      if (b.dataset.c === 'shot') {
+        if (!vid.videoWidth) return;
+        const c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight;
+        c.getContext('2d').drawImage(vid, 0, 0);
+        c.toBlob(bl => { shots.push(bl); draw(); }, 'image/jpeg', .9);
+        const fl = el.querySelector('.camFlash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+        sfx && sfx('tick');
+      }
+    };
+    const draw = () => {
+      el.querySelector('.camThumbs').innerHTML = shots.map((s, i) => `<button data-c="del" data-i="${i}" title="Törlés" style="background-image:url(${URL.createObjectURL(s)})"><i>✕</i></button>`).join('');
+      const ok = el.querySelector('[data-c="ok"]'); ok.disabled = !shots.length; ok.textContent = shots.length ? `Kész (${shots.length})` : 'Kész';
+    };
+  });
+}
+/* ===== A tanulási létra csak átnézett jegyzeten indul ===== */
+async function revGate(n) {
+  const t = topDoc(n) || n;
+  if (!t || !t.rev) return false;
+  const r = await millySay(`Ezt még át kell nézni, mielőtt elkezded tanulni. ${t.rev === 'foto' ? 'Képről olvastam ki, lehet benne olvasási hiba.' : 'Bemásolt szövegből készült, nézd át a tagolását.'} Ha mindent rendben találtál, a jegyzet tetején nyomd meg az „Átnéztem” gombot.`, {mood: 'think', buttons: [['Átnézem most', 'r', 1], ['Mégse', 'x']]});
+  millyHide();
+  if (r && r.value === 'r') { if (ls) closeLearn(); openItem(t.id); }
+  return true;
 }
 
 /* ===== Próbadolgozat ===== */
@@ -6085,7 +6327,7 @@ document.addEventListener('contextmenu', e => {
 $('#noteMore').open = lsGet('memo-notemore', '0') === '1';
 $('#noteMore').addEventListener('toggle', () => lsSet('memo-notemore', $('#noteMore').open ? '1' : '0'));
 /* verzió: látszik az oldalsávban; a weben 10 percenként megnézi, van-e újabb, és felajánlja a frissítést */
-const APP_V = '2026.12.22 09:44';
+const APP_V = '2026.12.22 10:00';
 $('#appVer').textContent = 'Verzió: ' + APP_V;
 async function verCheck() {
   if (location.protocol !== 'https:' || /appassets/.test(location.host)) return;
@@ -6296,6 +6538,13 @@ $('#tutNew').onclick = () => tutPick();
 $('#impHome').onclick = () => impOpen();
 $('#tutRecent').onclick = e => { const b = e.target.closest('[data-hses]'); if (b) { const [id, sid] = b.dataset.hses.split('|'); tutOpen(id, sid); } };
 $('#dbTut').onclick = () => ui.noteId && tutStart(ui.noteId);
+$('#attStrip').onclick = async e => {
+  const n = byId(ui.noteId); if (!n) return;
+  const a = e.target.closest('[data-att]'); if (a) return attView(n, a.dataset.att);
+  if (e.target.closest('#attPick')) return $('#attFile').click();
+  if (e.target.closest('#attCam')) { const fs = await camOpen(); if (fs.length) attAdd(n, fs); }
+};
+$('#attFile').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; const n = byId(ui.noteId); if (n && fs.length) attAdd(n, fs); };
 $('#revOk').onclick = () => { const n = byId(ui.noteId), t = n && (topDoc(n) || n); if (!t) return; delete t.rev; t.rev = null; t.mod = Date.now(); markItem(t.id); persist(); renderNote(); toast('Átnézettnek jelölve'); };
 $('#dbExam').onclick = () => { const n = byId(ui.noteId), d = n && (n.exam ? n : n.blk && byId(n.blk)); if (d && d.exam && d.exam.ts > Date.now()) openPlan(d.exam.date); else $('#nExam').click(); };
 $('#dbLearn').onclick = () => $('#nLearn').click();

@@ -20,6 +20,7 @@ import android.speech.tts.TextToSpeech
 import org.json.JSONObject
 import java.util.Locale
 import android.webkit.JavascriptInterface
+import android.webkit.PermissionRequest
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -36,12 +37,14 @@ class MainActivity : Activity() {
     private var fileCb: ValueCallback<Array<Uri>>? = null
     private var tts: TextToSpeech? = null
     private var ttsReady = false
+    private var camReq: PermissionRequest? = null
 
     companion object {
         const val BASE = "https://appassets.androidplatform.net/assets/www/index.html"
         const val PICK = 41
         const val DICTATE = 42
         const val MIC = 43
+        const val CAM = 44
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -75,6 +78,18 @@ class MainActivity : Activity() {
             }
         }
         web.webChromeClient = object : WebChromeClient() {
+            /* az appon belüli kamera (getUserMedia): rendszerengedély, aztán a WebView-nak is megadjuk */
+            override fun onPermissionRequest(request: PermissionRequest) {
+                runOnUiThread {
+                    if (!request.resources.contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) { request.deny(); return@runOnUiThread }
+                    if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                        request.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE))
+                    } else {
+                        camReq?.deny(); camReq = request
+                        requestPermissions(arrayOf(Manifest.permission.CAMERA), CAM)
+                    }
+                }
+            }
             override fun onShowFileChooser(view: WebView, cb: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
                 fileCb?.onReceiveValue(null)
                 fileCb = cb
@@ -187,6 +202,10 @@ class MainActivity : Activity() {
     }
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == CAM) {
+            val r = camReq; camReq = null
+            if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) r?.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) else r?.deny()
+        }
         if (requestCode == MIC) {
             if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) startRec() else { listening = false; js("error", "perm") }
         }
